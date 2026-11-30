@@ -1,0 +1,536 @@
+{
+  "brand": "Crunchwise",
+  "campaign": "Roasted Makhana — Winter Snacking Launch (Delhi NCR + Bengaluru)",
+  "date": "December 2026",
+  "branding": {
+    "label": "Vatsgrowth",
+    "primary": "#7A1F2B",
+    "accent": "#E0A526",
+    "logo": null
+  },
+  "summary": "Crunchwise is a fictional demo brand of roasted makhana (fox nut) snacks in four flavours. This plan targets working professionals and young families in Delhi NCR and Bengaluru for a December–January launch. The objective is trial and first purchase. Channels: Instagram/Facebook for discovery, Blinkit and Zepto for impulse trial packs, and Amazon for value packs. Language: Hinglish for Delhi NCR, English for Bengaluru.",
+  "assumptions": [
+    "Demo data: competitor rows are illustrative, not real research",
+    "Quick mode: pack prices and proof assumed — replace with real figures",
+    "Trial pack 30 g at ₹49, regular 80 g at ₹129, value pack of 4 at ₹449 (assumed)",
+    "Rating of 4.3 on Amazon with 1,200+ reviews (assumed — do not use in ads until confirmed)",
+    "Budget ₹3–5 lakh for 6 weeks (assumed)",
+    "Team can shoot simple UGC video with 2–3 creators"
+  ],
+  "competitors": [
+    {
+      "brand": "Competitor A (demo)",
+      "source": "Meta Ad Library, Amazon listing",
+      "active_ads": "14",
+      "longest_days": "63",
+      "hook": "'Guilt-free snacking' with a gym creator",
+      "offer": "Buy 2 get 1",
+      "gap": "Nobody speaks to the office 5 pm moment or to joint families"
+    },
+    {
+      "brand": "Competitor B (demo)",
+      "source": "Meta Ad Library, brand website",
+      "active_ads": "6",
+      "longest_days": "21",
+      "hook": "Flavour close-ups, no people",
+      "offer": "10% off first order",
+      "gap": "No Hinglish or regional ads; no quick-commerce push"
+    }
+  ],
+  "pack_strategy": [
+    {
+      "pack": "Trial pack 30 g",
+      "mrp": "₹49",
+      "price": "₹49",
+      "channel": "Blinkit, Zepto",
+      "why": "Low-risk impulse buy; quick commerce is how metro buyers try new snacks"
+    },
+    {
+      "pack": "Regular 80 g",
+      "mrp": "₹129",
+      "price": "₹119",
+      "channel": "Blinkit, Zepto, brand site",
+      "why": "Repeat purchase after trial; fits the evening snack moment"
+    },
+    {
+      "pack": "Value pack (4 × 80 g, mixed flavours)",
+      "mrp": "₹516",
+      "price": "₹449",
+      "channel": "Amazon",
+      "why": "Price per gram and reviews drive marketplace buying; mixed flavours reduce 'which one?' doubt"
+    },
+    {
+      "pack": "Office snack box (12 × 30 g)",
+      "mrp": "₹588",
+      "price": "₹499",
+      "channel": "Brand site, Meta",
+      "why": "Raises order value; desk-snacking angle for Bengaluru professionals"
+    }
+  ],
+  "personas": [
+    {
+      "name": "Riya, the 5 pm desk snacker",
+      "age": "27",
+      "city": "Bengaluru (metro), works in an IT park, from Lucknow",
+      "buys_uses": "Buys and eats herself",
+      "trigger": "The 5 pm slump at her desk",
+      "objection": "Healthy snacks taste like cardboard",
+      "shops": "Zepto, Swiggy Instamart, Amazon",
+      "language": "English with a little Hinglish",
+      "pack": "Trial pack, then office snack box"
+    },
+    {
+      "name": "Amit, the cricket-night dad",
+      "age": "38",
+      "city": "Gurugram (metro), lives in a high-rise society",
+      "buys_uses": "Buys for the family; kids and wife share",
+      "trigger": "Match nights and weekend family time",
+      "objection": "Kids won't eat 'healthy' snacks",
+      "shops": "Blinkit, Amazon",
+      "language": "Hinglish",
+      "pack": "Regular 80 g, then value pack"
+    },
+    {
+      "name": "Sunita, the careful home manager",
+      "age": "45",
+      "city": "East Delhi (metro), joint family",
+      "buys_uses": "Buys for the whole family, including elderly in-laws",
+      "trigger": "Guests in winter, chai-time snacks",
+      "objection": "Is it fried? Is it fresh?",
+      "shops": "Blinkit, local kirana, Amazon",
+      "language": "Hindi / Hinglish (Devanagari for YouTube)",
+      "pack": "Value pack"
+    }
+  ],
+  "angles": [
+    {
+      "persona": "Riya",
+      "pain": "5 pm hunger leads to chips and guilt",
+      "proof": "Roasted, not fried",
+      "angle": "Swap your 5 pm chips without losing the crunch",
+      "top": true,
+      "reason": "Big daily pain, clear proof"
+    },
+    {
+      "persona": "Riya",
+      "pain": "Boring healthy snacks",
+      "proof": "Peri-peri and cheese flavours",
+      "angle": "Healthy that actually tastes like a cheat snack",
+      "top": true,
+      "reason": "Answers the main objection"
+    },
+    {
+      "persona": "Riya",
+      "pain": "Forgets to carry snacks",
+      "proof": "Office snack box",
+      "angle": "12 snacks on your desk, sorted for two weeks",
+      "top": false,
+      "reason": "Good for retargeting, not cold traffic"
+    },
+    {
+      "persona": "Amit",
+      "pain": "Kids reject healthy food",
+      "proof": "Cheese flavour kid taste-test",
+      "angle": "The match-night snack kids finish first",
+      "top": true,
+      "reason": "Family moment + strong UGC potential"
+    },
+    {
+      "persona": "Amit",
+      "pain": "Late-night snack run",
+      "proof": "Available on Blinkit in minutes",
+      "angle": "Match starting? Crunch in 10 minutes",
+      "top": false,
+      "reason": "Great for quick-commerce banners"
+    },
+    {
+      "persona": "Amit",
+      "pain": "Feels guilty about junk with family",
+      "proof": "Roasted makhana, lighter than chips",
+      "angle": "Weekend snacking without the junk-food guilt",
+      "top": false,
+      "reason": "Overlaps with angle 1"
+    },
+    {
+      "persona": "Sunita",
+      "pain": "Winter guests need something new with chai",
+      "proof": "Classic salt & pepper, roasted",
+      "angle": "Chai ke saath kuch naya, bina tale",
+      "top": true,
+      "reason": "Fits winter and the chai ritual in Delhi homes"
+    },
+    {
+      "persona": "Sunita",
+      "pain": "Worried about freshness",
+      "proof": "Nitrogen-flushed pack (assumed)",
+      "angle": "Crunch that stays fresh till the last piece",
+      "top": false,
+      "reason": "Needs proof confirmed"
+    },
+    {
+      "persona": "Sunita",
+      "pain": "Snacks for elders and kids together",
+      "proof": "Mild flavours, light to eat",
+      "angle": "One snack the whole family agrees on",
+      "top": true,
+      "reason": "Joint-family reality in North India"
+    },
+    {
+      "persona": "All",
+      "pain": "Paying more for 'healthy'",
+      "proof": "₹49 trial pack",
+      "angle": "Try it for ₹49 — less than your evening chai and samosa",
+      "top": false,
+      "reason": "Price hook for retargeting"
+    },
+    {
+      "persona": "All",
+      "pain": "Delhi winter cravings",
+      "proof": "Roasted, warm spices",
+      "angle": "Winter cravings, sorted the lighter way",
+      "top": false,
+      "reason": "Seasonal, Delhi only"
+    },
+    {
+      "persona": "Riya",
+      "pain": "Gym routine vs cravings",
+      "proof": "Roasted, no fried oil",
+      "angle": "Post-gym crunch that doesn't undo your workout",
+      "top": false,
+      "reason": "Niche; test later"
+    }
+  ],
+  "hooks": [
+    {
+      "angle": "Swap your 5 pm chips",
+      "language": "English",
+      "type": "video",
+      "hook": "It's 5 pm and your hand is already in the chips packet. Same."
+    },
+    {
+      "angle": "Swap your 5 pm chips",
+      "language": "English",
+      "type": "static",
+      "hook": "Same crunch. Not fried."
+    },
+    {
+      "angle": "Healthy that tastes like a cheat snack",
+      "language": "English",
+      "type": "video",
+      "hook": "I made my team blind-test this. Nobody guessed it was makhana."
+    },
+    {
+      "angle": "Healthy that tastes like a cheat snack",
+      "language": "English",
+      "type": "static",
+      "hook": "Peri-peri makhana. Tastes like a cheat day."
+    },
+    {
+      "angle": "Match-night snack kids finish first",
+      "language": "Hinglish",
+      "type": "video",
+      "hook": "Match shuru hone se pehle hi bachchon ne poora packet khatam kar diya."
+    },
+    {
+      "angle": "Match-night snack kids finish first",
+      "language": "Hinglish",
+      "type": "static",
+      "hook": "Match night ka naya favourite snack."
+    },
+    {
+      "angle": "Chai ke saath kuch naya",
+      "language": "Hinglish",
+      "type": "video",
+      "hook": "Mehmaan aaye aur maine namkeen ki jagah ye serve kiya — sabne recipe poochi."
+    },
+    {
+      "angle": "Chai ke saath kuch naya",
+      "language": "Hindi",
+      "type": "static",
+      "hook": "चाय के साथ कुछ नया, बिना तले।"
+    },
+    {
+      "angle": "One snack the whole family agrees on",
+      "language": "Hinglish",
+      "type": "video",
+      "hook": "Dadi ko bhi pasand aaya aur bachchon ko bhi — yeh pehli baar hua hai."
+    },
+    {
+      "angle": "One snack the whole family agrees on",
+      "language": "Hinglish",
+      "type": "static",
+      "hook": "Poori family ka ek snack."
+    }
+  ],
+  "ads": [
+    {
+      "id": "META-01",
+      "channel": "Meta",
+      "placement": "Reels",
+      "persona": "Riya",
+      "angle": "Swap your 5 pm chips",
+      "language": "English",
+      "pack": "Trial pack 30 g",
+      "hook": "It's 5 pm and your hand is already in the chips packet. Same.",
+      "primary_text": "Your 5 pm crunch, minus the fried oil. Roasted makhana in peri-peri, cheese and more. Try it for ₹49 on Zepto.",
+      "headline": "Same crunch. Not fried.",
+      "description": "Try the ₹49 pack",
+      "cta": "Shop Now",
+      "creative_type": "UGC video",
+      "creative_notes": "Bengaluru office desk, laptop, 5 pm light",
+      "test_group": "T1 — angle test",
+      "compliance": "OK — 'roasted, not fried' must match product"
+    },
+    {
+      "id": "META-02",
+      "channel": "Meta",
+      "placement": "Feed",
+      "persona": "Riya",
+      "angle": "Healthy that tastes like a cheat snack",
+      "language": "English",
+      "pack": "Trial pack 30 g",
+      "hook": "I made my team blind-test this.",
+      "primary_text": "We ran a blind taste test in the office. Nobody guessed it was makhana. Roasted, crunchy, and actually tasty.",
+      "headline": "Peri-peri makhana. Cheat-day taste.",
+      "description": "From ₹49",
+      "cta": "Shop Now",
+      "creative_type": "UGC video",
+      "creative_notes": "Real colleagues, real reactions",
+      "test_group": "T1 — angle test",
+      "compliance": "OK if the taste test is real"
+    },
+    {
+      "id": "META-03",
+      "channel": "Meta",
+      "placement": "Reels",
+      "persona": "Amit",
+      "angle": "Match-night snack kids finish first",
+      "language": "Hinglish",
+      "pack": "Regular 80 g",
+      "hook": "Match shuru hone se pehle hi bachchon ne poora packet khatam kar diya.",
+      "primary_text": "Match night, family on the sofa, aur snack bhi light. Roasted makhana in cheese and peri-peri. Blinkit pe minutes mein.",
+      "headline": "Match night ka naya snack",
+      "description": "Order on Blinkit",
+      "cta": "Shop Now",
+      "creative_type": "UGC video",
+      "creative_notes": "Gurugram apartment, TV with match, two kids",
+      "test_group": "T1 — angle test",
+      "compliance": "OK — no health claims for children"
+    },
+    {
+      "id": "META-04",
+      "channel": "Meta",
+      "placement": "Feed",
+      "persona": "Sunita",
+      "angle": "Chai ke saath kuch naya",
+      "language": "Hinglish",
+      "pack": "Value pack",
+      "hook": "Mehmaan aaye aur maine namkeen ki jagah ye serve kiya.",
+      "primary_text": "Sardiyon ki chai, ghar pe mehmaan, aur kuch naya serve karna hai? Roasted makhana — bina tale, poori family ke liye.",
+      "headline": "Chai ke saath, bina tale",
+      "description": "Family value pack",
+      "cta": "Shop Now",
+      "creative_type": "UGC video",
+      "creative_notes": "East Delhi drawing room, steel tray, chai cups",
+      "test_group": "T2 — Delhi language test",
+      "compliance": "OK"
+    },
+    {
+      "id": "GOOG-01",
+      "channel": "Google Search",
+      "placement": "RSA",
+      "persona": "All",
+      "angle": "Swap your chips",
+      "language": "English",
+      "pack": "Value pack",
+      "hook": "Roasted makhana",
+      "primary_text": "Roasted, not fried. Peri-peri, cheese and classic flavours. Order the value pack online.",
+      "headline": "Roasted Makhana Snacks",
+      "description": "",
+      "cta": "Shop Now",
+      "creative_type": "Text",
+      "creative_notes": "Keywords: roasted makhana, healthy snacks online",
+      "test_group": "Always-on",
+      "compliance": "OK"
+    },
+    {
+      "id": "AMZ-01",
+      "channel": "Amazon",
+      "placement": "Sponsored Brands",
+      "persona": "Amit, Sunita",
+      "angle": "Whole family snack",
+      "language": "English",
+      "pack": "Value pack",
+      "hook": "Family snack, roasted not fried",
+      "primary_text": "",
+      "headline": "Roasted makhana the whole family loves",
+      "description": "",
+      "cta": "Shop",
+      "creative_type": "Sponsored Brands",
+      "creative_notes": "Show 4 flavours",
+      "test_group": "Always-on",
+      "compliance": "OK"
+    },
+    {
+      "id": "QC-01",
+      "channel": "Blinkit",
+      "placement": "Search banner",
+      "persona": "Amit",
+      "angle": "Match starting? Crunch in 10 minutes",
+      "language": "Hinglish",
+      "pack": "Regular 80 g",
+      "hook": "Match shuru? Crunch ready.",
+      "primary_text": "",
+      "headline": "Match shuru? Crunch ready.",
+      "description": "",
+      "cta": "Add",
+      "creative_type": "Banner",
+      "creative_notes": "Run on match days only",
+      "test_group": "T3 — timing test",
+      "compliance": "OK"
+    },
+    {
+      "id": "QC-02",
+      "channel": "Zepto",
+      "placement": "Search banner",
+      "persona": "Riya",
+      "angle": "Try it for ₹49",
+      "language": "English",
+      "pack": "Trial pack 30 g",
+      "hook": "5 pm snack, ₹49.",
+      "primary_text": "",
+      "headline": "Your 5 pm snack, ₹49",
+      "description": "",
+      "cta": "Add",
+      "creative_type": "Banner",
+      "creative_notes": "Daypart 4–7 pm weekdays",
+      "test_group": "T3 — timing test",
+      "compliance": "OK — price must match listing"
+    }
+  ],
+  "ugc_briefs": [
+    {
+      "id": "UGC-01 · Desk swap (Bengaluru)",
+      "angle": "Swap your 5 pm chips",
+      "creator": "Woman, 25–30, works in tech, natural English with a light North Indian accent, casual office wear",
+      "setting": "Office desk or co-working space in Bengaluru, laptop open, evening light",
+      "hook": "It's 5 pm and your hand is already in the chips packet. Same.",
+      "script": "Hook → shows chips packet, puts it away → opens Crunchwise peri-peri → crunch close-up → 'roasted, not fried, and I don't miss chips' → colleague grabs some → ₹49 on Zepto",
+      "shots": "Clock 5 pm; chips swap; pack close-up; crunch sound; colleague reaction; end card",
+      "onscreen": "Same crunch. Not fried. ₹49 on Zepto",
+      "disclosure": "#ad / Paid partnership label"
+    },
+    {
+      "id": "UGC-02 · Chai-time guests (Delhi)",
+      "angle": "Chai ke saath kuch naya",
+      "creator": "Woman, 40–50, homemaker in a joint family, Hindi/Hinglish, salwar-kurta or saree",
+      "setting": "East Delhi drawing room, winter, steel tray with chai, guests on the sofa",
+      "hook": "Mehmaan aaye aur maine namkeen ki jagah ye serve kiya — sabne recipe poochi.",
+      "script": "Doorbell → guests arrive → serves chai with makhana bowl → guest asks 'yeh kya hai?' → 'roasted makhana, bina tale' → elder in-law approves → value pack on Amazon",
+      "shots": "Doorbell; tray; bowl close-up; guest reaction; elder approval; pack shot",
+      "onscreen": "चाय के साथ कुछ नया, बिना तले",
+      "disclosure": "#ad / Paid partnership label"
+    }
+  ],
+  "timing": [
+    "Delhi NCR: winter chai and guest season (Dec–Jan) — lead with the chai-time angle",
+    "New Year parties (late Dec): office snack box and party bowls",
+    "Lohri and Makar Sankranti (mid-Jan): festive snacking in North India",
+    "Cricket fixtures in the window: schedule match-night banners on match days only"
+  ],
+  "test_plan": [
+    {
+      "ad": "META-01 vs META-02",
+      "tests": "Angle: guilt-swap vs taste-first (Bengaluru)",
+      "budget": "25%",
+      "kpi": "Cost per add-to-cart",
+      "rule": "Pause the loser after 7 days if 30%+ worse"
+    },
+    {
+      "ad": "META-03 vs META-04",
+      "tests": "Angle: kids vs chai-guests (Delhi NCR)",
+      "budget": "25%",
+      "kpi": "Cost per purchase",
+      "rule": "Scale the winner by 20% every 3 days"
+    },
+    {
+      "ad": "QC-01, QC-02",
+      "tests": "Dayparting: match days / 4–7 pm",
+      "budget": "20%",
+      "kpi": "ROAS on Blinkit and Zepto",
+      "rule": "Keep only the slots with ROAS above 2"
+    },
+    {
+      "ad": "AMZ-01, GOOG-01",
+      "tests": "Always-on value pack",
+      "budget": "25%",
+      "kpi": "TACoS",
+      "rule": "Hold TACoS under 15% after week 3"
+    },
+    {
+      "ad": "Reserve",
+      "tests": "New hooks from winners",
+      "budget": "5%",
+      "kpi": "CTR",
+      "rule": "Refresh creatives when CTR drops 15% week on week"
+    }
+  ],
+  "compliance": [
+    {
+      "item": "'Roasted, not fried'",
+      "issue": "Must match the actual process",
+      "rule": "ASCI Code; CCPA misleading ads guidelines",
+      "fix": "Confirm with the production team before launch",
+      "risk": "Medium"
+    },
+    {
+      "item": "Any 'healthy' wording",
+      "issue": "Health/nutrition claims are regulated for food",
+      "rule": "FSSAI (Advertising and Claims) Regulations 2018",
+      "fix": "Use 'roasted', 'lighter than fried snacks' only if supported; avoid 'healthy' as a claim",
+      "risk": "Medium"
+    },
+    {
+      "item": "Creator videos",
+      "issue": "Paid creators must disclose",
+      "rule": "ASCI influencer guidelines",
+      "fix": "Add the 'Paid partnership' label and #ad at the start",
+      "risk": "High if missed"
+    }
+  ],
+  "next_steps": [
+    "Replace the assumed prices, rating and budget with real figures",
+    "Run the Vatsgrowth Competitor Ad Decoder on 3 makhana and snack brands",
+    "Brief two creators (Bengaluru, Delhi) using the UGC briefs",
+    "Launch the test plan and bring week-1 results back for analysis"
+  ],
+  "image_prompts": {
+    "main_instructions": "Photorealistic lifestyle photo for a social media ad for Crunchwise, a roasted makhana (fox nut) snack brand from India. Product: a matte kraft-paper stand-up pouch with a maroon band and gold accents, with roasted makhana in a small bowl beside it. Style: natural warm light, real Indian homes and offices, candid not posed, shallow depth of field. People: real-looking Indian people matching the scene's city and age, everyday clothes, a natural range of skin tones. Leave clean empty space in the top third for a headline — do not write any text, logos or numbers in the image.",
+    "items": [
+      {
+        "id": "META-01",
+        "hook": "Same crunch. Not fried.",
+        "format": "4:5 feed",
+        "prompt": "Bengaluru office desk at 5 pm, golden window light. A woman in her late 20s in casual office wear pushes a chips packet aside and reaches into a bowl of roasted makhana next to her laptop. Crunchwise pouch on the desk.",
+        "avoid": "Text in image, brand logos of chips, exaggerated expressions",
+        "canva": ""
+      },
+      {
+        "id": "META-03",
+        "hook": "Match night ka naya favourite snack.",
+        "format": "1:1 feed",
+        "prompt": "Gurugram apartment living room at night, cricket match on the TV (no logos), a father in his late 30s and two kids on the sofa sharing a bowl of makhana, kids laughing. Crunchwise pouch on the coffee table.",
+        "avoid": "Team logos, real players, text in image",
+        "canva": ""
+      },
+      {
+        "id": "META-04",
+        "hook": "Chai ke saath kuch naya, bina tale.",
+        "format": "4:5 feed",
+        "prompt": "East Delhi drawing room in winter, a woman in her 40s in a salwar-kurta serving chai and a steel bowl of makhana to two guests on a sofa, an elderly woman smiling in the background, soft afternoon light.",
+        "avoid": "Text in image, fried snacks visible, stereotyped poses",
+        "canva": ""
+      }
+    ]
+  }
+}
