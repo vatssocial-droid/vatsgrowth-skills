@@ -8,6 +8,26 @@
     "accent": "#E0A526",
     "logo": null
   },
+  "summary_page": {
+    "hero": "Crunchwise roasted makhana — ₹49 trial pack on Zepto/Blinkit for first try; ₹449 value pack (4 × 80 g) on Amazon",
+    "where": "Bengaluru (English) and Delhi NCR (Hinglish); metros, quick commerce heavy",
+    "budget": "₹1.5 lakh a month (band ₹50k–2L): 4 ad sets on Meta at about ₹1,000 a day each, plus ₹30k a month on quick-commerce banners and Amazon",
+    "top_hooks": [
+      "It's 5 pm and your hand is already in the chips packet. Same.",
+      "Match shuru hone se pehle hi bachchon ne poora packet khatam kar diya.",
+      "Mehmaan aaye aur maine namkeen ki jagah ye serve kiya — sabne recipe poochi."
+    ],
+    "first_ads": [
+      "META-01 vs META-02 — Bengaluru angle test",
+      "META-03 vs META-04 — Delhi angle test",
+      "QC-01, QC-02 — match-day and 4–7 pm banners"
+    ],
+    "confirm": [
+      "Real prices, rating and review count (assumed in this demo)",
+      "That the product is roasted, not fried",
+      "Creator availability in Bengaluru and Delhi"
+    ]
+  },
   "summary": "Crunchwise is a fictional demo brand of roasted makhana (fox nut) snacks in four flavours. This plan targets working professionals and young families in Delhi NCR and Bengaluru for a December–January launch. The objective is trial and first purchase. Channels: Instagram/Facebook for discovery, Blinkit and Zepto for impulse trial packs, and Amazon for value packs. Language: Hinglish for Delhi NCR, English for Bengaluru.",
   "assumptions": [
     "Demo data: competitor rows are illustrative, not real research",
@@ -442,35 +462,35 @@
     {
       "ad": "META-01 vs META-02",
       "tests": "Angle: guilt-swap vs taste-first (Bengaluru)",
-      "budget": "25%",
+      "budget": "₹1,000/day each (2 ad sets)",
       "kpi": "Cost per add-to-cart",
       "rule": "Pause the loser after 7 days if 30%+ worse"
     },
     {
       "ad": "META-03 vs META-04",
       "tests": "Angle: kids vs chai-guests (Delhi NCR)",
-      "budget": "25%",
+      "budget": "₹1,000/day each (2 ad sets)",
       "kpi": "Cost per purchase",
       "rule": "Scale the winner by 20% every 3 days"
     },
     {
       "ad": "QC-01, QC-02",
       "tests": "Dayparting: match days / 4–7 pm",
-      "budget": "20%",
+      "budget": "₹20k a month",
       "kpi": "ROAS on Blinkit and Zepto",
       "rule": "Keep only the slots with ROAS above 2"
     },
     {
       "ad": "AMZ-01, GOOG-01",
       "tests": "Always-on value pack",
-      "budget": "25%",
+      "budget": "₹10k a month",
       "kpi": "TACoS",
       "rule": "Hold TACoS under 15% after week 3"
     },
     {
       "ad": "Reserve",
       "tests": "New hooks from winners",
-      "budget": "5%",
+      "budget": "₹5k a month reserve",
       "kpi": "CTR",
       "rule": "Refresh creatives when CTR drops 15% week on week"
     }
@@ -532,5 +552,23 @@
         "canva": ""
       }
     ]
-  }
+  },
+  "kpis": [
+    "3-second views",
+    "Clicks",
+    "Add-to-carts",
+    "Purchases",
+    "Revenue (₹)"
+  ],
+  "meta_names": {
+    "objective": "Sales",
+    "month": "Dec26",
+    "website_url": "https://example.com/crunchwise"
+  },
+  "awaiting_approval": [
+    {
+      "hook": "Office ki 5 baje wali bhook? Chips nahi, Crunchwise.",
+      "why": "Hinglish version of hook 1 for the Bengaluru language test — added after approval"
+    }
+  ]
 }
