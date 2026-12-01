@@ -14,6 +14,8 @@ plan.json schema (all lists may be empty; missing keys are skipped):
   "campaign": "Campaign / product name",
   "date": "December 2026",
   "branding": {"label": "Vatsgrowth", "primary": "#7A1F2B", "accent": "#E0A526", "logo": null},
+  "summary_page": {"hero": "hero product + offer", "where": "cities + language", "budget": "monthly budget,
+                   daily spend per ad set", "top_hooks": ["..."], "first_ads": ["..."], "confirm": ["..."]},
   "summary": "5-6 line brief summary",
   "assumptions": ["..."],
   "competitors": [{"brand": "", "source": "", "active_ads": "", "longest_days": "", "hook": "", "offer": "",
@@ -33,6 +35,9 @@ plan.json schema (all lists may be empty; missing keys are skipped):
   "timing": ["..."],
   "test_plan": [{"ad": "", "tests": "", "budget": "", "kpi": "", "rule": ""}],
   "compliance": [{"item": "", "issue": "", "rule": "", "fix": "", "risk": ""}],
+  "awaiting_approval": [{"hook": "", "why": ""}],
+  "kpis": ["3-second views", "Clicks", "Add-to-carts", "Purchases", "Revenue (₹)"],
+  "meta_names": {"objective": "Sales", "month": "Dec26", "website_url": "https://..."},
   "next_steps": ["..."]
 }
 """
@@ -77,6 +82,13 @@ def tables(plan):
 def sections(plan):
     """Ordered content model used by both renderers."""
     s = []
+    sp = plan.get("summary_page")
+    if sp:
+        rows = [("Hero product & offer", sp.get("hero", "")), ("Where & language", sp.get("where", "")),
+                ("Budget", sp.get("budget", "")), ("Top 3 hooks", sp.get("top_hooks", [])),
+                ("First ads to launch", sp.get("first_ads", [])), ("Confirm before launch", sp.get("confirm", []))]
+        s.append(("kv", "Campaign at a Glance", [(k, v) for k, v in rows if v]))
+        s.append(("pagebreak",))
     if plan.get("summary"):
         s.append(("para", "Brief Summary", plan["summary"]))
     if plan.get("assumptions"):
@@ -99,6 +111,9 @@ def sections(plan):
     if plan.get("hooks"):
         s.append(("table", "Hooks", ["Angle", "Language", "Type", "Hook"],
                   ["angle", "language", "type", "hook"], plan["hooks"]))
+    if plan.get("awaiting_approval"):
+        s.append(("table", "Awaiting Approval (not in the ad sheet yet)", ["Hook", "Why it was added"],
+                  ["hook", "why"], plan["awaiting_approval"]))
     if plan.get("ads"):
         top = plan["ads"][:9]
         s.append(("table", "Ad Copy (highlights — full list in the Excel sheet)",
@@ -112,7 +127,7 @@ def sections(plan):
     if plan.get("timing"):
         s.append(("bullets", "Festival & Timing Notes", plan["timing"]))
     if plan.get("test_plan"):
-        s.append(("table", "Test Plan", ["Ad", "What it tests", "Budget share", "KPI", "Kill / scale rule"],
+        s.append(("table", "Test Plan", ["Ad", "What it tests", "Budget", "KPI", "Kill / scale rule"],
                   ["ad", "tests", "budget", "kpi", "rule"], plan["test_plan"]))
     if plan.get("compliance") is not None:
         s.append(("table", "Compliance Check", ["Ad / claim", "Issue", "Rule", "Suggested fix", "Risk"],
@@ -129,22 +144,30 @@ def build_word(plan, b, path):
     from docx import Document
     from docx.shared import Pt, RGBColor, Mm
     from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.enum.table import WD_TABLE_ALIGNMENT
     from docx.oxml.ns import qn
     from docx.oxml import OxmlElement
 
     P, A = RGBColor(*hex_rgb(b["primary"])), RGBColor(*hex_rgb(b["accent"]))
+    WHITE, GREY = RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0x55, 0x55, 0x55)
+    LIGHT = "#FBF3DF"
     doc = Document()
-    for sec in doc.sections:
-        sec.left_margin = sec.right_margin = Mm(18)
-        sec.top_margin = sec.bottom_margin = Mm(18)
-        fp = sec.footer.paragraphs[0]
-        fp.text = FOOTER
-        fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        fp.runs[0].font.size = Pt(8)
-        fp.runs[0].font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    sec = doc.sections[0]
+    sec.page_width, sec.page_height = Mm(210), Mm(297)
+    sec.left_margin = sec.right_margin = Mm(18)
+    sec.top_margin = Mm(16)
+    sec.bottom_margin = Mm(16)
+    CW = 174.0  # usable width in mm
+    fp = sec.footer.paragraphs[0]
+    fp.text = FOOTER
+    fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    fp.runs[0].font.size = Pt(7.5)
+    fp.runs[0].font.color.rgb = GREY
     st = doc.styles["Normal"]
     st.font.name = "Calibri"
-    st.font.size = Pt(10.5)
+    st.element.rPr.rFonts.set(qn("w:eastAsia"), "Calibri")
+    st.font.size = Pt(10)
+    st.paragraph_format.space_after = Pt(3)
 
     def shade(cell, hexcol):
         tcPr = cell._tc.get_or_add_tcPr()
@@ -154,41 +177,118 @@ def build_word(plan, b, path):
         shd.set(qn("w:fill"), hexcol.lstrip("#"))
         tcPr.append(shd)
 
+    def borders(table, color="E2D8D8"):
+        tblPr = table._tbl.tblPr
+        bd = OxmlElement("w:tblBorders")
+        for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+            e = OxmlElement(f"w:{edge}")
+            e.set(qn("w:val"), "single")
+            e.set(qn("w:sz"), "4")
+            e.set(qn("w:color"), color)
+            bd.append(e)
+        tblPr.append(bd)
+
+    def row_props(row, header=False):
+        trPr = row._tr.get_or_add_trPr()
+        cs = OxmlElement("w:cantSplit")
+        trPr.append(cs)
+        if header:
+            th = OxmlElement("w:tblHeader")
+            trPr.append(th)
+
+    def fixed(table, widths_mm):
+        table.autofit = False
+        tblPr = table._tbl.tblPr
+        lay = OxmlElement("w:tblLayout")
+        lay.set(qn("w:type"), "fixed")
+        tblPr.append(lay)
+        for row in table.rows:
+            for i, w in enumerate(widths_mm):
+                row.cells[i].width = Mm(w)
+
+    def widths(labels, keys, rows):
+        floors, weights = [], []
+        for lab, k in zip(labels, keys):
+            vals = [str(r.get(k, "")) for r in rows] + [lab]
+            word = max(len(w) for v in vals for w in (v.split() or [""]))
+            floors.append(max(16.0, min(word * 1.9 + 5, 45.0)))
+            weights.append(min(max(len(v) for v in vals), 60))
+        spare = max(CW - sum(floors), 0)
+        tot = float(sum(weights)) or 1.0
+        w = [f + spare * x / tot for f, x in zip(floors, weights)]
+        sc = CW / sum(w)
+        return [x * sc for x in w]
+
+    def cell_text(cell, text, bold=False, color=None, size=9):
+        cell.text = ""
+        para = cell.paragraphs[0]
+        para.paragraph_format.space_after = Pt(0)
+        run = para.add_run(str(text))
+        run.bold = bold
+        run.font.size = Pt(size)
+        if color is not None:
+            run.font.color.rgb = color
+
     def heading(text):
         p = doc.add_paragraph()
-        r = p.add_run(text)
-        r.bold = True
-        r.font.size = Pt(15)
-        r.font.color.rgb = P
+        p.paragraph_format.keep_with_next = True
         p.paragraph_format.space_before = Pt(14)
         p.paragraph_format.space_after = Pt(6)
-
-    # cover
-    if b.get("logo") and os.path.exists(b["logo"]):
-        doc.add_picture(b["logo"], width=Mm(40))
-    p = doc.add_paragraph()
-    r = p.add_run(b.get("label", "Vatsgrowth").upper())
-    r.bold = True
-    r.font.size = Pt(10)
-    r.font.color.rgb = A
-    p = doc.add_paragraph()
-    r = p.add_run(f"{plan.get('brand', '')} Campaign Plan")
-    r.bold = True
-    r.font.size = Pt(28)
-    r.font.color.rgb = P
-    if plan.get("campaign"):
-        p = doc.add_paragraph()
-        r = p.add_run(plan["campaign"])
+        r = p.add_run(text)
+        r.bold = True
         r.font.size = Pt(14)
+        r.font.color.rgb = P
+        # accent underline
+        pPr = p._p.get_or_add_pPr()
+        bdr = OxmlElement("w:pBdr")
+        bt = OxmlElement("w:bottom")
+        bt.set(qn("w:val"), "single")
+        bt.set(qn("w:sz"), "8")
+        bt.set(qn("w:color"), b["accent"].lstrip("#"))
+        bdr.append(bt)
+        pPr.append(bdr)
+
+    # ---- cover: a full-width coloured band built from a one-cell table ----
+    band = doc.add_table(rows=1, cols=1)
+    band.alignment = WD_TABLE_ALIGNMENT.CENTER
+    c = band.rows[0].cells[0]
+    shade(c, b["primary"])
+    fixed(band, [CW])
+    c.text = ""
+    if b.get("logo") and os.path.exists(b["logo"]):
+        c.paragraphs[0].add_run().add_picture(b["logo"], width=Mm(35))
+        c.add_paragraph()
+    lines = [(b.get("label", "Vatsgrowth").upper(), 10, True, A, 40),
+             (f"{plan.get('brand', '')}", 32, True, WHITE, 6),
+             ("Campaign Plan", 32, True, WHITE, 6),
+             (plan.get("campaign", ""), 13, False, WHITE, 40)]
+    first = True
+    for text, size, bold, color, after in lines:
+        para = c.paragraphs[0] if first and not c.paragraphs[0].text else c.add_paragraph()
+        first = False
+        para.paragraph_format.left_indent = Mm(8)
+        para.paragraph_format.space_after = Pt(after)
+        run = para.add_run(text)
+        run.bold, run.font.size, run.font.color.rgb = bold, Pt(size), color
+    strip = doc.add_table(rows=1, cols=1)
+    shade(strip.rows[0].cells[0], b["accent"])
+    fixed(strip, [CW])
+    strip.rows[0].height = Mm(2)
+    strip.rows[0].cells[0].text = ""
     p = doc.add_paragraph()
-    r = p.add_run(f"{plan.get('date', '')}  ·  Prepared with Vatsgrowth Campaign Planner")
-    r.font.size = Pt(10)
-    r.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+    p.paragraph_format.space_before = Pt(30)
+    r = p.add_run(plan.get("date", ""))
+    r.bold, r.font.size, r.font.color.rgb = True, Pt(12), P
+    p = doc.add_paragraph()
+    r = p.add_run("Prepared with Vatsgrowth Campaign Planner")
+    r.font.size, r.font.color.rgb = Pt(10), GREY
     doc.add_page_break()
 
     for item in sections(plan):
         kind = item[0]
-        if kind == "para":
+        if kind == "pagebreak":
+            doc.add_page_break()
+        elif kind == "para":
             if item[1]:
                 heading(item[1])
             doc.add_paragraph(item[2])
@@ -196,6 +296,26 @@ def build_word(plan, b, path):
             heading(item[1])
             for x in item[2]:
                 doc.add_paragraph(str(x), style="List Bullet")
+        elif kind == "kv":
+            heading(item[1])
+            t = doc.add_table(rows=0, cols=2)
+            borders(t)
+            for lab, val in item[2]:
+                row = t.add_row()
+                row_props(row)
+                cell_text(row.cells[0], lab, bold=True, color=P, size=10)
+                shade(row.cells[0], LIGHT)
+                cell = row.cells[1]
+                if isinstance(val, list):
+                    cell.text = ""
+                    for n, v in enumerate(val):
+                        para = cell.paragraphs[0] if n == 0 else cell.add_paragraph()
+                        para.paragraph_format.space_after = Pt(2)
+                        run = para.add_run(f"{n + 1}. {v}")
+                        run.font.size = Pt(10)
+                else:
+                    cell_text(cell, val, size=10)
+            fixed(t, [45, CW - 45])
         elif kind == "table":
             _, title, labels, keys, rows = item
             heading(title)
@@ -203,43 +323,42 @@ def build_word(plan, b, path):
                 doc.add_paragraph("No issues found against the Vatsgrowth checklist.")
                 continue
             t = doc.add_table(rows=1, cols=len(labels))
-            t.style = "Table Grid"
+            borders(t)
+            row_props(t.rows[0], header=True)
             for i, lab in enumerate(labels):
-                c = t.rows[0].cells[i]
-                c.text = ""
-                run = c.paragraphs[0].add_run(lab)
-                run.bold = True
-                run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
-                run.font.size = Pt(9.5)
-                shade(c, b["primary"])
-            for row in rows:
-                cells = t.add_row().cells
+                cell_text(t.rows[0].cells[i], lab, bold=True, color=WHITE)
+                shade(t.rows[0].cells[i], b["primary"])
+            for n, r_ in enumerate(rows):
+                row = t.add_row()
+                row_props(row)
                 for i, k in enumerate(keys):
-                    cells[i].text = str(row.get(k, ""))
-                    for para in cells[i].paragraphs:
-                        for run in para.runs:
-                            run.font.size = Pt(9.5)
+                    cell_text(row.cells[i], r_.get(k, ""))
+                    if n % 2:
+                        shade(row.cells[i], "#F7F3F3")
+            fixed(t, widths(labels, keys, rows))
         elif kind == "cards":
             _, title, items, fields, name_key = item
             heading(title)
             for it in items:
                 t = doc.add_table(rows=1, cols=2)
-                t.style = "Table Grid"
+                borders(t)
                 hc = t.rows[0].cells
                 m = hc[0].merge(hc[1])
-                m.text = ""
-                run = m.paragraphs[0].add_run(str(it.get(name_key, "")))
-                run.bold = True
-                run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+                cell_text(m, it.get(name_key, ""), bold=True, color=WHITE, size=10)
                 shade(m, b["primary"])
+                row_props(t.rows[0])
+                # keep the card's header with its first row
+                m.paragraphs[0].paragraph_format.keep_with_next = True
                 for lab, k in fields:
                     if it.get(k):
-                        c = t.add_row().cells
-                        c[0].text = lab
-                        c[0].paragraphs[0].runs[0].bold = True
-                        shade(c[0], "#FBF3DF")
-                        c[1].text = str(it[k])
-                doc.add_paragraph()
+                        row = t.add_row()
+                        row_props(row)
+                        cell_text(row.cells[0], lab, bold=True, color=P)
+                        shade(row.cells[0], LIGHT)
+                        cell_text(row.cells[1], it[k])
+                        row.cells[0].paragraphs[0].paragraph_format.keep_with_next = True
+                fixed(t, [38, CW - 38])
+                doc.add_paragraph().paragraph_format.space_after = Pt(4)
     doc.save(path)
 
 
@@ -347,6 +466,26 @@ def build_pdf(plan, b, path):
 
     for item in sections(plan):
         kind = item[0]
+        if kind == "pagebreak":
+            story.append(PageBreak())
+            continue
+        if kind == "kv":
+            story.append(Paragraph(esc(item[1]), h1))
+            data = []
+            for lab, val in item[2]:
+                if isinstance(val, list):
+                    txt = "<br/>".join(f"{n + 1}. {esc(v)}" for n, v in enumerate(val))
+                else:
+                    txt = esc(val)
+                data.append([Paragraph(esc(lab), ParagraphStyle("kvk", parent=body, fontName=bold, textColor=P)),
+                             Paragraph(txt, body)])
+            t = Table(data, colWidths=[45 * mm, CW - 45 * mm])
+            t.setStyle(TableStyle([("BACKGROUND", (0, 0), (0, -1), LIGHT),
+                                   ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#E2D8D8")),
+                                   ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                                   ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
+            story.append(t)
+            continue
         if kind == "para":
             if item[1]:
                 story.append(Paragraph(esc(item[1]), h1))
@@ -455,17 +594,62 @@ def build_xlsx(plan, b, path):
     ws_ip.freeze_panes = "A4"
 
     ws_r = wb.create_sheet("Results Log")
-    sheet(ws_r, ["Week", "Ad ID", "Channel", "Spend (₹)", "Impressions", "Clicks", "CTR", "Add-to-carts",
-                 "Orders", "Revenue (₹)", "ROAS", "CPA (₹)", "Notes"],
-          [["Week 1", a.get("id", ""), a.get("channel", "")] + [None] * 10 for a in plan.get("ads", [])],
-          {13: 40})
+    # Columns follow the test plan's KPIs so the log measures what the plan judges.
+    kpis = plan.get("kpis") or ["Clicks", "Add-to-carts", "Purchases", "Revenue (₹)"]
+    norm = {k.lower(): k for k in kpis}
+    inputs = ["Spend (₹)", "Impressions"] + [k for k in kpis if k not in ("Spend (₹)", "Impressions")]
+    headers = ["Week", "Ad ID", "Channel"] + inputs
+    col = {h: i + 1 for i, h in enumerate(headers)}
+
+    def find(*names):
+        for n in names:
+            for k in norm:
+                if n in k:
+                    return col[norm[k]]
+        return None
+
+    from openpyxl.utils import get_column_letter as L
+    calc = []
+    spend, imp = col["Spend (₹)"], col["Impressions"]
+    v3, clicks = find("3-second", "3 second", "3s"), find("click")
+    purch, rev = find("purchase", "order"), find("revenue", "sales value")
+    if v3:
+        calc.append(("Hook rate", lambda r: f'=IFERROR({L(v3)}{r}/{L(imp)}{r},"")', "0.00%"))
+    if clicks:
+        calc.append(("CTR", lambda r: f'=IFERROR({L(clicks)}{r}/{L(imp)}{r},"")', "0.00%"))
+    if rev:
+        calc.append(("ROAS", lambda r: f'=IFERROR({L(rev)}{r}/{L(spend)}{r},"")', "0.00"))
+    if purch:
+        calc.append(("CPA (₹)", lambda r: f'=IFERROR({L(spend)}{r}/{L(purch)}{r},"")', "#,##0"))
+    headers += [c[0] for c in calc] + ["Notes"]
+    sheet(ws_r, headers,
+          [["Week 1", a.get("id", ""), a.get("channel", "")] + [None] * (len(headers) - 3)
+           for a in plan.get("ads", [])], {len(headers): 40})
+    first_calc = len(headers) - len(calc)
     for r in range(2, ws_r.max_row + 1):
-        ws_r.cell(r, 7).value = f'=IFERROR(F{r}/E{r},"")'
-        ws_r.cell(r, 7).number_format = "0.00%"
-        ws_r.cell(r, 11).value = f'=IFERROR(J{r}/D{r},"")'
-        ws_r.cell(r, 11).number_format = "0.00"
-        ws_r.cell(r, 12).value = f'=IFERROR(D{r}/I{r},"")'
-        ws_r.cell(r, 12).number_format = "#,##0"
+        for j, (_, f, fmt) in enumerate(calc):
+            c = ws_r.cell(r, first_calc + j)
+            c.value = f(r)
+            c.number_format = fmt
+
+    meta_ads = [a for a in plan.get("ads", []) if "meta" in str(a.get("channel", "")).lower()
+                or "instagram" in str(a.get("channel", "")).lower() or "facebook" in str(a.get("channel", "")).lower()]
+    if meta_ads:
+        mn = plan.get("meta_names") or {}
+        brand = safe(plan.get("brand"))
+        camp = f"{brand}_{safe(mn.get('objective', 'Sales'))}_{safe(mn.get('month', plan.get('date', '')))}"
+        rows = []
+        for a in meta_ads:
+            audience = safe(a.get("persona", "") or "Broad")
+            rows.append([camp, f"{safe(a.get('angle', ''))[:30]}_{audience[:20]}",
+                         f"{a.get('id', '')}_{safe(a.get('creative_type', '') or a.get('placement', ''))}",
+                         a.get("primary_text", ""), a.get("headline", ""), a.get("description", ""),
+                         a.get("cta", ""), mn.get("website_url", ""), a.get("creative_type", ""),
+                         a.get("creative_notes", "")])
+        ws_m = wb.create_sheet("Ads Manager Ready", 1)
+        sheet(ws_m, ["Campaign name", "Ad set name", "Ad name", "Primary text", "Headline", "Description",
+                     "Call to action", "Website URL", "Creative type", "Creative notes"], rows,
+              {1: 30, 2: 34, 3: 24, 4: 50, 5: 30, 6: 24, 8: 34, 10: 36})
 
     about = wb.create_sheet("About")
     for line in ["Vatsgrowth Campaign Planner", "A Vatsgrowth Skill by Vaibhav Vats",
