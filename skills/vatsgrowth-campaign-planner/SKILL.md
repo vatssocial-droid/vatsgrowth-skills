@@ -6,7 +6,7 @@ license: CC BY 4.0 — Vatsgrowth Skills by Vaibhav Vats. Keep the attribution w
 
 # Vatsgrowth Campaign Planner
 
-A Vatsgrowth Skill by **Vaibhav Vats**. Version 1.2.0 (see `CHANGELOG.md`). Licensed CC BY 4.0 (see `LICENSE.md`).
+A Vatsgrowth Skill by **Vaibhav Vats**. Version 1.3.0 (see `CHANGELOG.md`). Licensed CC BY 4.0 (see `LICENSE.md`).
 
 This skill turns a brief into a campaign plan that a performance marketing, D2C or marketplace team in India can launch. It is built around one idea: **an ad works when the right person, in the right place, hears the right promise in their own language, about the right pack.** Generic "target audience: 25–40 urban" plans fail in India because a Bengaluru techie, a Lucknow homemaker and a Coimbatore college student are different buyers, on different platforms, buying different pack sizes. So the skill spends real effort on intake before it writes a single hook.
 
@@ -20,9 +20,9 @@ Open with this short introduction (adapt lightly, keep it to 3–4 lines):
 
 Then ask the user to pick a mode, showing this short comparison so they can choose sensibly (keep the wording close to this):
 
-> **Express mode** — under **60 seconds** of your time: paste your product link, 1–2 competitor links, pick your platforms and write one line on what this campaign should do. I then research on my own — your listing, competitor listings, their live ads on the Meta Ad Library, Google Ads Transparency Center and Amazon — and build the plan (the research takes a few minutes). Needs Claude in Chrome or the Claude desktop app's browser.
+> **Express mode** — under **60 seconds** of your time: paste your product link, 1–2 competitor links (names are fine too), pick your platforms, write one line on what this campaign should do, and optionally where and your budget. I then research on my own — your listing, competitor listings, their live ads on the Meta Ad Library, Google Ads Transparency Center and Amazon — and build the plan (the research takes a few minutes). Needs Claude in Chrome or the Claude desktop app's browser.
 >
-> **Quick mode** — about 5 questions (product, category, geography, language, objective). Takes **2–3 minutes** to answer. You get a draft plan with personas, hooks, ad copy and a test plan; anything you didn't tell me is assumed and listed so you can correct it.
+> **Quick mode** — about 5 questions (your product link, where you're selling, language, objective, budget band). Takes **2–3 minutes** to answer. You get a draft plan with personas, hooks, ad copy and a test plan; anything you didn't tell me is assumed and listed so you can correct it.
 >
 > **Full mode** — 4 short rounds, about 20 questions (packs and prices, proof, buyer vs user, channels, budget, dates, production capacity, branding). Takes **10–15 minutes** to answer, so keep pack prices and past campaign data handy. You get the complete plan: pack × channel strategy, region-wise UGC briefs, festival timing and a compliance check.
 >
@@ -43,9 +43,12 @@ Express trades questions for research. The user gives four things in one message
 2. 1–2 competitor links (their website, a marketplace listing, or their Instagram/Facebook page)
 3. Target platforms (Meta, Google, YouTube, Amazon, Flipkart, quick commerce — pick any)
 4. One line on what this campaign should do (e.g. "launch our new flavour in Bengaluru", "push the value pack for Diwali")
+5. *Optional:* **where** (cities, a zone like North India, or tiers) and **monthly ad budget band** (under ₹50k / ₹50k–2L / ₹2–10L / ₹10L+). Say that skipping is fine, but that "where" changes the hooks — so it's better given now than after the hooks are shown.
+
+Competitor **names** are enough if the user has no links: find their website and their Meta Ad Library page yourself.
 
 **Then research, using the browser tool.** Keep it to about 15–20 page visits so it finishes in a few minutes:
-1. **Product page:** name, category, packs and sizes, MRP and selling price, rating and review count, key claims and ingredients, certifications shown, image style and tone.
+1. **Product page:** if the link is a collection or category page, list the products, ask which one is the hero (if the one-liner doesn't make it obvious), then open **that product's own page** too — kit contents, sizes and reviews usually only show there. From the product page: name, category, packs and sizes, MRP and selling price, rating and review count, key claims and ingredients, certifications shown, image style and tone.
 2. **Competitor pages:** the same details for each competitor, plus how they position themselves.
 3. **Meta Ad Library** — open `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&media_type=all&search_type=keyword_unordered&q=<brand>`. It works without logging in. Wait 5–10 seconds for results to load, then read the page text. For up to 10 ads per brand, note the start date, how long it has run, format (video length shows as 0:20, 0:30…), hook (the first line of the text), offer, CTA, the number of versions ("2 ads use this creative and text", "This ad has multiple versions") and **where the ad sends people** (their website, Zepto, Amazon…) — that tells you which channel they are pushing.
    - A keyword search also returns other advertisers that mention the brand (for example quick-commerce apps advertising it). Keep only ads whose advertiser name is the competitor's own brand or sub-brand.
@@ -58,7 +61,8 @@ If a page needs a login, shows a captcha or won't load, skip it and note it in t
 
 **Fill the gaps with flagged defaults**, inferred from what you found where possible:
 - Category → from the product page.
-- Geography → from the one-liner or where the brand delivers; otherwise default to metros (Delhi NCR, Mumbai, Bengaluru) and flag it.
+- Geography → from the "where" field or the one-liner; otherwise default to metros (Delhi NCR, Mumbai, Bengaluru) and flag it.
+- Budget → from the budget band; otherwise assume ₹50k–2L a month and flag it.
 - Language → English + Hinglish (Roman script) unless the one-liner or the brand's own content suggests otherwise; flag it.
 - Objective → from the one-liner.
 - Packs → from the listing.
@@ -71,7 +75,8 @@ People drop off when hit with 30 questions. So:
 - Ask in **rounds of at most 5 questions**, each with options and a sensible default.
 - If the user skips something, use the default and **list it under "Assumptions" in the plan** so they can correct it.
 - Never ask for something you can read from attached files or a link — read it first, then confirm what you found.
-- In Quick mode, ask only the items marked ★ below and assume the rest.
+- In Quick mode, ask only the items marked ★ below and assume the rest. **Ask for the product first** — name and link in the very first question round — and read the category, packs and prices from the link instead of asking for them. If the user ticks "product link" as existing material, ask for the link immediately, before any other question.
+- In Quick mode, also offer one optional extra: **"Add a 2-minute competitor check?"** If the user says yes and a browser tool is available, run the Meta Ad Library step from Express mode for 1–2 competitors and add the Competitor Snapshot.
 
 ### Round 0 — Bring what you have (both modes)
 - Files or a folder (past creatives, ad exports, brand book, product images): read everything. Note what worked, what failed, the brand tone, hooks already used, and visual style.
@@ -82,7 +87,7 @@ People drop off when hit with 30 questions. So:
 
 ### Round 1 — Product and campaign scope
 - ★ **Brand and product(s)**, with a one-line description.
-- ★ **Category** — offer the categories in `references/category-playbooks.md` plus "Other". If the category isn't covered, see "New categories" below.
+- **Category** — read it from the product link when you have one; ask only if it isn't clear. Offer the categories in `references/category-playbooks.md` plus "Other". If the category isn't covered, see "New categories" below.
 - **Campaign scope** — one hero product / a product range / a full brand campaign / a launch / a sale event (Big Billion Days, Prime Day, Great Indian Festival, Diwali, End of Season Sale, a quick-commerce event).
 - **Packs and bundles** — for each: pack size, MRP, selling price, and room for discount. Ask specifically about trial/sachet packs, value/family packs, combos, gift sets and subscriptions — these decide channel fit later.
 - **Proof** — rating and review count, certifications (FSSAI, BIS/ISI, dermatologically tested, AYUSH, organic), awards, founder story, key ingredients or tech, press mentions.
@@ -92,12 +97,13 @@ People drop off when hit with 30 questions. So:
 - **Who buys vs who uses** — e.g. mother buys, child uses; son orders, parents use.
 - Age band, gender, life stage, rough income band.
 - ★ **Language** — always ask, never assume. Options: English, Hindi, Hinglish (Roman script), Hinglish (Devanagari), regional (Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi, Odia, Assamese, other). If several regions are targeted, suggest a language per region from `references/india-geo-lens.md` and let them confirm.
+  - **Language nudge:** if the chosen language doesn't match the target region (e.g. English only for tier 1–2 Hindi-belt cities, or Hindi for Chennai), say so in one line and suggest the better fit. If the user keeps their choice, respect it, but add a **language test** (their language vs the suggested one, same hook) to the test plan.
 - **UGC creator preference** — let them choose, or offer to recommend a creator profile per region. Read the casting guidance in `references/india-geo-lens.md` before recommending.
 
 ### Round 3 — Channels, goal, budget
 - ★ **Objective** — awareness / trial / sales / repeat purchase / app installs / clearing stock.
 - **Channels** — Meta (Facebook, Instagram), Google Search/Shopping/Performance Max, YouTube, Amazon Ads, Flipkart Ads, Myntra/Nykaa, Blinkit/Zepto/Swiggy Instamart, brand website, WhatsApp.
-- Budget range and campaign dates. Check the festival calendar in `references/india-geo-lens.md` for anything falling inside the dates.
+- ★ **Monthly ad budget band** — under ₹50k / ₹50k–2L / ₹2–10L / ₹10L+ (one tap). Campaign dates too, in Full mode. Check the festival calendar in `references/india-geo-lens.md` for anything falling inside the dates.
 - **Production capacity** — can they shoot UGC video, only static, only catalog ads? This limits what you recommend.
 
 ### Round 4 — Output (both modes, short)
@@ -132,14 +138,19 @@ Do these in order. Each one feeds the next; skipping one makes the later ones ge
 6. **Angle matrix.** Persona × pain/desire × proof. Produce at least 12 angles in a table and mark the top 5 with a one-line reason each (strength of proof, size of the pain, fit with the channel).
 7. **Hooks.** Three per top-5 angle, in the chosen language(s), split into *video hooks* (the first 3 seconds, spoken or on-screen) and *static headlines*. Write Hinglish the way people actually speak it — full, natural sentences, not English with a few Hindi words dropped in.
    **Approval gate (all modes, including Express):** show the hooks as a short numbered list grouped by angle and ask the user to approve, edit or drop them before you write anything else. Everything after this — ad copy, image prompts, Canva designs, UGC briefs — is built only on approved hooks, so a weak hook never gets multiplied into 20 ads. Keep this to one quick message; if the user says "all fine", move on.
+   **After approval, the hook list is locked.** If something the user says later changes the brief (a new region, season or pack), don't slip new hooks into the ads. Either show the new hooks for a quick yes before building, or put them in a separate "Awaiting approval" list in the plan and keep them out of the ad sheet.
 8. **Ad copy.** Write for each selected channel, within the limits in `references/platform-specs.md`. Count characters for anything with a hard limit. Each ad maps to an angle, a persona, a pack and a language.
 8a. **Static creatives — image prompts and Canva.** For every approved hook that will run as a static or carousel ad:
    - **Image prompts (always):** fill the "Image Prompts" sheet. One **Main instructions** prompt is shared by every row — brand name, colours, product and pack description, visual style, the Indian casting and setting from the geo lens, lighting, and text rules. Each row then adds a **hook-specific prompt** (scene, people, action, emotion), the format (1:1 feed, 4:5 feed, 9:16 Stories/Reels, 1.91:1 link ad) and things to avoid. The user pastes *Main instructions + hook prompt* into ChatGPT, Gemini or any image tool. Ask image tools to leave space for the headline rather than render the text, because they often misspell words — especially Hindi.
    - **Canva (if a Canva connector is available in this session):** offer to create the static designs directly in the user's Canva account for the approved hooks, in the formats chosen, using their Canva brand kit if they have one, otherwise the plan's colours. Ask before creating, because it adds designs to their account. Share the design links in the plan.
    - AI-generated people must never be presented as real customers, reviewers or doctors. Use them for lifestyle scenes only, and follow the casting guardrails.
 9. **UGC briefs.** For each top angle: creator profile (age, region, look and setting from the geo lens), location/setting, the 3-second hook, a 15–30 second script outline, shot list, on-screen text and the disclosure label required by ASCI.
-10. **Test plan.** The first 4–5 ads to launch, what each one tests (angle, hook, pack or language), budget split, the KPI to judge it, and the kill/scale rule. Recommend testing one variable at a time so results are readable.
+10. **Test plan.** The first ads to launch, what each one tests (angle, hook, pack or language), budget split in rupees, the KPI to judge it, and the kill/scale rule. Recommend testing one variable at a time so results are readable.
+   - **Size it to the budget band.** Each ad set needs enough daily spend to give readable results (as a rough guide, enough for about 50 link clicks or several purchases a week). Work out how many ad sets the budget can carry and test only that many angles; never propose more ad sets than the budget can feed. Typical sizes: under ₹50k a month → 2–3 ad sets; ₹50k–2L → 3–5; ₹2–10L → 5–8; ₹10L+ → 8 or more. Show the daily spend per ad set in rupees.
+   - **List the KPIs the plan uses** (e.g. hook rate, CTR, cost per purchase, ROAS) — the Results Log columns are built from this list, so the log always measures what the plan judges.
 11. **Compliance check.** Run every claim and every ad through `references/compliance-india.md`. Flag issues in a table with the fix. This is guidance, not legal advice — say so once in the plan.
+   - **Comparison words** — "cheapest", "lowest price", "best", "No. 1", "India's favourite", "better than" — are always flagged, even when your research suggests they're true. Write the provable fact instead ("about ₹7 a cup", "40 cups for ₹279"). A finding you share with the user in chat is advice; the same words in an ad are a claim that needs proof.
+12. **One-page summary.** Write it last and put it first in the plan: hero product and offer, where and in which language, budget split, the top 3 hooks, the first ads to launch, and the facts to confirm before launch. A marketing head should be able to approve the campaign from this page alone.
 
 ## Output
 
@@ -156,7 +167,9 @@ python scripts/build_outputs.py plan.json --format word|pdf|both --out <output-f
 Every output carries this footer, whatever the branding:
 **Built with Vatsgrowth Skills · by Vaibhav Vats · linkedin.com/in/vatsvaibhav · Licence: CC BY 4.0**
 
-The Excel file also includes a **Results Log** sheet. Tell the user to fill it in weekly after launch; it is the input for the Vatsgrowth analysis skills (Wasted Spend Auditor, Creative Fatigue Checker).
+The Excel file also includes:
+- **Results Log** — its columns come from the test plan's KPIs (`kpis` in the plan JSON), so video tests get 3-second views and hook rate, sales tests get purchases, ROAS and CPA. Tell the user to fill it in weekly; it is the input for the Vatsgrowth analysis skills (Wasted Spend Auditor, Creative Fatigue Checker).
+- **Ads Manager Ready** (when Meta is a channel) — one row per Meta ad with campaign, ad set and ad names already filled in, so a media buyer can copy the text into Ads Manager or into Meta's bulk-import template. Column names in Meta's own template change from time to time, so tell the user to match columns by meaning when pasting.
 
 After delivering, end with two lines: what's in the files, and one natural next step (for example: run the Vatsgrowth Competitor Ad Decoder on three competitors, or launch the test plan and bring results back for analysis).
 
@@ -168,3 +181,6 @@ Before delivering, check:
 - No claim in the copy is unsupported by the proof the user gave. Don't invent ratings, review counts, certifications or results.
 - Creator casting is authentic to the region and avoids stereotypes and colourism.
 - Assumptions are listed, so the user knows what to correct.
+- Nothing in the ad sheet was added after hook approval without the user's yes.
+- No comparison word ("cheapest", "best", "No. 1") appears in any ad.
+- The test plan's ad sets fit the budget band.

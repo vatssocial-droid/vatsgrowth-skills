@@ -13,7 +13,8 @@ Turn a product brief into an India-ready ad campaign plan with Claude: personas 
 - Category playbooks: Food & FMCG, Beauty & Personal Care, Fashion, Home & Kitchen, Health & Supplements, Electronics, Baby & Kids — and it researches any new category on the spot
 - Reads your existing campaigns, creatives folders and listing links (uses Claude in Chrome for pages behind a login)
 - Hook approval step, then image prompts for ChatGPT/Gemini and direct Canva designs (when Canva is connected)
-- Results Log sheet that feeds the Vatsgrowth analysis skills
+- Budget-sized test plan, a one-page summary for approvals, and an Ads Manager Ready sheet for Meta
+- Results Log sheet (columns match the test plan's KPIs) that feeds the Vatsgrowth analysis skills
 - White-label outputs with your colours and logo
 
 ## Install (Claude.ai)

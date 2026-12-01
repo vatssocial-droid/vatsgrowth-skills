@@ -2,6 +2,21 @@
 
 Vatsgrowth Skills by Vaibhav Vats · CC BY 4.0
 
+## 1.3.0 — 1 Dec 2026
+Changes from live tests (Root Botanie in Quick mode, Rage Coffee in Express mode):
+- Quick mode asks for the product link first and reads the category from it.
+- Opens the hero product's own page when given a collection page.
+- Language nudge when the chosen language doesn't fit the region, plus a language test.
+- Monthly budget band in Quick and Express; the test plan is sized to it, with daily spend per ad set in rupees.
+- Results Log columns now follow the test plan's KPIs (3-second views, hook rate, purchases…).
+- Redesigned Word plan: cover band, proper column widths, rows that don't split across pages.
+- One-page summary at the top of the plan.
+- Express form adds optional "where" and "budget"; competitor names are enough.
+- Hooks are locked after approval; later additions need a yes or go to "Awaiting approval".
+- Comparison words ("cheapest", "best", "No. 1") are always flagged.
+- Optional 2-minute competitor check in Quick mode.
+- New "Ads Manager Ready" sheet for Meta.
+
 ## 1.2.0 — 30 Nov 2026
 - Hook approval step before ad copy and creatives.
 - Image Prompts sheet (shared Main instructions + per-hook prompt) for ChatGPT, Gemini and other image tools.
