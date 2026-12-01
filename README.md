@@ -6,7 +6,7 @@ Each skill teaches Claude a complete, India-ready marketing workflow: it asks th
 
 | Skill | What it does | Status |
 | --- | --- | --- |
-| [Vatsgrowth Campaign Planner](skills/vatsgrowth-campaign-planner) | Brief or product link → personas by city and tier, hooks in your language, platform-ready ad copy, UGC briefs, image prompts, test plan, ASCI check | v1.2.0 |
+| [Vatsgrowth Campaign Planner](skills/vatsgrowth-campaign-planner) | Brief or product link → personas by city and tier, hooks in your language, platform-ready ad copy, UGC briefs, image prompts, test plan, ASCI check | v1.3.0 |
 | Vatsgrowth Competitor Ad Decoder | Reads competitors' live ads and finds the gaps | Coming soon |
 | Vatsgrowth Marketplace Report Cleaner | Cleans Amazon, Flipkart, Meta and quick-commerce exports into one sheet | Coming soon |
 | Vatsgrowth Wasted Spend Auditor | Finds ad spend that never converts | Coming soon |
