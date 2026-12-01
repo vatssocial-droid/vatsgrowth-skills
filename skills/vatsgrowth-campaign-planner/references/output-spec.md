@@ -7,6 +7,7 @@ Vatsgrowth Skills by Vaibhav Vats · CC BY 4.0
 Sections, in this order:
 
 1. **Cover** — "<Brand> Campaign Plan", product/campaign name, date, "Prepared with Vatsgrowth Campaign Planner".
+1a. **One-page summary** (`summary_page` in the plan JSON) — hero product and offer · where and language · monthly budget and daily spend per ad set · top 3 hooks · first ads to launch · facts to confirm before launch. Placed straight after the cover.
 2. **Brief summary** — 5–6 lines: what, for whom, where, why now, channels, objective.
 3. **Assumptions** — everything you assumed because the user skipped it.
 3a. **Competitor snapshot** (Express mode, or whenever competitor research was done) — table: Brand · Source · Active ads found · Longest-running ad (days) · Main hook · Main offer · Gap for us.
@@ -32,7 +33,8 @@ Sheet "Ad Copy", one row per ad, with these columns:
 Sheet "Hooks": `Angle · Language · Type (video/static) · Hook`.
 Sheet "UGC Briefs": `Brief ID · Angle · Creator profile · Setting · Hook · Script outline · Shots · Disclosure`.
 Sheet "Image Prompts": `Hook ID · Hook · Format · Main instructions · Hook-specific prompt · Avoid · Canva design link`. The Main instructions cell is the same on every row (also shown once at the top of the sheet).
-Sheet "Results Log": `Week · Ad ID · Channel · Spend (₹) · Impressions · Clicks · CTR · Add-to-carts · Orders · Revenue (₹) · ROAS · CPA (₹) · Notes` — CTR, ROAS and CPA are formulas.
+Sheet "Results Log": `Week · Ad ID · Channel · Spend (₹) · Impressions` + one column per KPI input the test plan uses (from `kpis`: e.g. 3-second views, Clicks, Add-to-carts, Purchases, Revenue) + calculated columns (Hook rate = 3-second views ÷ impressions, CTR, ROAS, CPA) + Notes. Calculated columns are formulas.
+Sheet "Ads Manager Ready" (when Meta is a channel): `Campaign name · Ad set name · Ad name · Primary text · Headline · Description · Call to action · Website URL · Creative type · Creative notes`. Names follow `<Brand>_<Objective>_<Month>` / `<Angle>_<City or audience>` / `<Ad ID>_<Format>`.
 Sheet "About": skill name, author, LinkedIn, licence and the footer line.
 
 ## 3. Branding
