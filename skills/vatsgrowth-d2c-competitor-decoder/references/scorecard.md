@@ -17,7 +17,7 @@ Rate every brand (the user's own included) on each area as **Leading / Even / Be
 
 ## How to write the headline
 
-Two lines: who leads overall and on what; the single biggest gap or threat, with its evidence. Example: "Bevzilla leads on ads and offers (23 active ads, 'Pick any 4' running ~140 days); you lead on price (about ₹7 a cup). Nobody is running gifting ads."
+Two lines: who leads overall and on what; the single biggest gap or threat, with its evidence. Example: "Competitor B leads on ads and offers (23 active ads, 'Pick any 4' running ~140 days); you lead on price (about ₹7 a cup). Nobody is running gifting ads."
 
 ## Steal / Avoid / Gap — definitions
 

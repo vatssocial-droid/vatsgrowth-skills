@@ -15,7 +15,7 @@ General: prefer reading page text over screenshots for data; take screenshots on
 - URL: `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&media_type=all&search_type=keyword_unordered&q=<brand>`
 - Works without logging in. Wait 5–10 seconds, then read the page text.
 - A keyword search also returns other advertisers mentioning the brand (e.g. quick-commerce apps). Keep only ads whose advertiser name is the brand or its sub-brand.
-- **Brands with common-word names** (e.g. "Rage", "Plum", "Minimalist"): a plain search returns hundreds of unrelated ads. Search "<brand> <category>" (e.g. "rage coffee") and still keep only the brand's own advertiser name. The total shown ("~830 results") is then meaningless — count the brand's own ads yourself.
+- **Brands with common-word names** (an everyday word, a colour, a mood): a plain search returns hundreds of unrelated ads. Search "<brand> <category>" (e.g. "<brand> coffee") and still keep only the brand's own advertiser name. The total shown ("~830 results") is then meaningless — count the brand's own ads yourself.
 - **Creator partnership ads** show as "<creator> with <Brand>". Count them as the brand's ads and note them separately — a high share means the brand runs on creator content.
 - The page text can be very long; read it once, and stop scrolling when the brand's own ads have clearly ended.
 - For each brand record: number of active ads ("~55 results" is the search total, so count the brand's own), and for up to 10 ads: start date, days running, format (video length shows as 0:20, 0:30), first line of text (the hook), offer, CTA, versions ("2 ads use this creative and text", "This ad has multiple versions"), and the destination domain (own site, Zepto, Amazon…).
@@ -75,5 +75,5 @@ If the user is signed in to a tool such as Helium 10, Jungle Scout, SellerApp, P
 
 ## Brand-name search (who bids on your name)
 
-Search the user's brand name exactly as shoppers type it ("rage coffee") on each marketplace checked. Record every listing in the top 20 with keyword type "Brand name". Any **sponsored** listing from another brand is a competitor paying to intercept the user's own shoppers — report it in "Who bids on your name". Brand-store banners at the top count too; note them with rank 0.
+Search the user's brand name exactly as shoppers type it ("<brand> <category>") on each marketplace checked. Record every listing in the top 20 with keyword type "Brand name". Any **sponsored** listing from another brand is a competitor paying to intercept the user's own shoppers — report it in "Who bids on your name". Brand-store banners at the top count too; note them with rank 0.
 - If something fails twice, stop retrying, note it, and move on.
