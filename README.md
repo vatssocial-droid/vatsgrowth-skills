@@ -6,9 +6,9 @@ Each skill teaches Claude a complete, India-ready marketing workflow: it asks th
 
 | Skill | What it does | Status |
 | --- | --- | --- |
-| [Vatsgrowth Campaign Planner](skills/vatsgrowth-campaign-planner) | Brief or product link → personas by city and tier, hooks in your language, platform-ready ad copy, UGC briefs, image prompts, test plan, ASCI check | v1.3.0 |
-| [Vatsgrowth D2C Competitor Decoder](skills/vatsgrowth-d2c-competitor-decoder) | Your brand vs 2–4 competitors: live ads (Meta, Google) and the marketplace shelf (Amazon, Flipkart, Blinkit, Zepto) → scorecard, keyword battle, who bids on your name, Steal / Avoid / Gap, actions per team | v1.1.0 |
-| [Vatsgrowth Ad Creative Audit](skills/vatsgrowth-ad-creative-audit) | A brand's live ads (Meta Ad Library, YouTube ads) → funnel map by stage, each top ad judged for its stage on six lenses, video storylines, designer tests and measured contrast, Steal / Avoid / Gap, pre-launch checklist | v1.0.0 |
+| [Vatsgrowth Campaign Planner](skills/vatsgrowth-campaign-planner) | Brief or product link → personas by city and tier, hooks in your language, platform-ready ad copy, UGC briefs, image prompts, test plan, ASCI check | v1.3.1 |
+| [Vatsgrowth D2C Competitor Decoder](skills/vatsgrowth-d2c-competitor-decoder) | Your brand vs 2–4 competitors: live ads (Meta, Google) and the marketplace shelf (Amazon, Flipkart, Blinkit, Zepto) → scorecard, keyword battle, who bids on your name, Steal / Avoid / Gap, actions per team | v1.1.1 |
+| [Vatsgrowth Ad Creative Audit](skills/vatsgrowth-ad-creative-audit) | A brand's live ads (Meta Ad Library, YouTube ads) → funnel map by stage, each top ad judged for its stage on six lenses, video storylines, designer tests and measured contrast, Steal / Avoid / Gap, pre-launch checklist | v1.0.1 |
 | Vatsgrowth Marketplace Report Cleaner | Cleans Amazon, Flipkart, Meta and quick-commerce exports into one sheet | Coming soon |
 | Vatsgrowth Wasted Spend Auditor | Finds ad spend that never converts | Coming soon |
 
