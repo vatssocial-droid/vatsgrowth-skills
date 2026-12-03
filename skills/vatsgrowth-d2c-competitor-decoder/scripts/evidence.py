@@ -7,7 +7,7 @@ Adds a thin source/date strip below a screenshot (no watermark on the image)
 and blurs any boxes passed with --blur (use this for public figures).
 
 Usage:
-    python evidence.py in.png out.png --source "Meta Ad Library - Bevzilla" \
+    python evidence.py in.png out.png --source "Meta Ad Library - Competitor B" \
         [--blur x0,y0,x1,y1 ...] [--when "2 Dec 2026, 14:40"] [--label Vatsgrowth]
 
 Box coordinates are in the screenshot's own pixels.
