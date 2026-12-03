@@ -32,8 +32,9 @@ def hex_rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def shelf_summary(f):
-    """Paid slots and top-20 presence per brand per keyword."""
+def shelf_summary(f, short=False):
+    """Paid slots and top-20 presence per brand per keyword. short=True keeps the compared brands
+    plus the top 3 other brands per keyword (for the PDF); the Excel keeps everything."""
     out = {}
     for s in f.get("shelf", []):
         if is_brand_kw(f, s.get("keyword", "")):
@@ -50,8 +51,15 @@ def shelf_summary(f):
                 d["paid"] += 1
             d["best_rank"] = min(d["best_rank"], rank)
     rows = []
+    compared = {b_.lower() for b_ in [f.get("brand", "")] + list(f.get("competitors", []))}
+    others_seen = {}
     for (plat, kw, brand), d in sorted(out.items(), key=lambda x: (x[0][0], x[0][1], -x[1]["paid"],
                                                                   x[1]["best_rank"])):
+        if short and brand.lower() not in compared:
+            n = others_seen.get((plat, kw), 0)
+            if n >= 3 or d["listings"] == 0:
+                continue
+            others_seen[(plat, kw)] = n + 1
         rows.append({"platform": plat, "keyword": kw, "brand": brand, "listings": d["listings"],
                      "paid": d["paid"], "best_rank": d["best_rank"] if d["best_rank"] < 999 else ""})
     return rows
@@ -106,6 +114,18 @@ def label(a, basis):
     return f"{a} ({basis[a]})" if basis.get(a) else a
 
 
+def is_focus(f, x):
+    """True when a listing/ad is the focus product (or no focus product was set)."""
+    if not f.get("focus_product"):
+        return True
+    return x.get("focus") is not False
+
+
+def rank_label(x):
+    r = _rank(x)
+    return "Top banner" if r == 0 else ("" if r == 999 else str(r))
+
+
 def keyword_battle(f):
     """One row per platform + keyword: how each compared brand shows up in the top 20."""
     brands = [f.get("brand", "")] + list(f.get("competitors", []))
@@ -116,9 +136,14 @@ def keyword_battle(f):
     for (plat, kw), items in groups.items():
         row = {"keyword": f"{plat} · {kw}", "type": kw_types(f).get(kw, "")}
         for br in brands:
-            mine = [x for x in items if str(x.get("brand", "")).lower() == br.lower() and 1 <= _rank(x) <= 20]
+            alls = [x for x in items if str(x.get("brand", "")).lower() == br.lower() and 1 <= _rank(x) <= 20]
+            mine = [x for x in alls if is_focus(f, x)]
+            other = len(alls) - len(mine)
             paid = sum(1 for x in mine if x.get("sponsored") is True)
-            row[br] = f"#{min(_rank(x) for x in mine)} · {paid} paid of {len(mine)}" if mine else "Not in top 20"
+            cell = f"#{min(_rank(x) for x in mine)} · {paid} paid of {len(mine)}" if mine else "Not in top 20"
+            if other:
+                cell += f" (+{other} other product{'s' if other > 1 else ''})"
+            row[br] = cell
         rows.append(row)
     return brands, rows
 
@@ -132,7 +157,42 @@ def name_bidders(f):
             searched = True
             if s.get("sponsored") is True and str(s.get("brand", "")).lower() != me:
                 out.append(s)
-    return searched, sorted(out, key=_rank)
+    return searched, [dict(x, rank=rank_label(x)) for x in sorted(out, key=_rank)]
+
+
+def own_off_focus(f):
+    """The user's own paid listings on their brand-name search that are NOT the focus product."""
+    me = f.get("brand", "").lower()
+    return [x for x in f.get("shelf", []) if is_brand_kw(f, x.get("keyword", "")) and x.get("sponsored") is True
+            and str(x.get("brand", "")).lower() == me and not is_focus(f, x)]
+
+
+def add_link(paragraph, text, url, colour):
+    """Short clickable link text instead of a long printed URL."""
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.shared import Pt
+    if not url:
+        r = paragraph.add_run(text)
+        r.font.size = Pt(9)
+        return
+    rid = paragraph.part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+                                   is_external=True)
+    h = OxmlElement("w:hyperlink")
+    h.set(qn("r:id"), rid)
+    run = OxmlElement("w:r")
+    rpr = OxmlElement("w:rPr")
+    for tag, val in (("w:color", colour.lstrip("#")), ("w:sz", "18"), ("w:u", "single")):
+        el = OxmlElement(tag)
+        el.set(qn("w:val"), val)
+        rpr.append(el)
+    run.append(rpr)
+    t = OxmlElement("w:t")
+    t.text = text
+    t.set(qn("xml:space"), "preserve")
+    run.append(t)
+    h.append(run)
+    paragraph._p.append(h)
 
 
 def build_word(f, b, path):
@@ -269,7 +329,8 @@ def build_word(f, b, path):
     lines = [(b.get("label", "Vatsgrowth").upper() + " · D2C COMPETITOR DECODER", 10, True, A, 20),
              (f.get("brand", ""), 30, True, WHITE, 4),
              ("vs " + ", ".join(f.get("competitors", [])), 18, True, WHITE, 8),
-             (f"{f.get('date', '')}  ·  {f.get('mode', '')} mode", 11, False, WHITE, 20)]
+             (f"{f.get('date', '')}  ·  {f.get('mode', '')} mode" + (f"  ·  Focus: {f['focus_product']}" if f.get("focus_product") else "")
+              + (f"  ·  Audience: {f['audience']}" if f.get("audience") else ""), 11, False, WHITE, 20)]
     first = True
     for text, size, bold, color, after in lines:
         para = c.paragraphs[0] if first and not c.paragraphs[0].text else c.add_paragraph()
@@ -460,11 +521,12 @@ def build_word(f, b, path):
             r = p.add_run("Read as: best position in the top 20 · paid listings out of all listings. Green = holds paid slots.")
             r.italic, r.font.size, r.font.color.rgb = True, Pt(8.5), GREY
         searched, bidders = name_bidders(f)
+        off = own_off_focus(f)
         if searched:
             heading(f"Who Bids on Your Name — '{f.get('brand', '')}' searches")
             if bidders:
                 table(["Platform", "#", "Brand bidding", "Product"], ["platform", "rank", "brand", "title"], bidders,
-                      [24, 10, 40, CW - 74])
+                      [22, 20, 38, CW - 80])
                 p = doc.add_paragraph()
                 r = p.add_run("These brands pay to appear when shoppers search for you by name. Defend with your own "
                               "brand-name ads and check this weekly.")
@@ -473,9 +535,14 @@ def build_word(f, b, path):
                 p = doc.add_paragraph()
                 r = p.add_run("No other brand's paid listing appeared on your brand-name search. Good — recheck monthly.")
                 r.font.size = Pt(9.5)
+            if off:
+                p = doc.add_paragraph()
+                r = p.add_run(f"Your own paid slot here is for another product ({off[0].get('title', '')}), "
+                              f"not {f.get('focus_product')} — so the focus product is undefended on your name.")
+                r.bold, r.font.size = True, Pt(9.5)
         heading("Shelf Snapshot")
         table(["Platform", "Keyword", "Brand", "Listings in top 20", "Paid slots", "Best rank"],
-              ["platform", "keyword", "brand", "listings", "paid", "best_rank"], shelf_summary(f))
+              ["platform", "keyword", "brand", "listings", "paid", "best_rank"], shelf_summary(f, short=True))
         top_list = [dict(s, sponsored="Paid" if s.get("sponsored") is True else
                          ("Organic" if s.get("sponsored") is False else "Unknown"))
                     for s in f["shelf"] if str(s.get("rank", "99")).isdigit() and int(s["rank"]) <= 10
@@ -499,16 +566,35 @@ def build_word(f, b, path):
         for s in shots:
             p = doc.add_paragraph()
             p.paragraph_format.keep_with_next = True
-            p.add_run().add_picture(s["path"], width=Mm(CW))
+            try:
+                from PIL import Image as _I
+                with _I.open(s["path"]) as im_:
+                    iw, ih = im_.size
+                wmm = min(CW, 100.0 * iw / ih)  # max 100 mm tall: two screenshots per page
+            except Exception:
+                wmm = CW
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.add_run().add_picture(s["path"], width=Mm(wmm))
             cap = doc.add_paragraph()
             r = cap.add_run(s.get("caption", ""))
             r.italic, r.font.size, r.font.color.rgb = True, Pt(8.5), GREY
 
     heading("Limits and Sources")
     for lim in f.get("limits", []):
-        doc.add_paragraph(lim, style="List Bullet")
-    for s in f.get("sources", []):
-        doc.add_paragraph(f"{s.get('name', '')}: {s.get('url', '')}", style="List Bullet")
+        para = doc.add_paragraph(style="List Bullet")
+        para.paragraph_format.space_after = Pt(1)
+        rr = para.add_run(lim)
+        rr.font.size = Pt(9)
+    if f.get("sources"):
+        p = doc.add_paragraph()
+        p.paragraph_format.space_before = Pt(6)
+        r = p.add_run("Sources (click to open): ")
+        r.bold, r.font.size = True, Pt(9)
+        for i, s_ in enumerate(f.get("sources", [])):
+            if i:
+                sep = p.add_run("  ·  ")
+                sep.font.size = Pt(9)
+            add_link(p, s_.get("name", s_.get("url", "")), s_.get("url", ""), b["primary"])
     doc.save(path)
 
 
