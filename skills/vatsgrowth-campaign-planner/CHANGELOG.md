@@ -2,8 +2,11 @@
 
 Vatsgrowth Skills by Vaibhav Vats · CC BY 4.0
 
+## 1.3.1 — 3 Dec 2026
+- Removed brand names from the changelog; the skill stays brand-independent.
+
 ## 1.3.0 — 1 Dec 2026
-Changes from live tests (Root Botanie in Quick mode, Rage Coffee in Express mode):
+Changes from live tests in Quick and Express modes:
 - Quick mode asks for the product link first and reads the category from it.
 - Opens the hero product's own page when given a collection page.
 - Language nudge when the chosen language doesn't fit the region, plus a language test.

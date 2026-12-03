@@ -6,7 +6,7 @@ license: CC BY 4.0 — Vatsgrowth Skills by Vaibhav Vats. Keep the attribution w
 
 # Vatsgrowth Campaign Planner
 
-A Vatsgrowth Skill by **Vaibhav Vats**. Version 1.3.0 (see `CHANGELOG.md`). Licensed CC BY 4.0 (see `LICENSE.md`).
+A Vatsgrowth Skill by **Vaibhav Vats**. Version 1.3.1 (see `CHANGELOG.md`). Licensed CC BY 4.0 (see `LICENSE.md`).
 
 This skill turns a brief into a campaign plan that a performance marketing, D2C or marketplace team in India can launch. It is built around one idea: **an ad works when the right person, in the right place, hears the right promise in their own language, about the right pack.** Generic "target audience: 25–40 urban" plans fail in India because a Bengaluru techie, a Lucknow homemaker and a Coimbatore college student are different buyers, on different platforms, buying different pack sizes. So the skill spends real effort on intake before it writes a single hook.
 
