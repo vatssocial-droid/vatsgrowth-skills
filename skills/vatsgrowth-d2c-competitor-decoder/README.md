@@ -21,7 +21,7 @@ Compare one focus product (e.g. a yeast protein), a product range or the whole b
 Needs **Claude in Chrome** or the **Claude desktop app** (it researches live pages).
 
 ## Sample
-`assets/sample-findings.json` is a labelled live test (a coffee brand vs two competitors, 2 Dec 2026). Ask the skill for a demo report and it builds the Word/PDF/Excel from this file (screenshots and logos aren't bundled, so the demo shows names only).
+`assets/sample-findings.json` is a labelled, anonymised test (Brand A, a coffee brand, vs Competitor B and C). Ask the skill for a demo report and it builds the Word/PDF/Excel from this file (screenshots and logos aren't bundled, so the demo shows names only).
 
 ## Install (Claude.ai)
 1. Download the `.skill` file from Releases.

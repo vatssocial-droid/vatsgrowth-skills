@@ -2,6 +2,9 @@
 
 Vatsgrowth Skills by Vaibhav Vats · CC BY 4.0
 
+## 1.1.1 — 3 Dec 2026
+- Removed all real brand names: examples are now generic and the demo file is anonymised (Brand A vs Competitor B and C).
+
 ## 1.1.0 — 3 Dec 2026
 - Focus question (one product / a range / the whole brand), as in the Campaign Planner; only matching products are counted, and an own paid slot for another product on your brand-name search is flagged.
 - Optional audience/region line that shapes the actions.

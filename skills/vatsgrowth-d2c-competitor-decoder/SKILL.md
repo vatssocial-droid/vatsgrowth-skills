@@ -6,7 +6,7 @@ license: CC BY 4.0 — Vatsgrowth Skills by Vaibhav Vats. Keep the attribution w
 
 # Vatsgrowth D2C Competitor Decoder
 
-A Vatsgrowth Skill by **Vaibhav Vats**. Version 1.1.0 (see `CHANGELOG.md`). Licensed CC BY 4.0 (see `LICENSE.md`).
+A Vatsgrowth Skill by **Vaibhav Vats**. Version 1.1.1 (see `CHANGELOG.md`). Licensed CC BY 4.0 (see `LICENSE.md`).
 
 **The goal:** show the user who they are competing with, how those competitors are winning, and where the open space is — with evidence. It covers two battlefields: **ads** (what competitors say and keep paying for) and the **shelf** (who wins the marketplace search, at what price). The output is decisions for three teams, not a data dump.
 
@@ -32,7 +32,7 @@ Ask **Q1: Which mode?** — Snapshot / Full. Use the AskUserQuestion tool (or th
 
 > Send me:
 > 1. **Your brand** — product link, or brand name + website
-> 2. **Competitors** — names are enough (e.g. "Bevzilla, Sleepy Owl"); links optional
+> 2. **Competitors** — names are enough (e.g. "Competitor B, Competitor C"); links optional
 > 3. *(Optional)* **City or pincode** for marketplace and quick-commerce results (default: Delhi NCR)
 > 4. *(Optional)* **Audience or region** in a few words (e.g. "North India gym-goers", "working women in metros")
 
@@ -67,14 +67,14 @@ Open the user's product page (and the hero product's own page if they gave a col
 
 Ask the user to tick: **2 in Snapshot** (suggest one Category + one other), **up to 5 in Full**, with an "Other — type your own" option. If they tick more than the mode allows, ask once: *Run all <n>? (adds about 2 minutes per extra keyword)* / *Keep the first <limit>*. Don't decide silently.
 
-Always add one more search yourself, without asking: **the user's own brand name** (e.g. "rage coffee") on each marketplace you check. It shows which competitors pay to appear when shoppers look for the user by name. Record it with type "Brand name" — it does not count towards the keyword limit.
+Always add one more search yourself, without asking: **the user's own brand name** (e.g. "<brand> coffee") on each marketplace you check. It shows which competitors pay to appear when shoppers look for the user by name. Record it with type "Brand name" — it does not count towards the keyword limit.
 
 ## Screen 5 — Research (short progress lines)
 
 Follow `references/sources-playbook.md`. Post a one-line update after each source so the user knows it's moving, e.g.:
-> ✓ Meta — Bevzilla 23 active ads, Sleepy Owl 25, you 4
-> ✓ Amazon "instant coffee" — 6 paid slots in the top 20; 2 are Bevzilla
-> ✓ Amazon "rage coffee" (your name) — 2 competitor ads on your own brand search
+> ✓ Meta — Competitor B 23 active ads, Competitor C 25, you 4
+> ✓ Amazon "instant coffee" — 6 paid slots in the top 20; 2 are Competitor B
+> ✓ Amazon "<your brand>" (your name) — 2 competitor ads on your own brand search
 > ⚠ Blinkit — no results for pincode 201301; skipping, noted in the report
 
 **Screenshots.** Don't assume whether the browser can save screenshots: take the first one with save-to-disk and check whether an image file came back. If it did, capture evidence as you go: each marketplace search results page (paid slots visible), each brand's Meta Ad Library results, and the competitor product pages you used. Then run `scripts/evidence.py` on each one to add a thin strip below the image with the source and capture time (no watermark on the screenshot itself). If an ad or page shows a celebrity or other public figure, blur that person with the same script (pass the face/person box) before it goes into the report, and add a note such as "Celebrity-led ad (film actor) — person blurred". Never save an unblurred photo of a public figure into a file. If the browser can't save screenshots, skip them and keep links (Ad Library ID links, product URLs) as evidence instead.
