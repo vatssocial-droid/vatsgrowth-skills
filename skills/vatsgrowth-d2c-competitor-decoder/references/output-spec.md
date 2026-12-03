@@ -12,6 +12,8 @@ Vatsgrowth Skills by Vaibhav Vats · CC BY 4.0
   "mode": "Snapshot | Full",
   "location": "Noida 201303 (Amazon delivery location)",
   "keywords": ["instant coffee", "coffee with frother", "rage coffee"],
+  "focus_product": "Fermented Yeast Protein",
+  "audience": "North India gym-goers",
   "keyword_types": {"instant coffee": "Category", "coffee with frother": "Use or benefit", "rage coffee": "Brand name"},
   "area_basis": {"Message": "Meta ads", "Shelf visibility": "Amazon · 2 keywords"},
   "cover": {"summary": "3–4 lines", "checked": ["Meta Ad Library: active ads of all 3 brands", "Amazon search: instant coffee, coffee with frother"],
@@ -29,7 +31,7 @@ Vatsgrowth Skills by Vaibhav Vats · CC BY 4.0
            "format": "", "hook": "", "offer": "", "cta": "", "versions": "", "destination": "", "notes": ""}],
   "shelf": [{"platform": "", "keyword": "", "rank": 1, "sponsored": true, "brand": "", "title": "", "pack": "",
              "price": "", "price_per_unit": "", "mrp": "", "discount": "", "coupon": "", "rating": "", "reviews": "",
-             "sales_signal": "", "badges": ""}],
+             "sales_signal": "", "badges": "", "focus": true}],
   "handover_hooks": [{"gap": "", "hook": "", "angle": ""}],
   "screenshots": [{"path": "", "caption": ""}],
   "limits": ["..."],
@@ -57,3 +59,7 @@ Footer on every page: **Built with Vatsgrowth Skills · by Vaibhav Vats · linke
 
 Sheets: `Scorecard` · `Ads found` · `Shelf snapshot` · `Keywords` (with types and the keyword battle) · `Bids on your name` · `Handover to Campaign Planner` · `About`.
 The Shelf snapshot sheet has a summary block on top: paid slots and top-20 presence per brand per keyword.
+
+## Focus product
+
+When `focus_product` is set, add `"focus": true` or `"focus": false` to every `shelf` row and `ads` item. Only focus rows count in the keyword battle; the user's own off-focus paid listing on the brand-name search is called out ("your paid slot here is for another product"). A banner above the results is recorded with `"rank": 0` and printed as "Top banner".
