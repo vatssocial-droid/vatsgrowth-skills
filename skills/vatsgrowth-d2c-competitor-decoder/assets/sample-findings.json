@@ -1,8 +1,8 @@
 {
-  "brand": "Rage Coffee",
+  "brand": "Brand A",
   "competitors": [
-    "Bevzilla",
-    "Sleepy Owl"
+    "Competitor B",
+    "Competitor C"
   ],
   "date": "2 Dec 2026",
   "mode": "Snapshot",
@@ -10,7 +10,7 @@
   "keywords": [
     "instant coffee",
     "coffee with frother",
-    "rage coffee"
+    "brand a coffee"
   ],
   "branding": {
     "label": "Vatsgrowth",
@@ -18,7 +18,7 @@
     "accent": "#E0A526",
     "logo": null
   },
-  "headline": "Bevzilla is out-talking Rage on Meta and owns the 'coffee with frother' shelf on Amazon; Sleepy Owl buys the top slots for 'instant coffee' and even bids on Rage's own name. Rage advertises a ₹299 frother kit but doesn't show up where frother buyers search.",
+  "headline": "Competitor B is out-talking Brand A on Meta and owns the 'coffee with frother' shelf on Amazon; Competitor C buys the top slots for 'instant coffee' and even bids on Brand A's own name. Brand A advertises a ₹299 frother kit but doesn't show up where frother buyers search.",
   "areas": [
     "Message",
     "Offers",
@@ -31,7 +31,7 @@
   ],
   "scorecard": [
     {
-      "brand": "Rage Coffee",
+      "brand": "Brand A",
       "ratings": {
         "Message": "Behind",
         "Offers": "Even",
@@ -46,7 +46,7 @@
         "Message": "All 4 active Meta ads carry the same frother + 30 sachets message",
         "Offers": "₹299 for 30 Silk Blend sachets + free frother, 'limited time'",
         "Ad strength": "4 own ads, all started 16 Nov 2026; no creator partnership ads",
-        "Traffic destination": "All ads go to ragecoffee.com",
+        "Traffic destination": "All ads go to brand-a.example",
         "Shelf visibility": "1 paid listing near #18 for 'instant coffee'; not in the top 20 for 'coffee with frother'; holds #1–#22 on its own name",
         "Price": "Lowest entry kit of the three (₹299 with frother)",
         "Proof": "3.1K reviews on the Amazon listing seen; no numbers or social proof in ads",
@@ -54,7 +54,7 @@
       }
     },
     {
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "ratings": {
         "Message": "Leading",
         "Offers": "Leading",
@@ -69,7 +69,7 @@
         "Message": "Build-your-own-box choice story plus café-cost comparison (₹16 a cup vs ₹200+)",
         "Offers": "'Pick any 4 for ₹599' running since 13 Jul 2026; new ₹399 kit with frother",
         "Ad strength": "~78 results incl. many creator partnership ads; new kit launched with many variants",
-        "Traffic destination": "All ads go to bevzilla.co",
+        "Traffic destination": "All ads go to competitor b.co",
         "Shelf visibility": "Holds #1–#8 for 'coffee with frother' (4 paid); 1 paid + 1 organic for 'instant coffee'",
         "Price": "₹159/100g on Amazon 2×200g pack (55% off)",
         "Proof": "'25 million+ sold', '22,000+ kits sold in 3 months'; 8.4K reviews on sachet pack",
@@ -77,7 +77,7 @@
       }
     },
     {
-      "brand": "Sleepy Owl",
+      "brand": "Competitor C",
       "ratings": {
         "Message": "Even",
         "Offers": "Even",
@@ -92,8 +92,8 @@
         "Message": "Protein coffee push in 2026 plus free-mug combos",
         "Offers": "Free mug combos; frother + 48 free sachets; NEWJAR20 code",
         "Ad strength": "Free-mug combo ads running since Jun 2025 (~17 months)",
-        "Traffic destination": "All ads go to sleepyowl.co",
-        "Shelf visibility": "#1 paid for 'instant coffee' with 4+ paid listings; sponsored brand banner on 'coffee with frother'; bids on 'rage coffee'",
+        "Traffic destination": "All ads go to competitorc.co",
+        "Shelf visibility": "#1 paid for 'instant coffee' with 4+ paid listings; sponsored brand banner on 'coffee with frother'; bids on 'brand a coffee'",
         "Price": "₹549 for 100g French Vanilla, highest of the three",
         "Proof": "1.3K–1.5K reviews on top listings",
         "Quick commerce": "Not part of a Snapshot run"
@@ -103,35 +103,35 @@
   "steal": [
     {
       "what": "A 'pick your own box' offer that lets buyers choose flavours",
-      "evidence": "Bevzilla 'Pick any 4 ₹599' has run ~142 days with many versions — long run time suggests it pays back"
+      "evidence": "Competitor B 'Pick any 4 ₹599' has run ~142 days with many versions — long run time suggests it pays back"
     },
     {
       "what": "Proof numbers inside the ad",
-      "evidence": "Bevzilla ads say '25 million+ sold' and '22,000+ kits sold in 3 months'"
+      "evidence": "Competitor B ads say '25 million+ sold' and '22,000+ kits sold in 3 months'"
     },
     {
       "what": "Creator partnership ads alongside brand ads",
-      "evidence": "Bevzilla runs ads with 8+ creators (food, café and lifestyle pages)"
+      "evidence": "Competitor B runs ads with 8+ creators (food, café and lifestyle pages)"
     }
   ],
   "avoid": [
     {
       "what": "Running only one offer across every ad",
-      "evidence": "All 4 Rage ads repeat the same ₹299 frother offer — fatigue risk within weeks"
+      "evidence": "All 4 Brand A ads repeat the same ₹299 frother offer — fatigue risk within weeks"
     },
     {
-      "what": "Fighting Sleepy Owl head-on for the top Amazon paid slots on the broad keyword",
-      "evidence": "Sleepy Owl holds 4+ sponsored slots for 'instant coffee'; bids there are likely expensive"
+      "what": "Fighting Competitor C head-on for the top Amazon paid slots on the broad keyword",
+      "evidence": "Competitor C holds 4+ sponsored slots for 'instant coffee'; bids there are likely expensive"
     },
     {
       "what": "Leaving your own brand-name search undefended",
-      "evidence": "Sleepy Owl runs sponsored listings at #23–#24 on 'rage coffee'; Rage holds #1–#22 today, so keep its brand-name ads running"
+      "evidence": "Competitor C runs sponsored listings at #23–#24 on 'brand a coffee'; Brand A holds #1–#22 today, so keep its brand-name ads running"
     }
   ],
   "gap": [
     {
-      "what": "Rage's frother kit is missing where frother buyers search",
-      "evidence": "'coffee with frother' on Amazon: Bevzilla #1–#8, Sleepy Owl brand banner and #15; Rage not in the top 20, though its only Meta offer is a frother kit"
+      "what": "Brand A's frother kit is missing where frother buyers search",
+      "evidence": "'coffee with frother' on Amazon: Competitor B #1–#8, Competitor C brand banner and #15; Brand A not in the top 20, though its only Meta offer is a frother kit"
     },
     {
       "what": "Gifting / Secret Santa angle for December",
@@ -139,11 +139,11 @@
     },
     {
       "what": "Hinglish and regional creatives",
-      "evidence": "Only one Hinglish Bevzilla ad seen; none from Sleepy Owl or Rage"
+      "evidence": "Only one Hinglish Competitor B ad seen; none from Competitor C or Brand A"
     },
     {
-      "what": "Cost-per-cup message for Rage",
-      "evidence": "Rage kit works out to about ₹10 a sachet but no ad says it; Bevzilla owns the ₹16-a-cup line"
+      "what": "Cost-per-cup message for Brand A",
+      "evidence": "Brand A kit works out to about ₹10 a sachet but no ad says it; Competitor B owns the ₹16-a-cup line"
     }
   ],
   "actions": {
@@ -152,21 +152,21 @@
       "Test 2–3 creator partnership ads (home café, office desk) before Christmas"
     ],
     "Marketplace": [
-      "List the ₹299 frother kit on Amazon and bid on 'coffee with frother' — Bevzilla holds #1–#8 there",
-      "Keep brand-name ads on 'rage coffee' running; Sleepy Owl already bids on it",
+      "List the ₹299 frother kit on Amazon and bid on 'coffee with frother' — Competitor B holds #1–#8 there",
+      "Keep brand-name ads on 'brand a coffee' running; Competitor C already bids on it",
       "Move spend from the broad 'instant coffee' term to use and flavour keywords"
     ],
     "Brand": [
       "Put one proof number in every ad (reviews, cups sold)",
-      "Build a 'pick any 3' or gift box to answer Bevzilla's choice offer"
+      "Build a 'pick any 3' or gift box to answer Competitor B's choice offer"
     ]
   },
   "ads": [
     {
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "platform": "Meta",
       "library_id": "2224940921679340",
-      "link": "https://www.facebook.com/ads/library/?id=2224940921679340",
+      "link": "https://www.facebook.com/ads/library/",
       "start_date": "13 Jul 2026",
       "days_running": 142,
       "format": "Image/carousel",
@@ -174,14 +174,14 @@
       "offer": "Pick any 4 for ₹599",
       "cta": "Shop now",
       "versions": "Many (Oct–Nov refreshes, Diwali)",
-      "destination": "bevzilla.co",
+      "destination": "competitor b.co",
       "notes": "Build-your-own-box"
     },
     {
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "platform": "Meta",
       "library_id": "1800203068780899",
-      "link": "https://www.facebook.com/ads/library/?id=1800203068780899",
+      "link": "https://www.facebook.com/ads/library/",
       "start_date": "21 Nov 2026",
       "days_running": 11,
       "format": "Creator partnership",
@@ -189,11 +189,11 @@
       "offer": "New ₹399 kit (24 sachets + frother)",
       "cta": "Shop now",
       "versions": "2",
-      "destination": "bevzilla.co",
+      "destination": "competitor b.co",
       "notes": "With Her Cafe Diaries"
     },
     {
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "platform": "Meta",
       "library_id": "",
       "link": "",
@@ -204,14 +204,14 @@
       "offer": "50% off, was ₹799",
       "cta": "Shop now",
       "versions": "Several",
-      "destination": "bevzilla.co",
+      "destination": "competitor b.co",
       "notes": "Cost-per-cup angle"
     },
     {
-      "brand": "Sleepy Owl",
+      "brand": "Competitor C",
       "platform": "Meta",
       "library_id": "1288434315979967",
-      "link": "https://www.facebook.com/ads/library/?id=1288434315979967",
+      "link": "https://www.facebook.com/ads/library/",
       "start_date": "23 Jun 2025",
       "days_running": 527,
       "format": "Image",
@@ -219,11 +219,11 @@
       "offer": "Free mug with combo",
       "cta": "Shop now",
       "versions": "Several",
-      "destination": "sleepyowl.co",
+      "destination": "competitorc.co",
       "notes": "Longest-running ad seen"
     },
     {
-      "brand": "Sleepy Owl",
+      "brand": "Competitor C",
       "platform": "Meta",
       "library_id": "",
       "link": "",
@@ -234,11 +234,11 @@
       "offer": "Free sachets with frother",
       "cta": "Shop now",
       "versions": "Several",
-      "destination": "sleepyowl.co",
+      "destination": "competitorc.co",
       "notes": ""
     },
     {
-      "brand": "Sleepy Owl",
+      "brand": "Competitor C",
       "platform": "Meta",
       "library_id": "",
       "link": "",
@@ -249,14 +249,14 @@
       "offer": "30% off",
       "cta": "Shop now",
       "versions": "Many (Jan–Aug)",
-      "destination": "sleepyowl.co",
+      "destination": "competitorc.co",
       "notes": "Main 2026 push"
     },
     {
-      "brand": "Rage Coffee",
+      "brand": "Brand A",
       "platform": "Meta",
       "library_id": "2374911536694472",
-      "link": "https://www.facebook.com/ads/library/?id=2374911536694472",
+      "link": "https://www.facebook.com/ads/library/",
       "start_date": "16 Nov 2026",
       "days_running": 16,
       "format": "Image",
@@ -264,7 +264,7 @@
       "offer": "₹299, limited time",
       "cta": "Shop now",
       "versions": "4 (same message)",
-      "destination": "ragecoffee.com",
+      "destination": "brand-a.example",
       "notes": "Only offer running"
     }
   ],
@@ -274,7 +274,7 @@
       "keyword": "instant coffee",
       "rank": 1,
       "sponsored": true,
-      "brand": "Sleepy Owl",
+      "brand": "Competitor C",
       "title": "French Vanilla instant coffee",
       "pack": "100g",
       "price": "₹549",
@@ -292,7 +292,7 @@
       "keyword": "instant coffee",
       "rank": 2,
       "sponsored": true,
-      "brand": "Sorry Sugar",
+      "brand": "Other brand 3",
       "title": "Instant coffee",
       "pack": "",
       "price": "₹399",
@@ -310,7 +310,7 @@
       "keyword": "instant coffee",
       "rank": 3,
       "sponsored": true,
-      "brand": "Liceria&Co",
+      "brand": "Other brand 4",
       "title": "Instant coffee",
       "pack": "",
       "price": "₹799",
@@ -328,7 +328,7 @@
       "keyword": "instant coffee",
       "rank": 4,
       "sponsored": true,
-      "brand": "Sleepy Owl",
+      "brand": "Competitor C",
       "title": "Filter Kaapi instant coffee",
       "pack": "2×100g",
       "price": "₹649",
@@ -346,7 +346,7 @@
       "keyword": "instant coffee",
       "rank": 5,
       "sponsored": false,
-      "brand": "Bru",
+      "brand": "Other brand 2",
       "title": "Instant coffee",
       "pack": "200g",
       "price": "₹364",
@@ -364,7 +364,7 @@
       "keyword": "instant coffee",
       "rank": 6,
       "sponsored": false,
-      "brand": "Nescafé",
+      "brand": "Other brand 1",
       "title": "Gold instant coffee",
       "pack": "",
       "price": "₹632",
@@ -382,7 +382,7 @@
       "keyword": "instant coffee",
       "rank": 7,
       "sponsored": false,
-      "brand": "Nescafé",
+      "brand": "Other brand 1",
       "title": "Classic instant coffee",
       "pack": "",
       "price": "₹339",
@@ -400,7 +400,7 @@
       "keyword": "instant coffee",
       "rank": 8,
       "sponsored": true,
-      "brand": "Sleepy Owl",
+      "brand": "Competitor C",
       "title": "French Vanilla",
       "pack": "",
       "price": "",
@@ -418,7 +418,7 @@
       "keyword": "instant coffee",
       "rank": 9,
       "sponsored": true,
-      "brand": "Sleepy Owl",
+      "brand": "Competitor C",
       "title": "Intense Java",
       "pack": "",
       "price": "₹299",
@@ -436,7 +436,7 @@
       "keyword": "instant coffee",
       "rank": 10,
       "sponsored": true,
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "title": "Classic instant coffee",
       "pack": "2×200g",
       "price": "₹636",
@@ -454,7 +454,7 @@
       "keyword": "instant coffee",
       "rank": 11,
       "sponsored": false,
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "title": "60 sachets, 4 flavours",
       "pack": "60 sachets",
       "price": "₹239",
@@ -472,7 +472,7 @@
       "keyword": "instant coffee",
       "rank": 12,
       "sponsored": false,
-      "brand": "Sleepy Owl",
+      "brand": "Competitor C",
       "title": "10 sachets",
       "pack": "10 sachets",
       "price": "₹83",
@@ -490,7 +490,7 @@
       "keyword": "instant coffee",
       "rank": 18,
       "sponsored": true,
-      "brand": "Rage Coffee",
+      "brand": "Brand A",
       "title": "Dark Chocolate instant coffee",
       "pack": "100g",
       "price": "₹449",
@@ -508,7 +508,7 @@
       "keyword": "coffee with frother",
       "rank": 1,
       "sponsored": true,
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "title": "Flavoured coffee sachets with frother, 48 pouches",
       "pack": "",
       "price": "₹300",
@@ -526,7 +526,7 @@
       "keyword": "coffee with frother",
       "rank": 2,
       "sponsored": true,
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "title": "24 coffee sachets & frother",
       "pack": "",
       "price": "₹232",
@@ -544,7 +544,7 @@
       "keyword": "coffee with frother",
       "rank": 3,
       "sponsored": true,
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "title": "Chocolate & mocha coffee with rechargeable frother",
       "pack": "",
       "price": "₹461",
@@ -562,7 +562,7 @@
       "keyword": "coffee with frother",
       "rank": 4,
       "sponsored": true,
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "title": "Assorted instant coffee 128g",
       "pack": "",
       "price": "₹213",
@@ -580,7 +580,7 @@
       "keyword": "coffee with frother",
       "rank": 5,
       "sponsored": false,
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "title": "24 coffee sachets & frother",
       "pack": "",
       "price": "₹232",
@@ -598,7 +598,7 @@
       "keyword": "coffee with frother",
       "rank": 6,
       "sponsored": false,
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "title": "24 assorted coffee & electric frother combo",
       "pack": "",
       "price": "₹344",
@@ -616,7 +616,7 @@
       "keyword": "coffee with frother",
       "rank": 7,
       "sponsored": false,
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "title": "Cafe Coffee Kit with frother 56g",
       "pack": "",
       "price": "₹257",
@@ -634,7 +634,7 @@
       "keyword": "coffee with frother",
       "rank": 8,
       "sponsored": false,
-      "brand": "Bevzilla",
+      "brand": "Competitor B",
       "title": "Flavoured coffee sachets with frother, 48 pouches",
       "pack": "",
       "price": "₹300",
@@ -652,7 +652,7 @@
       "keyword": "coffee with frother",
       "rank": 9,
       "sponsored": false,
-      "brand": "Finleys",
+      "brand": "Other brand 5",
       "title": "24 instant coffee multipack with frother",
       "pack": "",
       "price": "₹190",
@@ -670,7 +670,7 @@
       "keyword": "coffee with frother",
       "rank": 10,
       "sponsored": false,
-      "brand": "Beany Day",
+      "brand": "Other brand 6",
       "title": "Instant coffee duo + free frother",
       "pack": "",
       "price": "₹551",
@@ -688,7 +688,7 @@
       "keyword": "coffee with frother",
       "rank": 11,
       "sponsored": false,
-      "brand": "AGARO",
+      "brand": "Other brand 7",
       "title": "Milk frother (no coffee)",
       "pack": "",
       "price": "₹457",
@@ -706,7 +706,7 @@
       "keyword": "coffee with frother",
       "rank": 15,
       "sponsored": false,
-      "brand": "Sleepy Owl",
+      "brand": "Competitor C",
       "title": "Frother & coffee kit",
       "pack": "",
       "price": "₹592",
@@ -721,11 +721,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 1,
       "sponsored": true,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹428",
       "price_per_unit": "",
@@ -739,11 +739,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 2,
       "sponsored": true,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹683",
       "price_per_unit": "",
@@ -757,11 +757,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 3,
       "sponsored": true,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹742",
       "price_per_unit": "",
@@ -775,11 +775,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 4,
       "sponsored": true,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹837",
       "price_per_unit": "",
@@ -793,11 +793,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 5,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹911",
       "price_per_unit": "",
@@ -811,11 +811,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 6,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹428",
       "price_per_unit": "",
@@ -829,11 +829,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 7,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹837",
       "price_per_unit": "",
@@ -847,11 +847,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 8,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹281",
       "price_per_unit": "",
@@ -865,11 +865,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 9,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹371",
       "price_per_unit": "",
@@ -883,11 +883,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 10,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹428",
       "price_per_unit": "",
@@ -901,11 +901,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 11,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹270",
       "price_per_unit": "",
@@ -919,11 +919,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 12,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹683",
       "price_per_unit": "",
@@ -937,11 +937,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 13,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹162",
       "price_per_unit": "",
@@ -955,11 +955,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 14,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹428",
       "price_per_unit": "",
@@ -973,11 +973,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 15,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹475",
       "price_per_unit": "",
@@ -991,11 +991,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 16,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹999",
       "price_per_unit": "",
@@ -1009,11 +1009,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 17,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹332",
       "price_per_unit": "",
@@ -1027,11 +1027,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 18,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹199",
       "price_per_unit": "",
@@ -1045,11 +1045,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 19,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹152",
       "price_per_unit": "",
@@ -1063,11 +1063,11 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 20,
       "sponsored": false,
-      "brand": "Rage Coffee",
-      "title": "Rage Coffee listing",
+      "brand": "Brand A",
+      "title": "Brand A listing",
       "pack": "",
       "price": "₹380",
       "price_per_unit": "",
@@ -1081,10 +1081,10 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 23,
       "sponsored": true,
-      "brand": "Sleepy Owl",
+      "brand": "Competitor C",
       "title": "Original 100% Arabica instant coffee 100g",
       "pack": "",
       "price": "₹425",
@@ -1099,10 +1099,10 @@
     },
     {
       "platform": "Amazon",
-      "keyword": "rage coffee",
+      "keyword": "brand a coffee",
       "rank": 24,
       "sponsored": true,
-      "brand": "Sleepy Owl",
+      "brand": "Competitor C",
       "title": "Premium instant coffee sachets, pack of 48",
       "pack": "",
       "price": "₹475",
@@ -1145,19 +1145,19 @@
     },
     {
       "path": "shots/frother.jpg",
-      "caption": "Amazon 'coffee with frother' — Sleepy Owl sponsored brand banner on top; Bevzilla holds #1–#8 below"
+      "caption": "Amazon 'coffee with frother' — Competitor C sponsored brand banner on top; Competitor B holds #1–#8 below"
     },
     {
-      "path": "shots/bevzilla.jpg",
-      "caption": "Bevzilla on Meta Ad Library — own ads plus creator partnership ads"
+      "path": "shots/competitor b.jpg",
+      "caption": "Competitor B on Meta Ad Library — own ads plus creator partnership ads"
     },
     {
-      "path": "shots/sleepyowl.jpg",
-      "caption": "Sleepy Owl on Meta Ad Library"
+      "path": "shots/competitorc.jpg",
+      "caption": "Competitor C on Meta Ad Library"
     },
     {
-      "path": "shots/rage.jpg",
-      "caption": "Rage Coffee on Meta Ad Library — 4 ads, one message"
+      "path": "shots/brand a.jpg",
+      "caption": "Brand A on Meta Ad Library — 4 ads, one message"
     }
   ],
   "limits": [
@@ -1182,14 +1182,14 @@
       "url": "https://www.amazon.in/s?k=coffee+with+frother"
     },
     {
-      "name": "Amazon.in search: rage coffee",
-      "url": "https://www.amazon.in/s?k=rage+coffee"
+      "name": "Amazon.in search: brand a coffee",
+      "url": "https://www.amazon.in/s?k=brand+a+coffee"
     }
   ],
   "keyword_types": {
     "instant coffee": "Category",
     "coffee with frother": "Use or benefit",
-    "rage coffee": "Brand name"
+    "brand a coffee": "Brand name"
   },
   "area_basis": {
     "Message": "Meta ads",
@@ -1202,11 +1202,11 @@
     "Quick commerce": "not checked"
   },
   "cover": {
-    "summary": "Rage has the cheapest starter kit of the three, but it is being out-shouted. Bevzilla runs many offers and creator ads on Meta and holds #1–#8 on Amazon for 'coffee with frother' — the exact product Rage is advertising. Sleepy Owl buys the top paid slots for 'instant coffee' and places ads on searches for 'rage coffee'. Rage's biggest open door: bring its frother kit to the searches where buyers already look for it.",
+    "summary": "Brand A has the cheapest starter kit of the three, but it is being out-shouted. Competitor B runs many offers and creator ads on Meta and holds #1–#8 on Amazon for 'coffee with frother' — the exact product Brand A is advertising. Competitor C buys the top paid slots for 'instant coffee' and places ads on searches for 'brand a coffee'. Brand A's biggest open door: bring its frother kit to the searches where buyers already look for it.",
     "checked": [
-      "Meta Ad Library: all active ads of Rage, Bevzilla and Sleepy Owl (offers, run time, creators, landing pages)",
+      "Meta Ad Library: all active ads of Brand A, Competitor B and Competitor C (offers, run time, creators, landing pages)",
       "Amazon search, top 20: 'instant coffee' (category) and 'coffee with frother' (use)",
-      "Amazon search for 'rage coffee': who bids on Rage's own name",
+      "Amazon search for 'brand a coffee': who bids on Brand A's own name",
       "Brand websites, for logos only"
     ],
     "not_checked": [
@@ -1215,6 +1215,6 @@
       "Ad spend, sales numbers and ROAS — not public",
       "Other keywords (flavour, gifting)"
     ],
-    "main_suggestion": "Put the ₹299 frother kit on Amazon search for 'coffee with frother' this week (listing + sponsored ads) — Bevzilla holds #1–#8 there today and Rage is absent."
+    "main_suggestion": "Put the ₹299 frother kit on Amazon search for 'coffee with frother' this week (listing + sponsored ads) — Competitor B holds #1–#8 there today and Brand A is absent."
   }
 }
