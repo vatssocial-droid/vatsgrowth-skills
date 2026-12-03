@@ -2,6 +2,9 @@
 
 Vatsgrowth Skills by Vaibhav Vats · CC BY 4.0
 
+## 1.0.1 — 3 Dec 2026
+- Removed all real brand names: examples are now generic.
+
 ## 1.0.0 — 3 Dec 2026
 - Brand name in → funnel map of all live Meta ads (awareness, consideration, conversion, remarketing; destinations; creator share) and YouTube video ads from the Google Ads Transparency Center (ads only).
 - Each top ad reviewed whole (creative, text, headline, CTA, destination) for its funnel job on six lenses: Attention, Message & story, Design craft, Brand, Audience & people, Platform fit.

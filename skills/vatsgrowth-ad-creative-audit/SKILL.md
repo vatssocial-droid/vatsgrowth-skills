@@ -6,7 +6,7 @@ license: CC BY 4.0 — see LICENSE.md
 
 # Vatsgrowth Ad Creative Audit
 
-A Vatsgrowth Skill by **Vaibhav Vats**. Version 1.0.0 (see `CHANGELOG.md`). Licensed CC BY 4.0 (see `LICENSE.md`).
+A Vatsgrowth Skill by **Vaibhav Vats**. Version 1.0.1 (see `CHANGELOG.md`). Licensed CC BY 4.0 (see `LICENSE.md`).
 
 Review **ads only** — never organic posts or channel videos — and always the **whole ad as people see it**: the creative plus its text, headline, CTA button and where it sends people. A creative can only be judged against **its job in the brand's funnel**: a plain pack shot is weak as an awareness ad but can be exactly right as a remarketing ad; a creator video that shows the product at 38 seconds can be right if the story earns it. So the review always starts with the funnel, then judges each ad for its job.
 
@@ -39,7 +39,7 @@ If one brand is the user's own, ask once: *Want me to check unreleased drafts to
 Follow `references/capture-playbook.md`:
 - **Meta:** open the brand's own advertiser page in the Ad Library (pick it from the *Advertisers* list, not a keyword search). Load all active ads and read every card: text, headline, CTA, destination, format, start date, creator partnership. Classify each ad's **funnel stage** from its signals (framework §1) and count: stages, destinations (own site, Amazon, Blinkit, Zepto, Instamart…), formats, creator share.
 - **YouTube:** the Google Ads Transparency Center (`?region=IN&domain=<brand site>&format=VIDEO&platform=YOUTUBE`): count the video ads, open the top ones, note "Last shown", the companion headline and product feed. **If the brand has no YouTube video ads, skip YouTube and say so** — never substitute channel videos.
-- Progress lines, e.g. `✓ Yogabars · 77 live Meta ads · 26 send to quick commerce` and `✓ YouTube · 7 video ads, top one last shown 2 Dec`.
+- Progress lines, e.g. `✓ Brand B · 77 live Meta ads · 26 send to quick commerce` and `✓ YouTube · 7 video ads, top one last shown 2 Dec`.
 
 Remarketing and targeting are **not shown** in the Ad Library; the stage is an inference from signals. Say so in the report and show the signal next to every tag.
 
@@ -59,7 +59,7 @@ Then review each ad **for its stage** on the six lenses (framework §3): Attenti
 
 ## Screen 6 — First look and checkpoint
 
-Show in chat: a 2-line headline; each brand's funnel in one line (e.g. "Yogabars: 49% consideration · 36% conversion · 12% awareness · 3% remarketing; 26 of 77 ads send to quick commerce"); a table of ads × lenses with stage and verdict; the 3 biggest fixes. Ask: *"Anything to change before I build the report — a stage you think is wrong, an ad to drop?"* Nothing goes into files before this.
+Show in chat: a 2-line headline; each brand's funnel in one line (e.g. "Brand B: 49% consideration · 36% conversion · 12% awareness · 3% remarketing; 26 of 77 ads send to quick commerce"); a table of ads × lenses with stage and verdict; the 3 biggest fixes. Ask: *"Anything to change before I build the report — a stage you think is wrong, an ad to drop?"* Nothing goes into files before this.
 
 ## Screen 7 — Output choices
 
