@@ -8,6 +8,9 @@ Compare your D2C brand with 2–4 competitors in minutes: their live ads on Meta
 - **Snapshot** — you + 2 competitors, Meta + Amazon, 2 keywords + who bids on your brand name. Under 1 minute of your time; ~8–10 minutes of research.
 - **Full** — you + up to 4 competitors, all sources, up to 5 keywords + the brand-name check. 2–3 minutes of your time; ~20–25 minutes of research.
 
+## Focus
+Compare one focus product (e.g. a yeast protein), a product range or the whole brand. With a focus product, only competitors' matching products are counted.
+
 ## What the report shows
 - **Cover:** summary, what was checked and what wasn't, and the one main suggestion. Brand logos if you choose.
 - **Scorecard:** 8 areas rated Leading / Even / Behind, each with what it's based on in brackets, e.g. *Shelf visibility (Amazon · 2 keywords)*.

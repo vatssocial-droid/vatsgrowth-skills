@@ -6,7 +6,7 @@ license: CC BY 4.0 — Vatsgrowth Skills by Vaibhav Vats. Keep the attribution w
 
 # Vatsgrowth D2C Competitor Decoder
 
-A Vatsgrowth Skill by **Vaibhav Vats**. Version 1.0.0 (see `CHANGELOG.md`). Licensed CC BY 4.0 (see `LICENSE.md`).
+A Vatsgrowth Skill by **Vaibhav Vats**. Version 1.1.0 (see `CHANGELOG.md`). Licensed CC BY 4.0 (see `LICENSE.md`).
 
 **The goal:** show the user who they are competing with, how those competitors are winning, and where the open space is — with evidence. It covers two battlefields: **ads** (what competitors say and keep paying for) and the **shelf** (who wins the marketplace search, at what price). The output is decisions for three teams, not a data dump.
 
@@ -33,7 +33,15 @@ Ask **Q1: Which mode?** — Snapshot / Full. Use the AskUserQuestion tool (or th
 > Send me:
 > 1. **Your brand** — product link, or brand name + website
 > 2. **Competitors** — names are enough (e.g. "Bevzilla, Sleepy Owl"); links optional
-> 3. *(Optional)* **City or pincode** for quick-commerce results (default: Delhi NCR)
+> 3. *(Optional)* **City or pincode** for marketplace and quick-commerce results (default: Delhi NCR)
+> 4. *(Optional)* **Audience or region** in a few words (e.g. "North India gym-goers", "working women in metros")
+
+Then ask **Q1b: Focus** (one question, options), the same scope question as the Vatsgrowth Campaign Planner:
+- *One focus product* (default when the link is a product page) — name it, e.g. "Fermented Yeast Protein"
+- *A product range* — name the range
+- *The whole brand*
+
+If the link is a collection or category page, list its products and ask which one is the focus. With a focus product or range, compare competitors' **matching** products only (their yeast protein, not their whey), and tag every listing and ad you record with `"focus": true/false`. The user's own listings for other products still get recorded (they matter on the brand-name search) but are not counted as the focus product's paid slots. Put the focus in `focus_product` and the audience in `audience` in findings.json; use the audience to shape the actions (language, creator type, region).
 
 If the user gives no competitors, suggest 3 from what you find (the brands that appear most on Amazon/Flipkart for the main keyword, and in the Meta Ad Library for the category) and ask them to confirm.
 
@@ -57,7 +65,7 @@ Open the user's product page (and the hero product's own page if they gave a col
 | **Flavour, format or pack** | hazelnut coffee, coffee sachets | Easier to win; shows pack and price gaps |
 | **Price or gifting** | coffee gift box, coffee under 300 | Seasonal and deal-led demand |
 
-Ask the user to tick: **2 in Snapshot** (suggest one Category + one other), **up to 5 in Full**, with an "Other — type your own" option.
+Ask the user to tick: **2 in Snapshot** (suggest one Category + one other), **up to 5 in Full**, with an "Other — type your own" option. If they tick more than the mode allows, ask once: *Run all <n>? (adds about 2 minutes per extra keyword)* / *Keep the first <limit>*. Don't decide silently.
 
 Always add one more search yourself, without asking: **the user's own brand name** (e.g. "rage coffee") on each marketplace you check. It shows which competitors pay to appear when shoppers look for the user by name. Record it with type "Brand name" — it does not count towards the keyword limit.
 
@@ -69,7 +77,7 @@ Follow `references/sources-playbook.md`. Post a one-line update after each sourc
 > ✓ Amazon "rage coffee" (your name) — 2 competitor ads on your own brand search
 > ⚠ Blinkit — no results for pincode 201301; skipping, noted in the report
 
-**Screenshots.** When screenshots come back with a saved image file (Claude in Chrome's screenshot with save-to-disk; the Claude desktop app's browser usually saves them too), capture evidence as you go: each marketplace search results page (paid slots visible), each brand's Meta Ad Library results, and the competitor product pages you used. Then run `scripts/evidence.py` on each one to add a thin strip below the image with the source and capture time (no watermark on the screenshot itself). If an ad or page shows a celebrity or other public figure, blur that person with the same script (pass the face/person box) before it goes into the report, and add a note such as "Celebrity-led ad (film actor) — person blurred". Never save an unblurred photo of a public figure into a file. If the browser can't save screenshots, skip them and keep links (Ad Library ID links, product URLs) as evidence instead.
+**Screenshots.** Don't assume whether the browser can save screenshots: take the first one with save-to-disk and check whether an image file came back. If it did, capture evidence as you go: each marketplace search results page (paid slots visible), each brand's Meta Ad Library results, and the competitor product pages you used. Then run `scripts/evidence.py` on each one to add a thin strip below the image with the source and capture time (no watermark on the screenshot itself). If an ad or page shows a celebrity or other public figure, blur that person with the same script (pass the face/person box) before it goes into the report, and add a note such as "Celebrity-led ad (film actor) — person blurred". Never save an unblurred photo of a public figure into a file. If the browser can't save screenshots, skip them and keep links (Ad Library ID links, product URLs) as evidence instead.
 
 ## Screen 6 — First look and checkpoint
 
@@ -82,7 +90,7 @@ Nothing goes into files before this confirmation. If the user corrects something
 ## Screen 7 — Output choices
 
 - **Q6: Format** — Word + Excel (default) / PDF + Excel / all three.
-- **Q7: Branding** — Vatsgrowth colours (default: maroon `#7A1F2B`, gold `#E0A526`) / their brand's colours (ask for name, two colours, optional logo). The Vatsgrowth credit line in the footer stays either way — it's the licence condition.
+- **Q7: Branding** — Vatsgrowth colours (default: maroon `#7A1F2B`, gold `#E0A526`) / *my brand's colours — take them from our website* (pick the main colour and an accent from the brand's own site or logo; show the two hex codes in one line) / *I'll give the colours* (name, two colours, optional logo). The Vatsgrowth credit line in the footer stays either way — it's the licence condition.
 - **Q8: Brand logos in the report?** — *Yes, add my logo and the competitors' logos* / *No, names only* (default). If yes: open each brand's website home page in the browser, take a screenshot with save-to-disk (zoom in if the logo is small), and cut the logo out with `python scripts/logo.py shot.png logo_<brand>.png --box x0,y0,x1,y1`. Use each logo exactly as it appears — never redraw, recolour or reshape it. If a clean logo can't be captured, use the name for that brand and carry on. Logos appear on the cover and in the scorecard; the report is for internal use.
 
 ## Screen 8 — Delivery
@@ -111,7 +119,7 @@ Then reply with: the file names and one line on what's in each, the **main sugge
 
 ## Quality bar
 
-Before delivering, check: every rating has evidence and a basis in brackets; the cover has the summary, checked / not covered lists and the main suggestion; the user's own brand is scored as honestly as competitors; the limits section is present; screenshots carry the source/time strip and no unblurred public figures; actions are specific enough to do this week.
+Before delivering, check: with a focus product, only matching products are counted (no whey in a yeast-protein comparison); every rating has evidence and a basis in brackets; the cover has the summary, checked / not covered lists and the main suggestion; the user's own brand is scored as honestly as competitors; the limits section is present; screenshots carry the source/time strip and no unblurred public figures; actions are specific enough to do this week.
 
 Every output carries this footer:
 **Built with Vatsgrowth Skills · by Vaibhav Vats · linkedin.com/in/vatsvaibhav · Licence: CC BY 4.0**

@@ -2,6 +2,14 @@
 
 Vatsgrowth Skills by Vaibhav Vats · CC BY 4.0
 
+## 1.1.0 — 3 Dec 2026
+- Focus question (one product / a range / the whole brand), as in the Campaign Planner; only matching products are counted, and an own paid slot for another product on your brand-name search is flagged.
+- Optional audience/region line that shapes the actions.
+- Asks before running more keywords than the mode allows.
+- Screenshots: tries one save first instead of assuming.
+- Brand colours can be taken from the brand's own website.
+- Report: two screenshots per page, a shorter shelf table in the PDF (full list in Excel), sources as short links, "Top banner" instead of rank 0, focus and audience on the cover.
+
 ## 1.0.0 — 2 Dec 2026
 - First release: Snapshot and Full modes; Meta Ad Library, Google Ads Transparency Center, Amazon.in, Flipkart, Blinkit and Zepto.
 - 8-area scorecard, Steal / Avoid / Gap, actions for Performance, Marketplace and Brand teams.
