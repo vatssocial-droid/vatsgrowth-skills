@@ -1,0 +1,7 @@
+interface:
+  display_name: "Vatsgrowth Creative Studio"
+  short_description: "Finished ads from your product and logo: images with headline, offer and ad copy, plus Google Flow video plans"
+  brand_color: "#7A1F2B"
+  default_prompt: "Make an ad for my product"
+policy:
+  allow_implicit_invocation: true
