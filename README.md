@@ -12,8 +12,8 @@ Each skill teaches Claude a complete, India-ready marketing workflow: it asks th
 | [Vatsgrowth Creative Director](skills/vatsgrowth-creative-director) | **Claude skill.** Claude plans, scans live ads, discusses ideas with you, has ChatGPT or Gemini draw the ads in your Chrome, checks every word and the pack, compares with live ads, and gives boards plus a run report | v1.1.0 |
 | [Vatsgrowth Creative Studio — ChatGPT](skills/vatsgrowth-creative-studio) | **ChatGPT skill.** Brand sheet, brief, idea bank, finished ad images with ad copy, Improve mode, Google Flow video plans | v1.6.0 |
 | [Vatsgrowth Creative Studio — Gemini](skills/vatsgrowth-creative-studio-gemini) | **Gemini skill.** The same flow as instructions plus knowledge files for a Gemini skill (Gem) | v1.6.0 |
-| Vatsgrowth Marketplace Report Cleaner | Cleans Amazon, Flipkart, Meta and quick-commerce exports into one sheet | Coming soon |
-| Vatsgrowth Wasted Spend Auditor | Finds ad spend that never converts | Coming soon |
+| [Vatsgrowth Social Media Design Planning Kit](skills/vatsgrowth-social-media-design-planning-kit) | **Claude skill.** Design research on top Indian and global brand grids in your industry (captured and decoded), 2 design directions with 6–12 real posts each made in ChatGPT or Gemini, a 12-post Instagram grid per direction, and a takeaway PDF | v1.0.0 |
+| Vatsgrowth Marketplace Report Cleaner | Cleans Amazon, Flipkart, Meta and quick-commerce exports into one sheet, then finds ad spend that never converts | Coming soon |
 
 ## Install a skill (Claude.ai)
 1. Download the `.skill` file from [Releases](../../releases), or download the skill's folder as a .zip.
