@@ -1,0 +1,1325 @@
+{
+ "brand": "Brand A",
+ "date": "8 Dec 2026",
+ "mode": "Quick (test run)",
+ "subtitle": "Fictional demo: brand, competitor and creator names are made up; numbers are kept from a real test so the format is realistic.",
+ "branding": {
+  "label": "Vatsgrowth",
+  "primary": "#7A1F2B",
+  "accent": "#E0A526"
+ },
+ "window": "Instagram, 9 Sep to 8 Dec 2026 (90 days). Collab posts, tags and 'Paid partnership' labels, plus the Meta Ad Library.",
+ "brief_in": {
+  "product": "Brand A premium makhana: 5+ and 6 suta grades; Raw, Peri-Peri, Magic Masala",
+  "goal": "Awareness: teach buyers what suta grade means, and show hygienic machine roasting",
+  "tiers": "Micro + Macro mix (Quick mode: 15 checked)",
+  "platforms": "Instagram",
+  "language_region": "Hindi and English; North India first",
+  "budget": "Not set yet (ask before outreach)"
+ },
+ "tiles": [
+  {
+   "value": "39",
+   "label": "competitor creators found"
+  },
+  {
+   "value": "39",
+   "label": "creator posts in 90 days"
+  },
+  {
+   "value": "5 of 39",
+   "label": "carry a 'Paid partnership' label"
+  },
+  {
+   "value": "15",
+   "label": "creators on your shortlist"
+  }
+ ],
+ "cover": {
+  "summary": "In the last 90 days, Competitor B, Competitor C and Competitor D worked with 39 creators across 39 posts. Competitor B runs bursts with big food creators and Kolkata creators; Competitor C uses mostly Delhi comedy and lifestyle micro-creators whose Reels travel far beyond their follower count. None of the 39 is a nutritionist or a label-reading creator, so the 'quality and grade' voice is open. We checked 15 new creators, kept 11, and added 4 who already worked with Competitor C: 15 on the shortlist.",
+  "checked": [
+   "Instagram posts and tags of Competitor B, Competitor C and Competitor D (90 days)",
+   "Creator profiles: followers, bio, public email",
+   "Last 10-12 Reels of every shortlisted creator",
+   "Meta Ad Library: keyword search for creator partnership ads",
+   "#makhana, #makhanarecipe, #healthysnacksindia for new creators"
+  ],
+  "not_checked": [
+   "Competitor E: profile restricted to scrapers",
+   "YouTube creators (Quick mode is Instagram only)",
+   "Real reach, audience cities and age (only in the creator's insights)",
+   "Creator rates (ask in outreach)",
+   "Stories and deleted posts"
+  ],
+  "main_suggestion": "Own the 'grade and hygiene' story with 2 label-reading or nutrition creators (Macro), and get the snack moment from 3-4 Delhi comedy micro-creators. Boost the best post as a partnership ad: no competitor is doing that."
+ },
+ "competitors": [
+  {
+   "label": "Competitor B",
+   "handle": "@competitor_b",
+   "followers": 139223,
+   "creators": 20,
+   "collab_posts": 16,
+   "paid_labelled": 4,
+   "creator_ads": 0,
+   "tier_mix": "10 Micro · 10 Macro",
+   "top_post": "@creator_32 (Micro): 67.4M views",
+   "note": ""
+  },
+  {
+   "label": "Competitor C",
+   "handle": "@competitor_c",
+   "followers": 29297,
+   "creators": 16,
+   "collab_posts": 6,
+   "paid_labelled": 1,
+   "creator_ads": 0,
+   "tier_mix": "3 Nano · 13 Micro",
+   "top_post": "@creator_36 (Micro): 781K views",
+   "note": "Snacks made with makhana flour; sold on Blinkit, Zepto, Instamart"
+  },
+  {
+   "label": "Competitor D",
+   "handle": "@competitor_d",
+   "followers": 13483,
+   "creators": 3,
+   "collab_posts": 0,
+   "paid_labelled": 0,
+   "creator_ads": 0,
+   "tier_mix": "3 Nano",
+   "top_post": "@creator_38 (Nano): 4K views",
+   "note": ""
+  },
+  {
+   "label": "Competitor E",
+   "handle": "@competitor_e",
+   "followers": 28774,
+   "creators": "-",
+   "collab_posts": "-",
+   "paid_labelled": "-",
+   "creator_ads": "not checked",
+   "top_post": "Profile restricted: could not read",
+   "note": "Restricted profile: scraper could not read posts or tags"
+  }
+ ],
+ "insights": [
+  {
+   "title": "Competitor B buys reach in bursts",
+   "detail": "12 creator posts (10 collabs) went live between 15 and 23 Oct, 8 of them from Kolkata creators: a planned regional wave, likely timed to the Pujas. Its biggest creator posts crossed 30M views. This is a scale play your budget won't match yet."
+  },
+  {
+   "title": "Competitor C gets more views than followers",
+   "detail": "Its two best posts came from creators with 21K and 70K followers, and reached 781K and 736K views. Comedy and relatable skits made the snack travel. This is the play to copy on a small budget."
+  },
+  {
+   "title": "Nobody owns 'quality'",
+   "detail": "Of the 39 competitor creators, most make comedy, lifestyle or food-review content; one makes healthy food swaps. None is a nutritionist or a label-reading creator. Brand A's grade and hygiene story has no creator voice in this category yet."
+  },
+  {
+   "title": "Only 5 of 39 posts carry a 'Paid partnership' label",
+   "detail": "Most are collab posts with the brand as co-author, which shows a brand tie-up. ASCI asks for a clear label on any paid or gifted post. Doing it right protects Brand A and costs nothing."
+  },
+  {
+   "title": "No creator partnership ads found",
+   "detail": "A keyword search of the Meta Ad Library showed Competitor C running its own catalogue, image and video ads, but no ads run through creators' handles. Boosting your best creator Reel as a partnership ad is open ground."
+  }
+ ],
+ "competitor_creators": [
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_36",
+   "followers": 20899,
+   "tier": "Micro",
+   "niche": "Comedy / drama",
+   "city": "Delhi / Ranchi",
+   "date": "2026-10-15",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 781246,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "managed by agency (a talent agency)"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_10",
+   "followers": 70118,
+   "tier": "Micro",
+   "niche": "Comedy / drama",
+   "city": "",
+   "date": "2026-10-06",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 735520,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "creator@example.com"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_14",
+   "followers": 72452,
+   "tier": "Micro",
+   "niche": "Funny / relatable",
+   "city": "Delhi",
+   "date": "2026-10-23",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 333467,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "no email in bio"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_53",
+   "followers": 33761,
+   "tier": "Micro",
+   "niche": "Comedy / fun",
+   "city": "",
+   "date": "2026-10-16",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 72614,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "creator@example.com"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_16",
+   "followers": 22087,
+   "tier": "Micro",
+   "niche": "Food / fun",
+   "city": "",
+   "date": "2026-11-18",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 42628,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "no contact in bio"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_21",
+   "followers": 34639,
+   "tier": "Micro",
+   "niche": "Corporate fashion / lifestyle",
+   "city": "Mumbai",
+   "date": "2026-11-23",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 36288,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "creator@example.com"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_49",
+   "followers": 26076,
+   "tier": "Micro",
+   "niche": "Comedy skits",
+   "city": "Delhi",
+   "date": "2026-10-19",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 17951,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "creator@example.com"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_29",
+   "followers": 56373,
+   "tier": "Micro",
+   "niche": "Fitness / career / food",
+   "city": "",
+   "date": "2026-11-18",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 17863,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "DM for enquiries"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_31",
+   "followers": 16168,
+   "tier": "Micro",
+   "niche": "Comedy / relatable",
+   "city": "Delhi",
+   "date": "2026-10-13",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 13097,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "creator@example.com"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_33",
+   "followers": 16884,
+   "tier": "Micro",
+   "niche": "Lifestyle / aesthetic",
+   "city": "Delhi",
+   "date": "2026-10-14",
+   "how": "Tag",
+   "paid_label": true,
+   "views": 9187,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "no email in bio"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_39",
+   "followers": 2737,
+   "tier": "Nano",
+   "niche": "Lifestyle",
+   "city": "Chennai / Bengaluru",
+   "date": "2026-09-29",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 8742,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "DM for collab"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_48",
+   "followers": 10991,
+   "tier": "Micro",
+   "niche": "Comedy / student",
+   "city": "Bengaluru",
+   "date": "2026-10-08",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 5603,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "no contact in bio"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_40",
+   "followers": 1139,
+   "tier": "Nano",
+   "niche": "Fashion / beauty",
+   "city": "",
+   "date": "2026-12-08",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 5495,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "DM for collab"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_25",
+   "followers": 32330,
+   "tier": "Micro",
+   "niche": "Product tries / UGC",
+   "city": "",
+   "date": "2026-12-02",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 4398,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "DM for collab / UGC"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_51",
+   "followers": 17832,
+   "tier": "Micro",
+   "niche": "Vegetarian food",
+   "city": "Guwahati",
+   "date": "2026-11-11",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 1511,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "creator@example.com"
+  },
+  {
+   "brand_label": "Competitor C",
+   "username": "creator_30",
+   "followers": 118,
+   "tier": "Nano",
+   "niche": "Lifestyle",
+   "city": "",
+   "date": "2026-11-20",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 1426,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "too small"
+  },
+  {
+   "brand_label": "Competitor D",
+   "username": "creator_38",
+   "followers": 1322,
+   "tier": "Nano",
+   "niche": "Lifestyle / marketing",
+   "city": "Delhi",
+   "date": "2026-09-18",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 4064,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "no contact in bio"
+  },
+  {
+   "brand_label": "Competitor D",
+   "username": "creator_13",
+   "followers": 1914,
+   "tier": "Nano",
+   "niche": "Mom & baby / UGC",
+   "city": "",
+   "date": "2026-09-25",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 413,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "creator@example.com"
+  },
+  {
+   "brand_label": "Competitor D",
+   "username": "creator_44",
+   "followers": 5,
+   "tier": "Nano",
+   "niche": "Snack finds",
+   "city": "",
+   "date": "2026-09-21",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 166,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "too small"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_32",
+   "followers": 22632,
+   "tier": "Micro",
+   "niche": "Food bites",
+   "city": "",
+   "date": "2026-09-13",
+   "how": "Tag",
+   "paid_label": true,
+   "views": 67435141,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "no contact in bio"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_04",
+   "followers": 479904,
+   "tier": "Macro",
+   "niche": "Cooking",
+   "city": "",
+   "date": "2026-09-18",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 35544333,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "creator@example.com"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_03",
+   "followers": 136005,
+   "tier": "Macro",
+   "niche": "Healthy food swaps",
+   "city": "Gurgaon",
+   "date": "2026-09-16",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 32688353,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "no email in bio"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_47",
+   "followers": 41478,
+   "tier": "Micro",
+   "niche": "Cooking",
+   "city": "",
+   "date": "2026-09-17",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 16644322,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "DM for collab"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_06",
+   "followers": 287012,
+   "tier": "Macro",
+   "niche": "Relatable / lifestyle",
+   "city": "",
+   "date": "2026-10-23",
+   "how": "Collab",
+   "paid_label": true,
+   "views": 11907519,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "no email in bio"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_41",
+   "followers": 344822,
+   "tier": "Macro",
+   "niche": "Food experiments",
+   "city": "Bengaluru / Kerala",
+   "date": "2026-09-19",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 8746374,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "creator@example.com"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_05",
+   "followers": 53218,
+   "tier": "Micro",
+   "niche": "Comedy / storytelling",
+   "city": "",
+   "date": "2026-10-22",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 7304268,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "no email in bio"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_24",
+   "followers": 227932,
+   "tier": "Macro",
+   "niche": "Beauty / fashion",
+   "city": "Mumbai",
+   "date": "2026-10-21",
+   "how": "Collab",
+   "paid_label": true,
+   "views": 5430642,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "creator@example.com"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_34",
+   "followers": 99683,
+   "tier": "Micro",
+   "niche": "Food / pastry / travel",
+   "city": "Kolkata",
+   "date": "2026-10-16",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 2502700,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "creator@example.com"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_50",
+   "followers": 162303,
+   "tier": "Macro",
+   "niche": "Lifestyle / food / travel",
+   "city": "Kolkata",
+   "date": "2026-10-16",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 1418371,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "creator@example.com"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_26",
+   "followers": 602999,
+   "tier": "Macro",
+   "niche": "Food",
+   "city": "Kolkata",
+   "date": "2026-10-17",
+   "how": "Collab",
+   "paid_label": true,
+   "views": 832080,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "WhatsApp channel link only"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_17",
+   "followers": 81070,
+   "tier": "Micro",
+   "niche": "Lifestyle / makeup",
+   "city": "Kolkata",
+   "date": "2026-10-16",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 693160,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "no email in bio"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_46",
+   "followers": 608950,
+   "tier": "Macro",
+   "niche": "Life coach / personal growth",
+   "city": "",
+   "date": "2026-10-08",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 255450,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "collab link in bio"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_54",
+   "followers": 53787,
+   "tier": "Micro",
+   "niche": "Anime / food",
+   "city": "",
+   "date": "2026-09-19",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 186771,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "no contact in bio"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_52",
+   "followers": 127272,
+   "tier": "Macro",
+   "niche": "Fashion / beauty / lifestyle",
+   "city": "Kolkata",
+   "date": "2026-10-16",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 94936,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "no email in bio"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_23",
+   "followers": 199676,
+   "tier": "Macro",
+   "niche": "Finds / lifestyle",
+   "city": "Kolkata / Bengaluru",
+   "date": "2026-10-17",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 38311,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "no email in bio"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_01",
+   "followers": 42588,
+   "tier": "Micro",
+   "niche": "Food / travel",
+   "city": "Kolkata",
+   "date": "2026-10-16",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 30123,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "DM to collab"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_37",
+   "followers": 16835,
+   "tier": "Micro",
+   "niche": "Food / lifestyle",
+   "city": "Delhi / Assam",
+   "date": "2026-09-17",
+   "how": "Collab",
+   "paid_label": false,
+   "views": 27668,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "creator@example.com"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_19",
+   "followers": 94243,
+   "tier": "Micro",
+   "niche": "Food / places",
+   "city": "Kolkata",
+   "date": "2026-10-15",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 7837,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "restricted profile"
+  },
+  {
+   "brand_label": "Competitor B",
+   "username": "creator_07",
+   "followers": 11283,
+   "tier": "Micro",
+   "niche": "Lifestyle / skincare",
+   "city": "Dehradun",
+   "date": "2026-10-20",
+   "how": "Tag",
+   "paid_label": false,
+   "views": 1613,
+   "url": "https://www.instagram.com/p/EXAMPLE/",
+   "contact": "DM for collab"
+  }
+ ],
+ "shortlist_note": "Ranked by fit score. 11 new creators found from makhana and healthy-snack hashtags, plus 4 who already worked with Competitor C (proven in the category, but check exclusivity).",
+ "shortlist": [
+  {
+   "username": "creator_49",
+   "name": "Creator 49",
+   "followers": 26076,
+   "tier": "Micro",
+   "niche": "Comedy skits",
+   "city": "Delhi",
+   "median_views": 26344,
+   "avg_views": 107073.54545454546,
+   "view_rate": 1.0102776499463109,
+   "er": 0.025062785095587105,
+   "consistency": 0.8181818181818182,
+   "flags": [
+    "One viral Reel (566K) lifts the average; typical is 26.3K"
+   ],
+   "fit": {
+    "total": 83,
+    "category": 22,
+    "audience": 13,
+    "performance": 28,
+    "safety": 10,
+    "proof": 10
+   },
+   "why": "Delhi student comedy creator who tagged Competitor C in Oct; 26K followers, typical Reel 26K views.",
+   "watch_out": "Worked with a direct competitor in Oct: ask about exclusivity",
+   "contact": {
+    "email": "creator@example.com",
+    "note": "email in bio"
+   },
+   "found_via": "Competitor C creator"
+  },
+  {
+   "username": "creator_53",
+   "name": "Creator 53",
+   "followers": 33761,
+   "tier": "Micro",
+   "niche": "Comedy / fun",
+   "city": "",
+   "median_views": 52418.0,
+   "avg_views": 110343.33333333333,
+   "view_rate": 1.5526198868516927,
+   "er": 0.051092999378790874,
+   "consistency": 0.6666666666666666,
+   "flags": [
+    "Likes hidden on most Reels: engagement can't be checked"
+   ],
+   "fit": {
+    "total": 82,
+    "category": 24,
+    "audience": 13,
+    "performance": 30,
+    "safety": 5,
+    "proof": 10
+   },
+   "why": "Already did a collab for Competitor C (73K views). Comedy that sells a snack moment.",
+   "watch_out": "Worked with a direct competitor in Oct: ask about exclusivity",
+   "contact": {
+    "email": "creator@example.com",
+    "note": "email in bio"
+   },
+   "found_via": "Competitor C creator"
+  },
+  {
+   "username": "creator_27",
+   "name": "Creator 27",
+   "followers": 890477,
+   "tier": "Macro",
+   "niche": "Healthy meals, kids tiffin",
+   "city": "Hyderabad",
+   "median_views": 138834.5,
+   "avg_views": 150656.91666666666,
+   "view_rate": 0.15591025933291933,
+   "er": 0.012704054365892233,
+   "consistency": 0.6666666666666666,
+   "flags": [],
+   "fit": {
+    "total": 78,
+    "category": 27,
+    "audience": 12,
+    "performance": 19,
+    "safety": 15,
+    "proof": 5
+   },
+   "why": "Healthy meals and kids' tiffin ideas for parents; steady 100K+ views on most Reels. Makhana fits her tiffin and snack content.",
+   "watch_out": "Macro rates; book early for festive months",
+   "contact": {
+    "email": "",
+    "note": "Link-in-bio page"
+   },
+   "found_via": "#makhanarecipe"
+  },
+  {
+   "username": "creator_45",
+   "name": "Creator 45",
+   "followers": 778408,
+   "tier": "Macro",
+   "niche": "Clean eating, label reading",
+   "city": "",
+   "median_views": 135303.5,
+   "avg_views": 147062.91666666666,
+   "view_rate": 0.17382079834739622,
+   "er": 0.012077294685990338,
+   "consistency": 0.6666666666666666,
+   "flags": [
+    "Likes hidden on most Reels: engagement can't be checked"
+   ],
+   "fit": {
+    "total": 77,
+    "category": 30,
+    "audience": 13,
+    "performance": 19,
+    "safety": 10,
+    "proof": 5
+   },
+   "why": "Teaches people to read food labels; her audience already asks 'what is inside the pack'. The best voice for a suta-grade and hygiene story.",
+   "watch_out": "She judges packs in public: send only once claims and label are spotless",
+   "contact": {
+    "email": "creator@example.com",
+    "note": "Email in bio"
+   },
+   "found_via": "#healthysnacksindia"
+  },
+  {
+   "username": "creator_21",
+   "name": "Creator 21",
+   "followers": 34639,
+   "tier": "Micro",
+   "niche": "Corporate fashion / lifestyle",
+   "city": "Mumbai",
+   "median_views": 10837.0,
+   "avg_views": 30179.3,
+   "view_rate": 0.31285545194722714,
+   "er": 0.01988883980116464,
+   "consistency": 0.6,
+   "flags": [],
+   "fit": {
+    "total": 72,
+    "category": 16,
+    "audience": 11,
+    "performance": 25,
+    "safety": 10,
+    "proof": 10
+   },
+   "why": "Mumbai corporate-life creator; tagged Competitor C; open to paid and UGC. Desk-snack angle.",
+   "watch_out": "Worked with a direct competitor in Nov: ask about exclusivity",
+   "contact": {
+    "email": "creator@example.com",
+    "note": "email in bio (paid + UGC)"
+   },
+   "found_via": "Competitor C creator"
+  },
+  {
+   "username": "creator_28",
+   "name": "Creator 28",
+   "followers": 253996,
+   "tier": "Macro",
+   "niche": "Home cooking, Hindi",
+   "city": "",
+   "median_views": 46305.0,
+   "avg_views": 163498.33333333334,
+   "view_rate": 0.18230602056725304,
+   "er": 0.010007518385553252,
+   "consistency": 0.6666666666666666,
+   "flags": [],
+   "fit": {
+    "total": 70,
+    "category": 22,
+    "audience": 14,
+    "performance": 19,
+    "safety": 15,
+    "proof": 0
+   },
+   "why": "Hindi home cooking with 46K typical views; reaches the Hindi-belt homes that buy loose makhana today.",
+   "watch_out": "",
+   "contact": {
+    "email": "",
+    "note": "No email; Facebook link"
+   },
+   "found_via": "#makhana"
+  },
+  {
+   "username": "creator_11",
+   "name": "Creator 11",
+   "followers": 13701,
+   "tier": "Micro",
+   "niche": "Jain / pure veg recipes",
+   "city": "",
+   "median_views": 4178.0,
+   "avg_views": 47396.0,
+   "view_rate": 0.30494124516458654,
+   "er": 0.007565376270412242,
+   "consistency": 0.6666666666666666,
+   "flags": [
+    "One viral Reel (327.4K) lifts the average; typical is 4.2K"
+   ],
+   "fit": {
+    "total": 70,
+    "category": 25,
+    "audience": 11,
+    "performance": 19,
+    "safety": 15,
+    "proof": 0
+   },
+   "why": "Pure-veg and Jain recipes; makhana is a fasting staple for her audience.",
+   "watch_out": "",
+   "contact": {
+    "email": "creator@example.com",
+    "note": "Email in bio"
+   },
+   "found_via": "#makhanarecipe"
+  },
+  {
+   "username": "creator_02",
+   "name": "Creator 02",
+   "followers": 194178,
+   "tier": "Macro",
+   "niche": "Diet, weight loss",
+   "city": "",
+   "median_views": 35904.5,
+   "avg_views": 93966.91666666667,
+   "view_rate": 0.1849050870850457,
+   "er": 0.022967674316319433,
+   "consistency": 0.75,
+   "flags": [
+    "One viral Reel (761.2K) lifts the average; typical is 35.9K",
+    "Comment-bait on 1 Reel(s): more comments than likes (e.g. 'comment X for the link')"
+   ],
+   "fit": {
+    "total": 69,
+    "category": 24,
+    "audience": 13,
+    "performance": 22,
+    "safety": 5,
+    "proof": 5
+   },
+   "why": "Hindi diet and weight-loss coach; makhana is a natural 'smart snack' for her audience.",
+   "watch_out": "Linked to a health app: check for exclusivity before you brief",
+   "contact": {
+    "email": "",
+    "note": "Works with an app; DM"
+   },
+   "found_via": "#makhana"
+  },
+  {
+   "username": "creator_22",
+   "name": "Creator 22",
+   "followers": 16792,
+   "tier": "Micro",
+   "niche": "Baby food recipes",
+   "city": "",
+   "median_views": 12017.0,
+   "avg_views": 38508.75,
+   "view_rate": 0.7156383992377322,
+   "er": 0.006466249949569042,
+   "consistency": 0.8333333333333334,
+   "flags": [],
+   "fit": {
+    "total": 69,
+    "category": 22,
+    "audience": 10,
+    "performance": 22,
+    "safety": 15,
+    "proof": 0
+   },
+   "why": "Baby-food recipes with 12K typical views on 17K followers; mothers are a big makhana buyer group.",
+   "watch_out": "Don't let it become a baby-food claim: keep it to the family snack",
+   "contact": {
+    "email": "creator@example.com",
+    "note": "Email in bio"
+   },
+   "found_via": "#makhana"
+  },
+  {
+   "username": "creator_29",
+   "name": "Creator 29",
+   "followers": 56373,
+   "tier": "Micro",
+   "niche": "Fitness / career / food",
+   "city": "",
+   "median_views": 3619.5,
+   "avg_views": 6017.25,
+   "view_rate": 0.06420626895854398,
+   "er": 0.022377093203875195,
+   "consistency": 0.75,
+   "flags": [],
+   "fit": {
+    "total": 69,
+    "category": 20,
+    "audience": 11,
+    "performance": 18,
+    "safety": 10,
+    "proof": 10
+   },
+   "why": "Fitness-and-career creator who did a Competitor C collab (18K views).",
+   "watch_out": "Worked with a direct competitor in Nov: ask about exclusivity",
+   "contact": {
+    "email": "",
+    "note": "DM for enquiries"
+   },
+   "found_via": "Competitor C creator"
+  },
+  {
+   "username": "creator_20",
+   "name": "Creator 20",
+   "followers": 26708,
+   "tier": "Micro",
+   "niche": "Nutritionist, weight loss recipes",
+   "city": "",
+   "median_views": 5959.5,
+   "avg_views": 28203.166666666668,
+   "view_rate": 0.22313539014527484,
+   "er": 0.005222501730502226,
+   "consistency": 0.75,
+   "flags": [
+    "One viral Reel (230K) lifts the average; typical is 6K"
+   ],
+   "fit": {
+    "total": 68,
+    "category": 26,
+    "audience": 11,
+    "performance": 16,
+    "safety": 15,
+    "proof": 0
+   },
+   "why": "Qualified nutritionist with weight-loss recipes; can explain grade and roasting with authority (ASCI asks for qualified voices on nutrition advice).",
+   "watch_out": "",
+   "contact": {
+    "email": "",
+    "note": "'DM for collaboration'"
+   },
+   "found_via": "#makhana"
+  },
+  {
+   "username": "creator_08",
+   "name": "Creator 08",
+   "followers": 24230,
+   "tier": "Micro",
+   "niche": "Mom creator, baby food",
+   "city": "Gujarat",
+   "median_views": 25034.5,
+   "avg_views": 28399.833333333332,
+   "view_rate": 1.0332026413536937,
+   "er": 0.004748386819606288,
+   "consistency": 0.75,
+   "flags": [
+    "Very low engagement (0.47% of viewers like or comment)"
+   ],
+   "fit": {
+    "total": 68,
+    "category": 20,
+    "audience": 11,
+    "performance": 22,
+    "safety": 10,
+    "proof": 5
+   },
+   "why": "Gujarat mom creator whose typical Reel beats her follower count (25K views on 24K followers).",
+   "watch_out": "",
+   "contact": {
+    "email": "creator@example.com",
+    "note": "Email in bio"
+   },
+   "found_via": "#makhana"
+  },
+  {
+   "username": "creator_12",
+   "name": "Creator 12",
+   "followers": 128868,
+   "tier": "Macro",
+   "niche": "Home recipes, Hindi",
+   "city": "Delhi",
+   "median_views": 5907.5,
+   "avg_views": 47747.583333333336,
+   "view_rate": 0.0458414812055747,
+   "er": 0.009372294281373733,
+   "consistency": 0.6666666666666666,
+   "flags": [
+    "One viral Reel (470.8K) lifts the average; typical is 5.9K"
+   ],
+   "fit": {
+    "total": 67,
+    "category": 20,
+    "audience": 12,
+    "performance": 15,
+    "safety": 15,
+    "proof": 5
+   },
+   "why": "Delhi Hindi recipes; 'paid collabs' open in bio.",
+   "watch_out": "",
+   "contact": {
+    "email": "",
+    "note": "'Paid collabs - DM' in bio"
+   },
+   "found_via": "#makhana"
+  },
+  {
+   "username": "creator_35",
+   "name": "Creator 35",
+   "followers": 33767,
+   "tier": "Micro",
+   "niche": "Health, wellness, beauty",
+   "city": "",
+   "median_views": 7652.0,
+   "avg_views": 19978.333333333332,
+   "view_rate": 0.226611780732668,
+   "er": 0.007572159404549681,
+   "consistency": 0.8333333333333334,
+   "flags": [],
+   "fit": {
+    "total": 64,
+    "category": 18,
+    "audience": 10,
+    "performance": 16,
+    "safety": 15,
+    "proof": 5
+   },
+   "why": "Health, wellness and beauty; open to barter and paid. Low-cost first test.",
+   "watch_out": "",
+   "contact": {
+    "email": "",
+    "note": "'Open for PR, barter & paid - DM'"
+   },
+   "found_via": "#makhana"
+  },
+  {
+   "username": "creator_09",
+   "name": "Creator 09",
+   "followers": 10398,
+   "tier": "Micro",
+   "niche": "Daily recipes",
+   "city": "",
+   "median_views": 2577.0,
+   "avg_views": 2720.6666666666665,
+   "view_rate": 0.24783612233121755,
+   "er": 0.005944155041083826,
+   "consistency": 1.0,
+   "flags": [],
+   "fit": {
+    "total": 59,
+    "category": 20,
+    "audience": 8,
+    "performance": 16,
+    "safety": 15,
+    "proof": 0
+   },
+   "why": "Small but steady daily-recipe creator; every Reel lands 2-4K. Good for barter-plus-product tests.",
+   "watch_out": "",
+   "contact": {
+    "email": "",
+    "note": "No contact in bio"
+   },
+   "found_via": "#makhana"
+  }
+ ],
+ "not_recommended": [
+  {
+   "username": "creator_43",
+   "reason": "4.1M followers but typical Reel reaches 1.6% of them; builds his own food brand and critiques packaged food. Not a paid-collab fit."
+  },
+  {
+   "username": "creator_18",
+   "reason": "4.8K followers; 6 of the last 12 Reels have almost no views."
+  },
+  {
+   "username": "creator_15",
+   "reason": "Typical Reel 2.8K views; one viral Reel and comment-bait lift the numbers."
+  },
+  {
+   "username": "creator_42",
+   "reason": "Minivlogs and routines: off-category. Typical Reel 3.1K; one 1.4M viral Reel lifts the average."
+  }
+ ],
+ "budget_mix": [
+  {
+   "group": "Voice of quality",
+   "who": "@creator_45, @creator_27 or @creator_20",
+   "role": "Explain suta grade and clean roasting. 1 Reel each; boost the best one."
+  },
+  {
+   "group": "Snack moment",
+   "who": "@creator_53, @creator_49 (if free) or new Delhi comedy micro-creators",
+   "role": "Make Brand A the snack in a relatable skit. Cheap reach."
+  },
+  {
+   "group": "Home and recipes",
+   "who": "@creator_28, @creator_11, @creator_22",
+   "role": "Hindi-belt homes and fasting recipes with Raw makhana."
+  },
+  {
+   "group": "Barter tests",
+   "who": "@creator_35, @creator_09",
+   "role": "Product-only first tests to learn which hook works."
+  }
+ ],
+ "brief": {
+  "title": "Creator brief: 'Know your makhana'",
+  "rows": [
+   [
+    "Brand",
+    "Brand A, premium makhana"
+   ],
+   [
+    "Goal",
+    "Awareness. People should learn that makhana comes in grades, and remember Brand A as the clean, top-grade one."
+   ],
+   [
+    "Key message",
+    "Big pop = higher grade. Brand A is only 5+ and 6 suta, machine-roasted on a clean line."
+   ],
+   [
+    "Format",
+    "1 Reel (30-45 sec) + 2 Stories with a link sticker. Collab post with @brand_a."
+   ],
+   [
+    "Tone",
+    "Your own style. Show a real bowl, a real hand, a real reaction."
+   ],
+   [
+    "Usage rights",
+    "Brand can run the Reel as a partnership ad for 30 days."
+   ],
+   [
+    "Timeline",
+    "Draft in 5 days; brand gives feedback once; go live within 10 days."
+   ],
+   [
+    "Disclosure",
+    "Use Instagram's 'Paid partnership' label and say #ad on screen (see the checklist)."
+   ]
+  ],
+  "must_say": [
+   "What 'suta' means: makhana is graded by size; 6 suta is the biggest",
+   "Brand A is 5+ and 6 suta only",
+   "Roasted and popped by machine on a clean line"
+  ],
+  "must_show": [
+   "A side-by-side of big vs small makhana",
+   "The pack and the flavour you tried (Raw, Peri-Peri or Magic Masala)",
+   "You eating it, not just holding it"
+  ],
+  "dont_say": [
+   "Medical or weight-loss promises ('cures', 'burns fat')",
+   "'Best in India' or 'No. 1' without proof",
+   "Any competitor's name",
+   "That it is a baby food"
+  ],
+  "hooks": [
+   {
+    "hook": "Aapka makhana kaunse grade ka hai? Most people don't know.",
+    "for": "Label-reading and nutrition creators"
+   },
+   {
+    "hook": "Same price, half the size. Let's count the half-popped ones.",
+    "for": "Recipe and home creators"
+   },
+   {
+    "hook": "Office mein sab ka snack chura ke khaane wala dost…",
+    "for": "Comedy micro-creators"
+   },
+   {
+    "hook": "Where was your makhana roasted? This one, on a clean machine line.",
+    "for": "Wellness creators"
+   }
+  ]
+ },
+ "outreach": [
+  {
+   "for": "Micro creators (10K-100K)",
+   "channel": "Email (or Instagram DM if no email)",
+   "subject": "Paid collab: Brand A makhana (Reel + Stories)",
+   "body": "Hi {first name},\n\nI'm {your name} from Brand A, a new makhana brand. We only sell 5+ and 6 suta makhana, roasted on a clean machine line.\nWe loved your Reel on {one real Reel of theirs} and think your audience would enjoy a 'know your makhana' story.\n\nWe'd like 1 Reel (30-45 sec) + 2 Stories as a collab post, with 30 days to run it as a partnership ad.\nCould you share:\n1. Your rate for this\n2. A screenshot of your insights for the last 30 days (reach, top cities, age)\n\nHappy to send the full brief and a pack to taste first.\n\nThanks,\n{your name}\n{brand Instagram handle}"
+  },
+  {
+   "for": "Macro creators and managed creators",
+   "channel": "Email to the creator or their manager",
+   "subject": "Brand A x {creator}: awareness campaign, Jan",
+   "body": "Hi {name / team},\n\nWe're launching Brand A, a premium makhana brand, with a campaign that teaches people what makhana grades mean.\n{creator}'s content on {topic} is the closest fit we found for this.\n\nAsk: 1 Reel + 3 Stories, collab post, 30-day partnership-ad rights, live in {month}.\nPlease send the rate card, audience insights (reach, cities, age) and any category exclusivity you have right now.\n\nRegards,\n{your name}, {role}\n{phone}"
+  },
+  {
+   "for": "Instagram DM (short)",
+   "channel": "Instagram DM from the brand account",
+   "subject": "",
+   "body": "Hi {first name}! Loved your {Reel topic} Reel. We're Brand A, a premium makhana brand. Paid collab for 1 Reel + 2 Stories? Could you share your rate and a 30-day insights screenshot? Thanks!"
+  }
+ ],
+ "asci": [
+  "Label on every paid or gifted post: 'Paid partnership' tool, plus #ad or #collab in the first line",
+  "Reels and Stories: label on screen. Up to 15 sec, at least 3 sec; 15 sec to 2 min, at least 1/3 of the video",
+  "Creator has actually used the product before posting",
+  "Nutrition advice (not just taste) only from qualified creators, who state their qualification",
+  "Every claim in the brief (grade, roasting, hygiene) can be proved with documents",
+  "Brand checks the post after it goes live and asks for edits if the label is missing",
+  "Keep the brief, agreement and screenshots for at least a year"
+ ],
+ "limits": [
+  "Numbers are public signals from the last 10-12 Reels; real reach and audience cities come only from creator insights.",
+  "Instagram shows only some tagged posts to scrapers; older or hidden tags may be missing.",
+  "Competitor E's profile is restricted to scrapers, so its creators are not in this plan.",
+  "The Ad Library check was a keyword search for 3 brands; a page-by-page check can find more.",
+  "Fit scores mix numbers with judgement on category and audience; the basis is shown on every card.",
+  "Public emails are from creators' own bios; no other contact details were collected."
+ ],
+ "sources": [
+  "Demo data (fictional names)."
+ ],
+ "more_options": [
+  {
+   "title": "Option B: Regional wave",
+   "detail": "Copy Competitor B's burst model on a small scale: 6-8 nano and micro creators from one city in one week."
+  },
+  {
+   "title": "Option C: Fasting and festival recipes",
+   "detail": "Navratri, Ekadashi and Shivratri: Jain and vrat recipe creators with Raw makhana."
+  },
+  {
+   "title": "Option D: YouTube integrations",
+   "detail": "Run the Full mode with YouTube for long recipe and label-review videos."
+  },
+  {
+   "title": "Option E: UGC-only creators",
+   "detail": "Pay small creators for videos you run as ads from your own page, without posting on theirs."
+  }
+ ],
+ "next_steps": [
+  {
+   "step": "Pick the mix and a budget band",
+   "who": "Brand"
+  },
+  {
+   "step": "Send outreach to the top 6, ask for rates and insights screenshots",
+   "who": "Brand team"
+  },
+  {
+   "step": "Check insights: reach, top cities (North India), age 22-45",
+   "who": "Brand team"
+  },
+  {
+   "step": "Send pack + brief; approve one draft each",
+   "who": "Brand team"
+  },
+  {
+   "step": "Boost the best Reel as a partnership ad for 30 days",
+   "who": "Performance team"
+  },
+  {
+   "step": "Re-run this planner in 30 days to see what competitors did next",
+   "who": "Brand"
+  }
+ ]
+}
