@@ -17,6 +17,7 @@ Ask as tap-to-pick options (AskUserQuestion or the platform's choices), one roun
 5. **Budget to start:** Under ₹5 lakh / ₹5–25 lakh / ₹25 lakh–1 Cr / 1 Cr+
 6. **How will you make it?** White label or contract maker / Own unit / Import / Not sure yet
 7. **Where will you sell?** (multi-select) Amazon / Flipkart / Quick commerce / Own website / Retail stores / Export
+   - If **Quick commerce** is picked, also ask: **Your pincode** (typed) — quick-commerce apps show products and prices only for a delivery location.
 8. **Price position:** Value / Mid / Premium / Let the data decide
 9. **Price rule:** 3x MRP to COGS, adjusted by price and channel (default, `price-rule.md`) / My own multiple (typed)
 
@@ -31,7 +32,8 @@ Ask as tap-to-pick options (AskUserQuestion or the platform's choices), one roun
 
 ## Then the plan (one screen, wait for OK)
 - What will be checked and where (marketplaces, trends, reviews, abroad, trade data)
+- Each channel the user picked: **read** (how) or **not read** (why), e.g. "Flipkart: read in Chrome · Blinkit/Zepto: read in Chrome for pincode 201301 · Retail stores: no public data, not read"
 - Number of Apify runs and estimated cost; time
-- "I'll stop once with a shortlist of 6–8 ideas before going deep."
+- "I'll stop once with a shortlist of 6–8 ideas, top 3 pre-selected, before going deep."
 
 Never start a paid run before this OK. Never run above the shown estimate without asking again.

@@ -13,7 +13,7 @@ A gap is something buyers want or complain about that the products selling well 
 | 5 | **Audience gap** | Who the listings speak to vs who searches (women, men, kids, elders, gym, diabetic-friendly — health claims need care) | Rising searches for an audience + no listing aimed at it |
 | 6 | **Channel gap** | Brands present on Amazon but not on quick commerce, or the other way round; regional availability | Presence check across channels |
 | 7 | **Regional or flavour gap** | Flavours or regional styles that sell in one place or abroad and are missing | Searches + sales of that flavour in another channel or country |
-| 8 | **Trend from abroad not made Indian** | Movers & Shakers and Best Sellers abroad; Trends abroad rising | Sales abroad + low presence on amazon.in |
+| 8 | **Trend from abroad not made Indian** | Best Sellers and New Releases abroad (Movers & Shakers when not empty); Trends abroad rising | Sales abroad + low presence on amazon.in |
 
 ## How to write a gap
 - **The gap in one line**, in plain words: "No trusted brand promises a big size grade, while size is the top complaint."

@@ -11,7 +11,7 @@ Build both with `python scripts/build_outputs.py opportunities.json --out <folde
 
 ## Listings file (short names, saved from get-dataset-items)
 `[{"asin", "brand", "title", "price", "list_price", "unitPrice", "stars", "reviews", "bought", "bsr": [{"category", "rank"}], "aspects": [{"name", "sentiment", "mentions"}]}]`
-`market_snapshot.py` also reads the Apify field names directly.
+`market_snapshot.py` also reads the Apify field names directly. It compares unit prices only within the main unit (per 100 g, per 100 ml or per piece), flags unit prices more than 6x away from the median as likely seller errors, and adds `servings` and `per_serving` when the title states a count (30 serves, 60 tablets, 15 x 10 g sachets).
 
 ## opportunities.json
 ```json
@@ -35,10 +35,12 @@ Build both with `python scripts/build_outputs.py opportunities.json --out <folde
    "name": "…", "one_line": "…", "gap": "…", "format": "…", "price_text": "MRP ₹… for … g (₹…/100 g)",
    "size": {"text": "…", "label": "Estimate"}, "competition": "…", "claims": "…",
    "price_checks": [<rows from price_check.py --json>], "cogs_note": "COGS ₹… (Estimate: how)",
+   "max_cogs": {"Amazon / Flipkart": 366, "Own website": 366}  (from price_check.py --mrp <MRP> --max-cogs --all --json),
    "score": {"demand": 0, "growth": 0, "gap": 0, "competition": 0, "margin": 0, "fit": 0, "penalties": [{"points": 5, "why": "…"}]},
    "why": "…", "watch_out": "…", "test": "…"
  }],
- "dropped": [{"name": "…", "why": "…"}],
+ "not_taken": [{"name": "…", "first_read": "…", "price_read": "…"}]   (shown at the shortlist but not analysed in depth),
+ "dropped": [{"name": "…", "why": "…"}]   (ruled out on evidence only),
  "attributes": <snapshot.attributes>, "complaints": <snapshot.complaints>, "data_flags": <snapshot.data_flags>,
  "listings": <snapshot.rows>,
  "sources": [{"name": "…", "date": "…", "url": "…"}],
