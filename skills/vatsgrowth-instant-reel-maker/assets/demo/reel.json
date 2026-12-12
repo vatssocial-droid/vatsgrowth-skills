@@ -1,0 +1,27 @@
+{
+ "title": "Brand A · Diwali gift boxes (demo, 15 sec)",
+ "crossfade": 0.3,
+ "cover_scene": 0,
+ "style": {"body_font": "Poppins-Bold.ttf", "body_size": 84, "text_color": "#FFF6E8", "sheet_bg": "#FFF6E8"},
+ "scenes": [
+  {"dur": 3.5, "bg_color": "#7A1F2B", "keep_in_cut": true,
+   "overlays": [{"path": "ov/frame.png", "x": 0, "y": 0}, {"path": "ov/band.png", "x": 0, "y": 1560}],
+   "text": [{"y": 640, "lines": [
+     {"text": "Is Diwali", "size": 84, "font": "Poppins-Medium.ttf"},
+     {"text": "gift kya doge?", "size": 118, "anim": "slam"}]}]},
+  {"dur": 3.5, "bg_color": "#E0A526", "keep_in_cut": true,
+   "text": [{"y": 640, "lines": [
+     {"text": "Wahi purani", "size": 84, "font": "Poppins-Medium.ttf", "color": "#2A1A1A"},
+     {"text": " mithai ka dabba? ", "size": 100, "color": "#FFF6E8", "highlight": "#7A1F2B", "anim": "sweep", "leading": 1.4}]}]},
+  {"dur": 4.0, "bg_color": "#7A1F2B",
+   "overlays": [{"path": "ov/frame.png", "x": 0, "y": 0}],
+   "text": [{"y": 560, "lines": [
+     {"text": "Brand A", "size": 72, "font": "Poppins-Medium.ttf", "color": "#E0A526"},
+     {"text": "Gift boxes", "size": 120},
+     {"text": "jo yaad rahein", "size": 96}]}]},
+  {"dur": 4.0, "bg_color": "#7A1F2B", "keep_in_cut": true,
+   "overlays": [{"path": "ov/frame.png", "x": 0, "y": 0}, {"path": "ov/band.png", "x": 0, "y": 1560}],
+   "text": [{"y": 700, "delay": 0.3, "lines": [{"text": "  Shop now  ", "size": 84, "color": "#7A1F2B", "highlight": "#FFF6E8"}]},
+            {"y": 900, "delay": 0.7, "lines": [{"text": "brand-a.example/diwali", "size": 52, "font": "Poppins-Medium.ttf"}]}]}
+ ]
+}
