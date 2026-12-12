@@ -19,7 +19,7 @@ Each skill teaches the AI one complete marketing job. It asks the right question
 | Make finished ad creatives (or fix an existing ad) | Creative Director, or Creative Studio for ChatGPT / Gemini | 3 · Create |
 | Make a brand Reel from images and a script or voiceover (no video footage needed) | Instant Reel Maker | 3 · Create |
 | Develop a pack, or make an existing pack look premium and clickable on Amazon, Flipkart and quick commerce | Pack & Listing Studio | 3 · Create |
-| Clean your platform reports and find wasted ad spend | Marketplace Report Cleaner | 4 · Measure |
+| Clean your ad and marketplace reports, find patterns and wasted spend, answered against your goal | Performance Insight Finder | 4 · Measure |
 
 ## The skills, stage by stage
 
@@ -49,7 +49,7 @@ Each skill teaches the AI one complete marketing job. It asks the right question
 ### 4 · Measure: read results, fix spend
 | Skill | What it does | Runs on | Version |
 | --- | --- | --- | --- |
-| [Marketplace Report Cleaner](skills/vatsgrowth-marketplace-report-cleaner) | Reads Amazon (search term, targeting, business report by child ASIN, all orders, FBA ledger), Flipkart Ads, Blinkit ads and sales, Meta and Google exports; fixes title lines, renamed columns, UTC times, day-first dates, total rows and duplicates; builds one Excel workbook with live formulas, finds patterns (trends, spike days, states, wasted-term themes), wasted spend (Cut / Fix / Watch / Scale with reasons), stock cover a data-issue log; learns rules you teach and writes a shareable learning log | Claude | v1.1.0 |
+| [Performance Insight Finder](skills/vatsgrowth-performance-insight-finder) | Starts from your problem and target. Reads any ad or marketplace export (Amazon, Flipkart, Blinkit, Zepto, Meta, Google; unknown reports mapped by meaning), cleans and combines them into one Excel workbook with live formulas, finds patterns (trends, spike days, states, wasted-term themes, terms getting worse) and wasted spend (Cut / Fix / Watch / Scale), checks platform metrics, learns the rules you teach and writes a shareable learning log | Claude | v1.2.0 |
 
 ## How the skills connect
 - **Product Opportunity Finder → everything after it:** the winning idea goes to the Competitor Decoder (study the leaders), the Campaign Planner (launch plan) and the Creator Planner (creators).
@@ -58,7 +58,7 @@ Each skill teaches the AI one complete marketing job. It asks the right question
 - **Campaign Planner and Competitor Decoder → Creator Planner:** the brief and competitor names decide which creators to look for.
 - **Product Opportunity Finder → Pack & Listing Studio:** the chosen product gets a pack and a listing that win on the shelf.
 - **Campaign Planner → Creative Director / Creative Studio / Instant Reel Maker:** the plan's messages and hooks become the ads and Reels.
-- **Report Cleaner → back to Research and Plan:** results show what to keep, cut and test next.
+- **Performance Insight Finder → back to Research and Plan:** results show what to keep, cut and test next.
 
 ## Install
 **Claude (claude.ai)**
