@@ -6,7 +6,7 @@ Find what to sell and where the opening is, from live data. The skill reads what
 
 ## Three ways in
 - **I have a category:** find its gaps (e.g. a quality grade buyers can't see, a complaint nobody fixes).
-- **Find me a rising category:** scan Best Sellers, Movers & Shakers and rising searches, then narrow to products.
+- **Find me a rising category:** scan the sub-category Best Sellers and New Releases (new products already selling) and rising searches, then narrow to products.
 - **I have an idea:** check whether it's worth it.
 
 ## Modes
@@ -16,7 +16,8 @@ Find what to sell and where the opening is, from live data. The skill reads what
 ## What you get
 - **The market today:** monthly units and revenue as ranges from Amazon's badge, price per unit bands, pack sizes, brand shares, 5-year search trends and rising searches, published market sizes side by side (they often disagree a lot).
 - **The gaps**, checked across 8 types (hidden quality grade, repeated complaint, price or pack gap, format, audience, channel, flavour or region, trend from abroad), each with at least two kinds of proof and an honest note on who is already near it.
-- **Ideas ranked** out of 100 (demand, growth, gap, competition, margin, fit, minus risks), each with product and pack, price, size of the prize, claims and licences to watch, a margin check per channel, and the cheapest way to test it.
+- **Every channel you pick is read** (Flipkart and quick commerce in Chrome, with your pincode) or named as not read in the plan, before anything runs.
+- **Ideas ranked** out of 100 (demand, growth, gap, competition, margin, fit, minus risks), each with product and pack, price, size of the prize, claims and licences to watch, a margin check per channel, the highest COGS that still passes (your target for supplier quotes), and the cheapest way to test it. Bands: Go · Test small · Test only if cheap · Drop.
 - **The price rule:** MRP at least 3x full COGS (4x below ₹500 MRP or in quick commerce and distributor channels, 5x below ₹200), and at least 15% profit left after fees, shipping, ads and returns. You can set your own multiple. Ideas that fail are marked so, with what would have to change.
 - **PDF report** and **Excel scorecard** (ideas, price checks, all listings, gap evidence, sources).
 
