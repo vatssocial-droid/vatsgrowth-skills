@@ -1,0 +1,176 @@
+{
+ "project": "Demo: millet crisps (fictional)",
+ "date": "12 Dec 2026",
+ "mode": "Quick",
+ "scope": "India · demo data",
+ "user_fit": {
+  "For": "New brand",
+  "Budget": "₹5–25 lakh",
+  "Making": "Contract maker",
+  "Channels": "Amazon, own website",
+  "Position": "Mid",
+  "Price rule": "3x, adjusted"
+ },
+ "summary": [
+  {
+   "text": "Demand is real: the 40 listings read sell about 40K–75K packs a month.",
+   "label": "Amazon badge (demo)"
+  },
+  {
+   "text": "Gap: buyers complain the crisps break into dust; no top seller promises whole pieces.",
+   "label": "Amazon review summaries (demo)"
+  },
+  {
+   "text": "A 150 g family pack at ₹249 passes the price rule on Amazon with 19% profit.",
+   "label": "Estimate (demo)"
+  }
+ ],
+ "market": {
+  "covers": "Fictional demo data.",
+  "units": [
+   40000,
+   75000
+  ],
+  "revenue_inr": [
+   6000000,
+   11000000
+  ],
+  "trend_headline": "Rising",
+  "views": [
+   {
+    "view": "Bottom-up",
+    "figure": "₹60 L–1.1 Cr a month for the listings read",
+    "label": "Amazon badge (demo)"
+   },
+   {
+    "view": "Trend",
+    "figure": "+35% over 5 years",
+    "label": "Trend (demo)"
+   }
+  ],
+  "confidence": "Low: demo data.",
+  "trends": [
+   {
+    "term": "millet crisps",
+    "geo": "IN",
+    "direction": "Rising",
+    "change": "+35%",
+    "peak": "Nov 2026"
+   }
+  ],
+  "rising_queries": [
+   "millet crisps for kids (+180%)",
+   "baked millet chips (+120%)"
+  ],
+  "brands": [
+   {
+    "brand": "Brand A",
+    "listings": 3,
+    "units_lo": 15000,
+    "units_hi": 28000
+   },
+   {
+    "brand": "Brand B",
+    "listings": 2,
+    "units_lo": 10000,
+    "units_hi": 19000
+   },
+   {
+    "brand": "Brand C",
+    "listings": 4,
+    "units_lo": 6000,
+    "units_hi": 11000
+   }
+  ]
+ },
+ "gaps": [
+  {
+   "title": "Repeated complaint: broken pieces",
+   "proof": [
+    {
+     "text": "'Broken' is negative on 4 of the top 6 sellers",
+     "label": "Amazon review summaries (demo)"
+    },
+    {
+     "text": "No listing title promises whole pieces",
+     "label": "Amazon listings (demo)"
+    }
+   ],
+   "near": "Brand D uses a tin, but sells under 100 a month.",
+   "use": "Stand-up pouch with a tray insert; 'whole pieces' promise.",
+   "risk": "Packaging cost rises by about ₹6 a pack."
+  }
+ ],
+ "ideas": [
+  {
+   "name": "Whole-piece millet crisps, 150 g family pack",
+   "one_line": "The same snack, packed so it arrives whole.",
+   "gap": "Repeated complaint",
+   "format": "150 g pouch with tray",
+   "price_text": "MRP ₹249 (₹166 per 100 g; market median ₹150)",
+   "size": {
+    "text": "A 10th-ranked seller sells 1K–2K a month: ₹2–4 L",
+    "label": "Estimate (demo)"
+   },
+   "competition": "Top 3 brands hold 78% of units.",
+   "claims": "No health claims needed.",
+   "price_checks": [
+    {
+     "channel": "Amazon / Flipkart",
+     "mrp": 249,
+     "cogs": 55,
+     "multiple": 4.53,
+     "multiple_needed": 4.0,
+     "selling_price": 212,
+     "fees": 47,
+     "shipping": 50,
+     "ads": 32,
+     "returns": 6,
+     "profit": 41,
+     "profit_pct_of_sp": 19.3,
+     "passes": true
+    }
+   ],
+   "cogs_note": "COGS ₹55 (demo).",
+   "score": {
+    "demand": 15,
+    "growth": 12,
+    "gap": 15,
+    "competition": 7,
+    "margin": 12,
+    "fit": 12,
+    "penalties": [
+     {
+      "points": 5,
+      "why": "easy to copy"
+     }
+    ]
+   },
+   "why": "A clear, fixable complaint on the top sellers.",
+   "watch_out": "Leaders can copy the pack within weeks.",
+   "test": "300 units on Amazon with ₹10K of ads."
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Millet crisps for kids",
+   "why": "Needs kids' nutrition claims (demo)."
+  }
+ ],
+ "attributes": {},
+ "complaints": [],
+ "data_flags": [],
+ "listings": [],
+ "sources": [
+  {
+   "name": "Fictional demo data",
+   "date": "12 Dec 2026"
+  }
+ ],
+ "limits": [
+  "Demo data: no real market."
+ ],
+ "next": [
+  "Run the skill on your own category."
+ ]
+}
