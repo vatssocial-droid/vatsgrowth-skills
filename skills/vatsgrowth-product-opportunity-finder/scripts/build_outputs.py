@@ -99,7 +99,13 @@ def band(t, idea=None):
     checks = (idea or {}).get("price_checks") or []
     if checks and not any(c.get("passes") for c in checks):
         return "Fails price rule: fix needed"
-    return "Go and test" if t >= 75 else ("Worth a small test" if t >= 60 else "Watch or drop")
+    if t >= 75:
+        return "Go"
+    if t >= 60:
+        return "Test small"
+    if t >= 45:
+        return "Test only if cheap"
+    return "Drop"
 
 
 class Bar(Flowable):
@@ -124,7 +130,8 @@ def build_pdf(d, path):
     INK, MUTED, LINE, SOFT = colors.HexColor("#222222"), colors.HexColor("#6B6B6B"), colors.HexColor("#E3D9D0"), colors.HexColor("#FBF7F2")
     st = {
         "h1": ParagraphStyle("h1", fontName=BOLD, fontSize=19, leading=23, textColor=P, spaceAfter=4),
-        "h2": ParagraphStyle("h2", fontName=BOLD, fontSize=12.5, leading=16, textColor=P, spaceBefore=10, spaceAfter=5),
+        "h2": ParagraphStyle("h2", fontName=BOLD, fontSize=12.5, leading=16, textColor=P, spaceBefore=10, spaceAfter=5,
+                             keepWithNext=1),
         "kick": ParagraphStyle("kick", fontName=BOLD, fontSize=8, leading=10, textColor=A, spaceAfter=2),
         "b": ParagraphStyle("b", fontName=FONT, fontSize=9.2, leading=12.8, textColor=INK),
         "s": ParagraphStyle("s", fontName=FONT, fontSize=8, leading=10.6, textColor=MUTED),
@@ -251,8 +258,10 @@ def build_pdf(d, path):
         s.append(para(esc(m.get("brands_note", "Brands named here are the market as found on the date; this is research, not endorsement.")), "s"))
 
     # --- gaps
-    s.append(para("2. The gaps", "h2"))
-    for gp in d.get("gaps", []):
+    gap_head = para("2. The gaps", "h2")
+    if not d.get("gaps"):
+        s.append(gap_head)
+    for gi, gp in enumerate(d.get("gaps", [])):
         body = [para(f"<b>{esc(gp['title'])}</b>", "ct"), Spacer(1, 3)]
         body += [para(f"• {lab(x)}", "cell") for x in gp.get("proof", [])]
         if gp.get("near"):
@@ -261,13 +270,13 @@ def build_pdf(d, path):
             body.append(para(f"<b>How to use it:</b> {esc(gp['use'])}", "cell"))
         if gp.get("risk"):
             body.append(para(f"<font color='{br['primary']}'><b>Risk:</b></font> {esc(gp['risk'])}", "cell"))
-        s += [KeepTogether(card(body)), Spacer(1, 6)]
+        s += [KeepTogether(([gap_head] if gi == 0 else []) + [card(body)]), Spacer(1, 6)]
 
     # --- ideas
-    s.append(para("3. Product ideas, ranked", "h2"))
-    s.append(para("Score out of 100: demand 20, growth 15, gap 20, competition 15, margin 15, fit 15, minus risks. "
-                  "A score compares ideas; it does not promise sales.", "s"))
-    s.append(Spacer(1, 5))
+    intro = [para("3. Product ideas, ranked", "h2"),
+             para("Score out of 100: demand 20, growth 15, gap 20, competition 15, margin 15, fit 15, minus risks. "
+                  "Bands: 75+ Go · 60–74 Test small · 45–59 Test only if cheap · under 45 Drop. "
+                  "A score compares ideas; it does not promise sales.", "s"), Spacer(1, 5)]
     for n, idea in enumerate(ideas, 1):
         sc = idea.get("score") or {}
         t = total(sc)
@@ -295,13 +304,29 @@ def build_pdf(d, path):
             body.append(boxed(prow, [W * 0.2, W * 0.09, W * 0.09, W * 0.17, W * 0.11, W * 0.17, W * 0.11]))
             if idea.get("cogs_note"):
                 body.append(para(esc(idea["cogs_note"]), "s"))
+            if idea.get("max_cogs"):
+                mc = " · ".join(f"{k}: ₹{v}" if v else f"{k}: none" for k, v in idea["max_cogs"].items())
+                body.append(para(f"<b>Highest COGS that still passes at this MRP</b> (target for supplier quotes): {esc(mc)}", "cell"))
         body.append(Spacer(1, 3))
         body.append(para(f"<b>Why:</b> {esc(idea.get('why', ''))}", "cell"))
         if idea.get("watch_out"):
             body.append(para(f"<font color='{br['primary']}'><b>Watch out:</b></font> {esc(idea['watch_out'])}", "cell"))
         if idea.get("test"):
             body.append(para(f"<b>Cheapest test:</b> {esc(idea['test'])}", "cell"))
-        s += [KeepTogether(card(body)), Spacer(1, 7)]
+        if n == 1:
+            s += [KeepTogether(intro + [card(body)]), Spacer(1, 7)]
+        else:
+            s += [KeepTogether(card(body)), Spacer(1, 7)]
+    if not ideas:
+        s += intro
+
+    if d.get("not_taken"):
+        s.append(para("Ideas not taken deep (first read only)", "h2"))
+        s.append(para("You chose not to analyse these in depth. The first read is from the shortlist step; check them before ruling them out.", "s"))
+        s.append(Spacer(1, 3))
+        s.append(boxed([["Idea", "First read", "Price rule (first read)"]] +
+                       [[x["name"], x.get("first_read", ""), x.get("price_read", "")] for x in d["not_taken"]],
+                       [W * 0.28, W * 0.47, W * 0.25]))
 
     if d.get("dropped"):
         s.append(para("Ideas checked and dropped", "h2"))
@@ -310,12 +335,28 @@ def build_pdf(d, path):
     # --- evidence
     s.append(para("4. Evidence", "h2"))
     if d.get("attributes"):
-        rows = [["What the title states", "Listings", "Share of units", "Median ₹/unit (states / not)", "Top sellers stating it"]]
+        first = next(iter(d["attributes"].values()))
+        unit = first.get("unit") or "unit"
+        has_serv = any(v.get("median_per_serving_stating") or v.get("median_per_serving_not") for v in d["attributes"].values())
+        head = ["What the title states", "Listings", "Share of units", f"Median ₹ per {unit} (states / not)"]
+        head += ["Median ₹ per serving (states / not)"] if has_serv else []
+        rows = [head + ["Top sellers stating it"]]
+
+        def pair(a, b):
+            return f"{a if a is not None else '-'} / {b if b is not None else '-'}"
         for k, v in d["attributes"].items():
-            rows.append([k, f"{v['listings_stating']} ({v['share_of_listings']:.0%})", f"{v['share_of_units']:.0%}",
-                         f"{v.get('median_unit_price_stating') or '-'} / {v.get('median_unit_price_not') or '-'}",
-                         ", ".join(sorted(set(v.get("top_sellers_stating") or []))) or "none"])
-        s.append(boxed(rows, [W * 0.3, W * 0.12, W * 0.12, W * 0.18, W * 0.28]))
+            r = [k, f"{v['listings_stating']} ({v['share_of_listings']:.0%})", f"{v['share_of_units']:.0%}",
+                 pair(v.get("median_unit_price_stating"), v.get("median_unit_price_not"))
+                 + (f" (n={v.get('compared_stating')})" if v.get("compared_stating") is not None and v.get("compared_stating") < 3 else "")
+                 + (f"; other units: {v['other_unit_note']}" if v.get("other_unit_note") else "")]
+            if has_serv:
+                r.append(pair(v.get("median_per_serving_stating"), v.get("median_per_serving_not")))
+            r.append(", ".join(sorted(set(v.get("top_sellers_stating") or []))) or "none")
+            rows.append(r)
+        widths = [W * 0.26, W * 0.1, W * 0.1, W * 0.16] + ([W * 0.14] if has_serv else []) + [W * (0.24 if has_serv else 0.38)]
+        s.append(boxed(rows, widths))
+        s.append(para(f"Unit prices compare only listings sold per {unit}; listings sold in other units are left out of that column"
+                      + (" and compared per serving instead." if has_serv else ".") + " n = listings compared, shown when under 3.", "s"))
         s.append(Spacer(1, 6))
     if d.get("complaints"):
         rows = [["What buyers talk about (Amazon 'Customers say')", "Listings", "Negative", "Mixed", "Mentions", "Negative on top sellers"]]
@@ -372,6 +413,11 @@ def build_xlsx(d, path):
                     + [sum(p.get("points", 0) for p in sc.get("penalties", [])), i.get("gap"), i.get("format"),
                        i.get("price_text"), i.get("why"), i.get("watch_out")])
     sheet(ws, rows, [6, 30, 8, 16] + [11] * 6 + [10, 40, 36, 30, 50, 40])
+
+    if d.get("not_taken"):
+        ws = wb.create_sheet("Not taken deep")
+        sheet(ws, [["Idea", "First read", "Price rule (first read)"]] + [[x["name"], x.get("first_read"), x.get("price_read")] for x in d["not_taken"]],
+              [36, 70, 40])
 
     ws = wb.create_sheet("Price checks")
     rows = [["Idea", "Channel", "MRP", "COGS", "Multiple", "Needs", "Selling price", "Fees", "Shipping", "Ads", "Returns", "Profit", "Profit % of SP", "Result"]]

@@ -11,6 +11,7 @@ The price rule (references/price-rule.md):
     python price_check.py --mrp 499 --cogs 150 --channel marketplace [--discount 15 --gst 5 --ads 15 ...]
     python price_check.py --mrp 499 --cogs 150 --all          # every channel side by side
     python price_check.py --cogs 150 --find --channel marketplace   # lowest MRP that passes
+    python price_check.py --mrp 1099 --max-cogs --all                 # highest COGS that still passes (target for supplier quotes)
 
 Fee defaults are planning assumptions, not quotes: check the current fee card for the category before a decision.
 """
@@ -64,6 +65,18 @@ def check(mrp, cogs, channel="marketplace", discount=15.0, gst=5.0, **over):
     }
 
 
+def max_cogs(mrp, channel, **kw):
+    """Highest COGS at which an MRP still passes the rule: the target price to quote to contract makers."""
+    best = None
+    for c in range(1, int(mrp)):
+        if check(mrp, c, channel, **kw)["passes"]:
+            best = c
+        else:
+            if best is not None:
+                break
+    return best
+
+
 def find_mrp(cogs, channel, **kw):
     """Lowest MRP (in Rs 9 endings) that passes the rule."""
     for mrp in range(int(cogs * 2), int(cogs * 12) + 200):
@@ -78,10 +91,11 @@ def find_mrp(cogs, channel, **kw):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mrp", type=float)
-    ap.add_argument("--cogs", type=float, required=True)
+    ap.add_argument("--cogs", type=float, default=0)
     ap.add_argument("--channel", default="marketplace", choices=list(CHANNELS))
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--find", action="store_true")
+    ap.add_argument("--max-cogs", action="store_true", help="highest COGS that passes at --mrp")
     ap.add_argument("--discount", type=float, default=15)
     ap.add_argument("--gst", type=float, default=5)
     for k in ("commission", "fixed", "shipping", "ads", "returns"):
@@ -89,6 +103,11 @@ def main():
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     over = {k: getattr(a, k) for k in ("commission", "fixed", "shipping", "ads", "returns")}
+    if a.max_cogs:
+        res = {CHANNELS[ch]["label"]: max_cogs(a.mrp, ch, discount=a.discount, gst=a.gst, **over) for ch in (CHANNELS if a.all else [a.channel])}
+        print(json.dumps(res) if a.json else "\n".join(f"{k}: highest COGS that passes at MRP Rs {a.mrp:.0f} = "
+                                                        f"{('Rs ' + str(v)) if v else 'none'}" for k, v in res.items()))
+        return
     if a.find:
         out = [find_mrp(a.cogs, ch, discount=a.discount, gst=a.gst, **over) for ch in (CHANNELS if a.all else [a.channel])]
     else:
