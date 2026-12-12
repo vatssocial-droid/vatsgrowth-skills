@@ -19,7 +19,7 @@ Each skill teaches the AI one complete marketing job. It asks the right question
 | Make finished ad creatives (or fix an existing ad) | Creative Director, or Creative Studio for ChatGPT / Gemini | 3 · Create |
 | Make a brand Reel from images and a script or voiceover (no video footage needed) | Instant Reel Maker | 3 · Create |
 | Develop a pack, or make an existing pack look premium and clickable on Amazon, Flipkart and quick commerce | Pack & Listing Studio | 3 · Create |
-| Clean your platform reports and find wasted ad spend | Marketplace Report Cleaner *(coming soon)* | 4 · Measure |
+| Clean your platform reports and find wasted ad spend | Marketplace Report Cleaner | 4 · Measure |
 
 ## The skills, stage by stage
 
@@ -49,7 +49,7 @@ Each skill teaches the AI one complete marketing job. It asks the right question
 ### 4 · Measure: read results, fix spend
 | Skill | What it does | Runs on | Version |
 | --- | --- | --- | --- |
-| Marketplace Report Cleaner | Cleans Amazon, Flipkart, Meta and quick-commerce exports into one sheet, then finds ad spend that never converts | Claude | Coming soon |
+| [Marketplace Report Cleaner](skills/vatsgrowth-marketplace-report-cleaner) | Reads Amazon (search term, targeting, business report by child ASIN, all orders, FBA ledger), Flipkart Ads, Blinkit ads and sales, Meta and Google exports; fixes title lines, renamed columns, UTC times, day-first dates, total rows and duplicates; builds one Excel workbook with live formulas, wasted spend (Cut / Fix / Watch / Scale with reasons), stock cover and a data-issue log | Claude | v1.0.0 |
 
 ## How the skills connect
 - **Product Opportunity Finder → everything after it:** the winning idea goes to the Competitor Decoder (study the leaders), the Campaign Planner (launch plan) and the Creator Planner (creators).
