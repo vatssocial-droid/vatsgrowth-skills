@@ -49,7 +49,7 @@ Each skill teaches the AI one complete marketing job. It asks the right question
 ### 4 · Measure: read results, fix spend
 | Skill | What it does | Runs on | Version |
 | --- | --- | --- | --- |
-| [Marketplace Report Cleaner](skills/vatsgrowth-marketplace-report-cleaner) | Reads Amazon (search term, targeting, business report by child ASIN, all orders, FBA ledger), Flipkart Ads, Blinkit ads and sales, Meta and Google exports; fixes title lines, renamed columns, UTC times, day-first dates, total rows and duplicates; builds one Excel workbook with live formulas, wasted spend (Cut / Fix / Watch / Scale with reasons), stock cover and a data-issue log | Claude | v1.0.0 |
+| [Marketplace Report Cleaner](skills/vatsgrowth-marketplace-report-cleaner) | Reads Amazon (search term, targeting, business report by child ASIN, all orders, FBA ledger), Flipkart Ads, Blinkit ads and sales, Meta and Google exports; fixes title lines, renamed columns, UTC times, day-first dates, total rows and duplicates; builds one Excel workbook with live formulas, finds patterns (trends, spike days, states, wasted-term themes), wasted spend (Cut / Fix / Watch / Scale with reasons), stock cover a data-issue log; learns rules you teach and writes a shareable learning log | Claude | v1.1.0 |
 
 ## How the skills connect
 - **Product Opportunity Finder → everything after it:** the winning idea goes to the Competitor Decoder (study the leaders), the Campaign Planner (launch plan) and the Creator Planner (creators).
