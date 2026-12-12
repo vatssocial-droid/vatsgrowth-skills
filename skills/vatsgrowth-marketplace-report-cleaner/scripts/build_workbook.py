@@ -1,11 +1,12 @@
 """Build the cleaned workbook: one view of ads, sales, traffic and stock, plus the wasted-spend check.
 
-Vatsgrowth Marketplace Report Cleaner by Vaibhav Vats - CC BY 4.0
+Vatsgrowth Marketplace Report Cleaner by Vaibhav Vats - CC BY 4.0 (v1.1)
 
 Usage:
     python build_workbook.py CLEAN_DIR OUT.xlsx --brand "AquaFlow"
         [--breakeven-roas 3] [--min-spend 200] [--min-clicks 15]
         [--reorder-days 15] [--overstock-days 120] [--theme 7A1F2B,E0A526]
+        [--rules rules.json] [--log learning_log.md]
 
 CLEAN_DIR is the folder written by clean_reports.py (ads.csv, sales.csv,
 traffic.csv, inventory.csv, manifest.json).
@@ -29,14 +30,19 @@ keyword / ad):
 Wasted spend = spend in Cut rows. At risk = spend in Fix rows.
 """
 import argparse
+import datetime
 import json
 import os
+import sys
 
 import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.table import Table, TableStyleInfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from patterns import find_patterns  # noqa: E402
 
 ADS_COLS = ["date", "platform", "report", "campaign", "ad_group", "target", "query", "ad", "match_type", "country",
             "impressions", "clicks", "spend", "sales", "orders", "units", "results", "result_type", "source_file"]
@@ -63,7 +69,7 @@ def load(d, name, cols):
     return df[cols]
 
 
-def wasted(ads, be, min_spend, min_clicks):
+def wasted(ads, be, min_spend, min_clicks, protect=()):
     if ads.empty:
         return pd.DataFrame()
     a = ads.copy()
@@ -114,6 +120,10 @@ def wasted(ads, be, min_spend, min_clicks):
         else:
             acts.append("Check"); why.append("No sales or results column in this report")
     g["action"], g["reason"] = acts, why
+    if protect:
+        pm = g["item"].astype(str).str.lower().apply(lambda t: any(p in t for p in protect)) & g["action"].isin(["Cut", "Fix"])
+        g.loc[pm, "reason"] = "Protected term (taught rule): " + g.loc[pm, "action"] + " would apply - " + g.loc[pm, "reason"]
+        g.loc[pm, "action"] = "Watch"
     order = {"Cut": 0, "Fix": 1, "Watch": 2, "Scale": 3, "Keep": 4, "Check": 5}
     g = g.sort_values(["action", "spend"], key=lambda s: s.map(order) if s.name == "action" else -s)
     return g[["action", "platform", "campaign", "ad_group", "item_type", "item", "days", "impressions", "clicks", "spend",
@@ -161,7 +171,13 @@ def main():
     ap.add_argument("--reorder-days", type=float, default=15)
     ap.add_argument("--overstock-days", type=float, default=120)
     ap.add_argument("--theme", default="7A1F2B,E0A526")
+    ap.add_argument("--rules", default=None, help="rules.json taught with teach.py; its numbers override the defaults")
+    ap.add_argument("--log", default=None, help="where to write learning_log.md (default: next to the workbook)")
     a = ap.parse_args()
+    rules = json.load(open(a.rules)) if a.rules and os.path.exists(a.rules) else {}
+    for k in ("breakeven_roas", "min_spend", "min_clicks", "reorder_days", "overstock_days"):
+        if k in rules:
+            setattr(a, k, float(rules[k]))
     P, A = a.theme.split(",")
     man = json.load(open(os.path.join(a.clean_dir, "manifest.json")))
     ads = load(a.clean_dir, "ads", ADS_COLS)
@@ -171,8 +187,9 @@ def main():
         sales["in_totals"] = (~canc & sales["revenue"].notna()).astype(int)
     traffic = load(a.clean_dir, "traffic", TRAFFIC_COLS)
     inv = load(a.clean_dir, "inventory", INV_COLS)
-    w = wasted(ads, a.breakeven_roas, a.min_spend, a.min_clicks)
+    w = wasted(ads, a.breakeven_roas, a.min_spend, a.min_clicks, tuple(rules.get("protect", [])))
     sc = stock_cover(inv, sales, a.reorder_days, a.overstock_days)
+    pat = find_patterns(ads, sales, traffic, w, rules, a.min_spend)
 
     wb = Workbook()
     H = Font(bold=True, color="FFFFFF"); HF = PatternFill("solid", fgColor=P)
@@ -221,6 +238,7 @@ def main():
             v = wsw[f"A{r}"].value
             if v in colors:
                 wsw[f"A{r}"].fill = PatternFill("solid", fgColor=colors[v]); wsw[f"A{r}"].font = Font(bold=True)
+    sheet("Patterns", pat, None, {"kind": 22, "platform": 16, "finding": 90, "suggestion": 70})
     _, LA = sheet("Ads", ads, {"spend": RS, "sales": RS, "impressions": NUM, "clicks": NUM}, {"campaign": 30, "ad_group": 24, "query": 28, "target": 26, "ad": 22})
     _, LS = sheet("Sales", sales, {"revenue": RS, "tax": RS}, {"product": 34, "order_id": 22})
     sheet("Traffic", traffic, {"sales": RS})
@@ -236,6 +254,22 @@ def main():
     cm = [{"file": m["file"], "report": m.get("label"), "source column": k, "standard field": v} for m in man for k, v in (m.get("column_map") or {}).items()]
     cm += [{"file": m["file"], "report": m.get("label"), "source column": u, "standard field": "(not used)"} for m in man for u in (m.get("unmapped") or [])]
     sheet("Column map", pd.DataFrame(cm), None, {"file": 28, "report": 44, "source column": 34, "standard field": 18})
+    hist = rules.get("history", [])
+    logrows = [{"date": h["date"], "by": h["by"], "said": h["said"], "change": c["what"], "before": json.dumps(c["before"]), "after": json.dumps(c["after"])}
+               for h in hist for c in h["changes"]]
+    sheet("Learning log", pd.DataFrame(logrows), None, {"said": 50, "change": 26, "before": 30, "after": 40})
+    now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    unrec = [m for m in man if m.get("status") in ("not recognised", "error")]
+    L = [f"# Learning log · {a.brand} · {now}", "", "Vatsgrowth Marketplace Report Cleaner v1.1 · by Vaibhav Vats", "",
+         f"Files: {len(man)} · Rules version: {rules.get('version', 'none')} · Break-even {a.breakeven_roas:g}x · Cut at Rs {a.min_spend:,.0f} or {a.min_clicks:.0f} clicks", "",
+         "## Patterns found"] + [f"- [{r.kind}] {r.platform}: {r.finding}" for r in pat.itertuples()] + ["", "## Rules taught (all time)"] + \
+        ([f"- {h['date']} · {h['by']}: \"{h['said']}\" -> " + "; ".join(f"{c['what']}: {c['before']} -> {c['after']}" for c in h['changes']) for h in hist] or ["- none yet"]) + \
+        ["", "## Files not recognised (headers, for adding new report types)"] + \
+        ([f"- {m['file']}: {', '.join(map(str, m.get('headers', [])[:25]))}" for m in unrec] or ["- none"]) + \
+        ["", "## Data issues (high / medium)"] + [f"- {i['file']}: {i['issue']}" for i in issues if i["level"] in ("high", "medium")] + \
+        ["", "No report rows or customer data are included in this log."]
+    log_path = a.log or os.path.join(os.path.dirname(os.path.abspath(a.out)), "learning_log.md")
+    open(log_path, "w").write("\n".join(L) + "\n")
     hw = wb.create_sheet("How to read")
     for line in [
         "How to read this workbook — Vatsgrowth Marketplace Report Cleaner by Vaibhav Vats",
@@ -334,6 +368,11 @@ def main():
     if top.empty:
         r += 1; s[f"A{r}"] = "No rows met the Cut rule."
     r += 2
+    s[f"A{r}"] = f"Patterns found ({len(pat)}; full list in 'Patterns')"; s[f"A{r}"].font = S
+    for x in pat.head(8).itertuples():
+        r += 1
+        s[f"A{r}"] = f"{x.kind} · {x.platform}: {x.finding}"
+    r += 2
     if not sc.empty:
         s[f"A{r}"] = "Stock alerts"; s[f"A{r}"].font = S; r += 1
         for i, h in enumerate(["SKU", "Sellable stock", "Units per day", "Days of cover", "Status"]):
@@ -355,7 +394,7 @@ def main():
 
     def num(x):
         return None if pd.isna(x) else round(float(x), 2)
-    out = {"file": a.out, "platforms": {}, "channels": {}, "stock_alerts": int(sc["status"].isin(["Reorder now", "Overstock"]).sum()) if not sc.empty else 0,
+    out = {"file": a.out, "log": log_path, "patterns": int(len(pat)), "rules_version": rules.get("version"), "platforms": {}, "channels": {}, "stock_alerts": int(sc["status"].isin(["Reorder now", "Overstock"]).sum()) if not sc.empty else 0,
            "issues_high_medium": len(hi)}
     for p in plats:
         x = ads[ads["platform"] == p]; y = w[w["platform"] == p] if not w.empty else w

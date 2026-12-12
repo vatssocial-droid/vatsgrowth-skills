@@ -253,7 +253,16 @@ def main():
     ap.add_argument("files", nargs="+")
     ap.add_argument("--tz", default="Asia/Kolkata")
     ap.add_argument("--as", dest="force", default=None, help="force a report type id for all files given")
+    ap.add_argument("--rules", default=None, help="rules.json with taught column aliases (teach.py)")
     a = ap.parse_args()
+    if a.rules and os.path.exists(a.rules):
+        taught = json.load(open(a.rules)).get("aliases", {})
+        for r in REPORTS:
+            for field, als in taught.get(r["id"], {}).items():
+                r["fields"].setdefault(field, [])[:0] = als
+        import report_types
+        report_types.ALL_ALIASES |= {norm(x) for d in taught.values() for als in d.values() for x in als}
+        globals()["ALL_ALIASES"] = report_types.ALL_ALIASES
     os.makedirs(a.out, exist_ok=True)
     manifest, tables = [], {"ads": [], "sales": [], "traffic": [], "inventory": []}
     for p in a.files:
