@@ -18,6 +18,7 @@ Each skill teaches the AI one complete marketing job. It asks the right question
 | Find creators and influencers: who competitors used, who fits you, what to send them | Creator Planner | 2 · Plan |
 | Make finished ad creatives (or fix an existing ad) | Creative Director, or Creative Studio for ChatGPT / Gemini | 3 · Create |
 | Make a brand Reel from images and a script or voiceover (no video footage needed) | Instant Reel Maker | 3 · Create |
+| Develop a pack, or make an existing pack look premium and clickable on Amazon, Flipkart and quick commerce | Pack & Listing Studio | 3 · Create |
 | Clean your platform reports and find wasted ad spend | Marketplace Report Cleaner *(coming soon)* | 4 · Measure |
 
 ## The skills, stage by stage
@@ -41,6 +42,7 @@ Each skill teaches the AI one complete marketing job. It asks the right question
 | --- | --- | --- | --- |
 | [Creative Director](skills/vatsgrowth-creative-director) | Claude plans, scans live ads and discusses ideas with you. It has ChatGPT or Gemini draw the ads in your Chrome, checks every word and the pack, compares the result with live ads, and gives boards plus a run report | Claude (+ ChatGPT or Gemini) | v1.1.0 |
 | [Instant Reel Maker](skills/vatsgrowth-instant-reel-maker) | A finished 9:16 brand Reel from images plus a message, script or voiceover. Fixes purpose, audience and audio first, uses your images or has ChatGPT / Gemini make them, suggests 3–4 styles from a library of 24 (incl. Madhubani, Truck art), shows a storyboard for approval, then renders the MP4 with 22 text effects and components, sound effects from a set of 21, a cover, a 15-sec cut-down and a caption. Not a video editor | Claude (+ ChatGPT or Gemini) | v1.0.0 |
+| [Pack & Listing Studio](skills/vatsgrowth-pack-listing-studio) | Two starts: develop a new pack, or present an existing one. Studies live competitor shelves (Flipkart, Blinkit, Nykaa, brand stores), gives 2–3 pack or presentation directions made in ChatGPT or Gemini, a listing set (main image, secondary images, quick-commerce tile), a shelf test among real competitor thumbnails, a designer brief with Indian label must-haves and a prompt kit | Claude (+ ChatGPT or Gemini) | v1.0.0 |
 | [Creative Studio — ChatGPT](skills/vatsgrowth-creative-studio) | Brand sheet, brief, idea bank, finished ad images with ad copy, Improve mode, and Google Flow video plans | ChatGPT | v1.6.0 |
 | [Creative Studio — Gemini](skills/vatsgrowth-creative-studio-gemini) | The same flow as instructions plus knowledge files for a Gemini skill (Gem) | Gemini | v1.6.0 |
 
@@ -54,6 +56,7 @@ Each skill teaches the AI one complete marketing job. It asks the right question
 - **Competitor Decoder and Ad Creative Audit → Campaign Planner:** what competitors run, and what works, shapes your plan.
 - **Social Media Design Planning Kit → every creative:** your colours, fonts and layout carry into posts, ads and Reels.
 - **Campaign Planner and Competitor Decoder → Creator Planner:** the brief and competitor names decide which creators to look for.
+- **Product Opportunity Finder → Pack & Listing Studio:** the chosen product gets a pack and a listing that win on the shelf.
 - **Campaign Planner → Creative Director / Creative Studio / Instant Reel Maker:** the plan's messages and hooks become the ads and Reels.
 - **Report Cleaner → back to Research and Plan:** results show what to keep, cut and test next.
 
