@@ -106,6 +106,9 @@ def load_cover(path):
 
 def background(scene, t, base_dir):
     """t = 0..1 progress inside the scene."""
+    if scene.get("clip"):
+        import clips
+        return clips.background(scene["clip"], t * scene["dur"], scene["dur"], base_dir)
     if scene.get("bg_color") and not scene.get("image"):
         return Image.new("RGB", (W, H), hex2rgb(scene["bg_color"]))
     im = load_cover(os.path.join(base_dir, scene["image"]))
@@ -131,21 +134,36 @@ def background(scene, t, base_dir):
 
 # ---------------- overlays ----------------
 def paste_overlay(base, ov, t_abs, scene_len):
+    """PNG overlay. Options: x ("center"), y, width, fade_in, until (leaves with a fade),
+    slide_from ("left"/"right"/"bottom"/"top") with slide_at and slide_dur. Safe when partly off-screen."""
+    if ov.get("at") is not None and t_abs < ov["at"]:
+        return
     path = ov["path"]
     img = Image.open(path).convert("RGBA")
     if ov.get("width"):
         r = ov["width"] / img.width
         img = img.resize((int(ov["width"]), int(img.height * r)), Image.LANCZOS)
     a = 1.0
+    t0 = t_abs - (ov.get("at") or 0)
     if ov.get("fade_in"):
-        a = ease(t_abs / ov["fade_in"])
+        a = ease(t0 / ov["fade_in"])
+    if ov.get("until") is not None and t_abs > ov["until"]:
+        a *= max(0.0, 1 - (t_abs - ov["until"]) / 0.25)
+    if a <= 0.01:
+        return
     if a < 1:
         alpha = img.split()[3].point(lambda v: int(v * a))
         img.putalpha(alpha)
     x, y = ov.get("x", 0), ov.get("y", 0)
     if x == "center":
         x = (W - img.width) // 2
-    base.alpha_composite(img, (int(x), int(y)))
+    if ov.get("slide_from"):
+        p = ease((t_abs - ov.get("slide_at", ov.get("at") or 0)) / ov.get("slide_dur", 0.45))
+        off = {"left": (-(x + img.width), 0), "right": (W - x, 0), "bottom": (0, H - y), "top": (0, -(y + img.height))}[ov["slide_from"]]
+        x, y = x + off[0] * (1 - p), y + off[1] * (1 - p)
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    canvas.paste(img, (int(x), int(y)), img)   # paste clips anything off-screen
+    base.alpha_composite(canvas)
 
 
 def panel(base, p):
@@ -428,7 +446,27 @@ def scrim_layer(key):
     return _scrim_cache[key]
 
 
-def compose(plan, si, t_abs, base_dir):
+def _leaving(block, t_abs):
+    """1.0 while shown; fades to 0 over 0.25 s after 'until'."""
+    u = block.get("until")
+    if u is None or t_abs <= u:
+        return 1.0
+    return max(0.0, 1 - (t_abs - u) / 0.25)
+
+
+def _faded(base, a, fn):
+    if a >= 1:
+        fn(base)
+        return
+    if a <= 0:
+        return
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    fn(lay)
+    lay.putalpha(lay.split()[3].point(lambda v: int(v * a)))
+    base.alpha_composite(lay)
+
+
+def compose(plan, si, t_abs, base_dir, content=True, skip_decor=False):
     scene = plan["scenes"][si]
     dur = scene["dur"]
     t = t_abs / dur
@@ -436,19 +474,39 @@ def compose(plan, si, t_abs, base_dir):
     frame = background(scene, t, base_dir).convert("RGBA")
     if scene.get("scrim"):
         frame.alpha_composite(scrim_layer(json.dumps(scene["scrim"], sort_keys=True)))
+    if not content:
+        return frame.convert("RGB")
     for p in scene.get("panels", []):
         panel(frame, p)
     for ov in plan.get("overlays_all", []) + scene.get("overlays", []):
-        if si in ov.get("skip_scenes", []):
+        if si in ov.get("skip_scenes", []) or (skip_decor and ov.get("decor")):
             continue
         paste_overlay(frame, {**ov, "path": os.path.join(base_dir, ov["path"])}, t_abs, dur)
     for block in scene.get("text", []):
-        draw_text_block(frame, block, t_abs, st)
+        _faded(frame, _leaving(block, t_abs), lambda b, bl=block: draw_text_block(b, bl, t_abs, st))
     if scene.get("components"):
         import components
+        import visuals
         components.setup(font, hex2rgb, ease)
+        visuals.setup(font, hex2rgb, ease, base_dir)
         for comp in scene["components"]:
+            if comp.get("decor") and skip_decor:
+                continue
+            if comp["type"] == "clip":
+                import clips
+                tl = t_abs - comp.get("at", 0.2)
+                if tl >= 0 and (comp.get("until") is None or t_abs <= comp["until"]):
+                    clips.inset(frame, comp, tl, st, base_dir, ease, dur)
+                continue
             components.draw(frame, comp, t_abs, st)
+    if scene.get("camera") and not skip_decor:
+        import visuals
+        frame = visuals.camera(frame, scene, t_abs)
+    cap = scene.get("caption")
+    if cap:
+        import caption
+        caption.setup(font, hex2rgb, ease)
+        caption.draw(frame, {**plan.get("caption_style", {}), **cap}, t_abs, st)
     for pa in scene.get("punch_at", []):
         # zoom punch: the whole frame jumps in ~12% and eases back over 0.4 s
         dt = t_abs - pa
@@ -532,6 +590,75 @@ def render_storyboard(plan, out_dir, base_dir):
     print(p)
 
 
+# ---------------- layout check (calm screen, breathing room, reference lock) ----------------
+DEFAULT_RULES = {"max_words": 8, "max_elements": 3, "max_fill": 0.38, "min_margin": 80, "top": 150, "bottom": 1700}
+
+
+def _visible_words(scene, t_abs):
+    n = 0
+    for b in scene.get("text", []):
+        if _leaving(b, t_abs) <= 0:
+            continue
+        for i, ln in enumerate(b["lines"]):
+            start, _ = line_timing(b, i, ln)
+            if start <= t_abs:
+                n += len(str(ln.get("replace") if ln.get("anim") == "replace" and t_abs - start >= ln.get("replace_at", 1.0)
+                             else ln["text"]).split())
+    return n
+
+
+def _visible_elements(scene, t_abs):
+    n = sum(1 for b in scene.get("text", []) if _leaving(b, t_abs) > 0 and
+            min(line_timing(b, i, ln)[0] for i, ln in enumerate(b["lines"])) <= t_abs)
+    n += sum(1 for c in scene.get("components", []) if c.get("at", 0.2) <= t_abs and (c.get("until") is None or t_abs <= c["until"]))
+    n += sum(1 for o in scene.get("overlays", []) if not o.get("decor") and (o.get("at") or 0) <= t_abs and
+             (o.get("until") is None or t_abs <= o["until"]))
+    return n
+
+
+def check_layout(plan, base_dir):
+    """Per scene, at the busiest moments: words on screen (caption pill not counted), elements, how much of the
+    screen the content fills, and the margins left around it. Limits come from plan["layout_rules"] (set from the
+    reference sheet), else DEFAULT_RULES."""
+    import numpy as np
+    r = {**DEFAULT_RULES, **plan.get("layout_rules", {})}
+    flags, rows = 0, []
+    for i, s in enumerate(plan["scenes"]):
+        worst = None
+        for frac in (0.5, 0.85):
+            t = s["dur"] * frac
+            bg = np.asarray(compose(plan, i, t, base_dir, content=False), dtype=np.int16)
+            fr = np.asarray(compose(plan, i, t, base_dir, skip_decor=True), dtype=np.int16)
+            mask = np.abs(fr - bg).max(axis=2) > 14
+            fill = float(mask.mean())
+            ys, xs = np.nonzero(mask)
+            m = (int(xs.min()), int(W - 1 - xs.max()), int(ys.min()), int(ys.max())) if len(xs) else (W, W, H, 0)
+            cur = dict(t=t, words=_visible_words(s, t), elems=_visible_elements(s, t), fill=fill, m=m)
+            if worst is None or (cur["words"], cur["fill"]) > (worst["words"], worst["fill"]):
+                worst = cur
+        why = []
+        if worst["words"] > r["max_words"]:
+            why.append(f"{worst['words']} words on screen (max {r['max_words']}; let the caption carry the script)")
+        if worst["elems"] > r["max_elements"]:
+            why.append(f"{worst['elems']} elements at once (max {r['max_elements']}; replace, don't stack)")
+        if worst["fill"] > r["max_fill"]:
+            why.append(f"content fills {worst['fill']:.0%} of the screen (max {r['max_fill']:.0%}; cramped)")
+        l, rr, top, bot = worst["m"]
+        if min(l, rr) < r["min_margin"] and not s.get("full_bleed"):
+            why.append(f"side margin {min(l, rr)} px (min {r['min_margin']})")
+        if top < r["top"] or bot > r["bottom"]:
+            why.append(f"content outside the safe zone (y {top}-{bot}; keep {r['top']}-{r['bottom']})")
+        flags += bool(why)
+        rows.append(f"{i + 1:>2}  {worst['words']:>5}  {worst['elems']:>5}  {worst['fill']:>5.0%}  "
+                    f"{min(l, rr):>6}  {'FLAG: ' + '; '.join(why) if why else 'ok'}")
+    print(f"Layout check (limits: {r['max_words']} words, {r['max_elements']} elements, fill {r['max_fill']:.0%}, "
+          f"margin {r['min_margin']} px)")
+    print("scene words  elems   fill  margin  result")
+    print("\n".join(rows))
+    print(f"\n{flags} scene(s) flagged." if flags else "\nAll scenes pass.")
+    return flags
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plan")
@@ -539,6 +666,7 @@ def main():
     ap.add_argument("--video")
     ap.add_argument("--cover")
     ap.add_argument("--sfx-plan", action="store_true", help="print the sound table for approval and save it in reel.json")
+    ap.add_argument("--check", action="store_true", help="layout check: words, elements, fill and margins per scene")
     ap.add_argument("--cut", type=float, help="make a cut-down: keep scenes with keep_in_cut, scaled to this many seconds")
     a = ap.parse_args()
     plan = json.load(open(a.plan, encoding="utf-8"))
@@ -562,6 +690,10 @@ def main():
         raw = json.load(open(a.plan, encoding="utf-8"))
         raw["sfx_events"] = [list(e) for e in ev]
         json.dump(raw, open(a.plan, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    if a.check:
+        flagged = check_layout(plan, base)
+        if flagged and not (a.storyboard or a.video or a.cover):
+            sys.exit(1)
     if a.storyboard:
         render_storyboard(plan, a.storyboard, base)
     if a.cover:

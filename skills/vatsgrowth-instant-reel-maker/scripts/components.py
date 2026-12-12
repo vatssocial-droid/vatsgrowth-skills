@@ -154,9 +154,17 @@ def chat(base, c, tl, style):
         for l in lines:
             d.text((pad + 30, yy), l, font=f, fill=_c("#111B21"))
             yy += int(f.size * 1.28)
-        d.text((pad + bw - 22, pad + bh - 14), m.get("time", "9:41") + (" ✓✓" if out else ""), font=ft,
-               fill=_c("#53BDEB" if out else "#667781"), anchor="rs")
-        x = (W - 70 - bw / 2) if out else (70 + bw / 2)
+        tcol = _c("#53BDEB" if out else "#667781")
+        tx = pad + bw - 22
+        if out:
+            # read-receipt ticks drawn as lines (fonts often lack the tick glyph and show boxes)
+            by = pad + bh - 22
+            for k2 in (0, 12):
+                x0 = tx - 34 + k2
+                d.line([(x0, by - 6), (x0 + 6, by), (x0 + 18, by - 14)], fill=tcol, width=3)
+            tx -= 46
+        d.text((tx, pad + bh - 14), m.get("time", "9:41"), font=ft, fill=tcol, anchor="rs")
+        x = (W - 90 - bw / 2) if out else (90 + bw / 2)
         _place(base, card, x, y + bh / 2, scale=_back(lt / 0.28), alpha=min(1, lt / 0.12))
         y += bh + 26
 
@@ -298,4 +306,8 @@ def draw(base, comp, t_scene, style):
     tl = t_scene - comp.get("at", 0.2)
     if tl < 0 or (comp.get("until") is not None and t_scene > comp["until"]):
         return
-    DRAW[comp["type"]](base, comp, tl, style)
+    if comp["type"] in DRAW:
+        DRAW[comp["type"]](base, comp, tl, style)
+    else:
+        import visuals
+        visuals.DRAW[comp["type"]](base, comp, tl, style)
