@@ -35,6 +35,21 @@ The renderer (`scripts/render_reel.py`) reads one JSON file. Paths are relative 
 - `overlays`: PNGs on top (frames, bands, logos, motifs). `x` may be `"center"`; `width` rescales; `fade_in` seconds.
 - `keep_in_cut`: include in the `--cut` version.
 
+## Leaving, sliding in, caption pill
+- Text block `until` (seconds from scene start): the block fades out over 0.25 s, so the next idea can replace it. Components take `until` too.
+- Overlay `at`, `until`, `slide_from` (`left` / `right` / `bottom` / `top`), `slide_at`, `slide_dur` (default 0.45). Overlays can start off-screen safely. Mark pure decoration (frames, bands) with `"decor": true` so the layout check doesn't count it as an element.
+- Scene `caption` (defaults from plan-level `caption_style`): the script in a pill, 3–4 words at a time.
+  `{"text": "Editor ka bill *har mahine*. Skill free hai.", "at": 0.1, "until": 3.2, "wps": 2.6}`
+  - `*stars*` mark a key word or phrase (coloured `key_color`, kept bold).
+  - Timing: `wps` (words per second), or `word_times` (one start per word, from the voiceover's word timings).
+  - `highlight`: `bold` (current word in the heavy font, the rest regular; default), `box` (`box_color`, `box_text`), `color` (`active_color`), `underline`.
+  - `window` (default 4), `future` (`faded` or `hidden`), `y` (default 1480), `size` (52), `font` (regular), `bold_font` (heavy), `color`, `bg`, `bg_alpha`, `radius`, `shadow`.
+  - Each word keeps the width of its bold form, so the line never jumps as the highlight moves.
+
+## Layout rules and check
+Plan field `layout_rules` (from the reference sheet; defaults shown): `{"max_words": 8, "max_elements": 3, "max_fill": 0.38, "min_margin": 80, "top": 150, "bottom": 1700}`. A scene with a deliberate full-bleed photo can set `"full_bleed": true` to skip the margin check.
+`--check` renders each scene at its busiest moments and reports words on screen (not counting the caption), elements at once, how much of the screen the content fills, and the side margin. Fix every flag before the storyboard. Record the references in `"reference": {"frames": [...], "direction": "...", "rules": [...]}`.
+
 ## Text blocks
 - `y` top of the first line; `align` center/left/right with `margin`, or `cx` to centre on an x position (labels over objects).
 - `delay` (first line), `stagger` (between lines), `anim` for the whole block. Any line can override with its own `anim`, or set an exact start with `at` (seconds from scene start, e.g. to match a voiceover word).
@@ -85,6 +100,38 @@ Drawn in code: generic looks, no real app logos or branding. Every component has
 | `checklist` | checklist tick | `items`, `title`, `x`, `y`, `gap`, `color`, `tick` — each box gets a drawn tick | success chime |
 | `countdown` | countdown 3-2-1 | `from` (3), `each` (0.7 s), `go` (word after 1), `x`, `y`, `r` — ring empties per number | tick-tock |
 
+### Animated graphics (v1.3, `scripts/visuals.py`)
+Same rules as the components above (`type`, `at`, `until`). Most also take `x`, `y` (centre), `enter` (`pop` / `rise` / `fade` / `slide_left` / `slide_right`), `float: true` (gentle bob). Colours come from the component or from `style.ui` = `{"card", "ink", "muted", "accent"}`, so set `ui` once from the picked direction.
+
+| type | What it is | Main fields | Suggested sound |
+|---|---|---|---|
+| `window` | App or browser window | `url` or `title`, `rows` (lines appear one by one; `**bold**`, `[Button]`, `---` divider), `image` (picture inside), `w`, `h` (auto), `dark`, `gap` | pop |
+| `terminal` | Code window, lines type in | `lines` (lines starting `$` in the prompt colour), `cps`, `w` | typing |
+| `icon_grid` | Tiles pop in one by one | `items: [{"label", "icon", "tag"}]` (tag = badge like "PAID"), `cols`, `tile`, `gap` | pop |
+| `chart` | Bars grow / a line draws | `kind` (`bar`/`line`), `values`, `labels`, `unit`, `title`, `highlight` (index) | whoosh |
+| `nodes` | Hub with satellites | `center`, `items: [{"label", "icon"}]`, `radius`, `active: [[t, index]]` | pop |
+| `phone` | Phone mock-up | `image` (screen), `screen` (colour), `w`, `h` | whoosh |
+| `split` | Before / after | `left`, `right`: `{"label", "text" or "icon" or "image", "color", "bg"}`, `reveal` (s) | swipe |
+| `progress` | Step bar near the top | `steps`, `current`, `label` ("STEP 3/4") | none |
+| `timeline` | Dots along a growing line | `items: [{"title", "text"}]`, `x`, `y`, `step`, `gap` | pop |
+| `stat` | Big number card | `count: [0, 25000]`, `prefix`, `suffix`, `label`, `size` | cash register (₹) |
+| `glass` | Frosted card over a photo or colour | `title`, `text`, `icon`, `tint`, `w`, `h` | none |
+| `icon` | One line icon | `name`, `size`, `circle` (soft disc), `color`, `bg`, `rotate` | pop |
+| `image` | An image asset | `path`, `w`, `radius` or `circle`, `shadow`, `enter` (+ `zoom`), `ken` (slow zoom), `float`, `rotate` | pop |
+| `cursor` | Pointer or finger that taps | `start`, `to`, `move`, `tap`, `hand` | click |
+
+Icons (`icon`, `icon_grid`, `nodes`, `split`, `glass`): check, cross, star, sparkle, rupee, clock, bolt, play, heart, bulb, user, lock, chat, gift, arrow_up, search, doc, image, video, mic, mail, cart, chart, gear, globe.
+
+**Camera zoom** (scene field): `"camera": [{"at": 1.2, "to": [cx, cy, width], "dur": 0.5, "hold": 1.2}]` zooms into a region (a button, a node), holds, and eases back, like a zoom on a screen recording. The caption pill stays put.
+
+**Clips** (v1.4, `scripts/clips.py`; clip sound is always dropped):
+- Scene background: `"clip": {"path": "clips/hands.mp4", "start": 1.2, "fit": "freeze", "speed": 1.0, "focus": [0.5, 0.4], "push": 0.04}`, used in place of `image` or `bg_color`.
+- Inset component: `{"type": "clip", "path": "clips/me_green.mp4", "x": 540, "y": 1150, "w": 620, "h": 0, "key": "#00FF00", "keytol": 0.25, "radius": 40, "circle": false, "shadow": true, "enter": "rise", "start": 0, "fit": "freeze"}`. Give `h` to crop to a box; leave it out to keep the clip's shape.
+- `fit`: `freeze` (hold the last frame), `loop`, `stretch` (speed to fill the scene). `start` trims.
+- `python scripts/clips.py info clip.mp4` · `python scripts/clips.py still clip.mp4 1.5 still.jpg`
+
+Mark a pure decoration with `"decor": true` so `--check` doesn't count it.
+
 Review cards use a real customer review the brand gives, or are clearly marked as a sample; never invent reviews for a live Reel.
 
 ### Text styling (any line)
@@ -114,6 +161,14 @@ Inter ExtraBold, lowercase, tracking −1, ivory #FBF6EA ~84 px with an ivory gl
 
 ## Commands
 ```
+python scripts/render_reel.py reel.json --check                   # calm-screen / reference-rule check per scene
+python scripts/style_board.py palette refs/                        # reference colours
+python scripts/style_board.py measure refs/                        # reference fill and margins -> layout_rules
+python scripts/style_board.py board directions.json --out board.jpg
+python scripts/style_board.py compare refs/ sb/ --out compare.jpg
+python scripts/assets.py cutout img.png img_cut.png              # remove a plain background
+python scripts/assets.py svg art.svg art.png --w 900              # an SVG Claude drew
+python scripts/assets.py sheet assets/                            # do the assets look like one set?
 python scripts/render_reel.py reel.json --storyboard sb/          # stills + storyboard.jpg
 python scripts/render_reel.py reel.json --sfx-plan                 # sound table for approval, saved as sfx_events
 python scripts/render_reel.py reel.json --video reel.mp4 --cover cover.jpg

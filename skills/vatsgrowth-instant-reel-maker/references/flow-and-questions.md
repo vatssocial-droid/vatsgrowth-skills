@@ -22,11 +22,13 @@ Ask every question as tappable options (AskUserQuestion or the platform's equiva
 ## Round 3 — Visuals and style
 - Show the shot list (scene, what we see, who and where, text on screen).
 - **Images:** I have images / Create them for me (ChatGPT or Gemini) / Give me prompts / Mix
-- **Style:** 3–4 suggestions with reasons + "Show all styles" + "Use my reference screenshots"
-- **Colours:** Brand colours (ask for hex or read from the logo/website) / Vatsgrowth maroon and gold
+- **References?** I have screenshots / Research the top Reels in my niche / No references
+- With references: send the direction board (`references/reference-research.md`) and ask **A / B / C (your brand colours) / Mix**. Wait for the pick.
+- Without references: **Style:** 3–4 suggestions with reasons + "Show all styles"; **Colours:** Brand colours (ask for hex or read from the logo/website) / Vatsgrowth maroon and gold.
+- **Caption pill** (when text or a voice carries the script): current word **Bold** (recommended) / Box / Colour / Underline / No pill
 
 ## Round 4 — Storyboard
-- Send the storyboard and describe each scene's motion in one line.
+- Run `--check` and fix every flag first. Send the storyboard (plus the compare sheet when there are references) and describe each scene's motion in one line.
 - **Approve?** Looks good, render / Change text / Change an image / Change style
 
 ## Pacing guide

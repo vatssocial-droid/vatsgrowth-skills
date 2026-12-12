@@ -6,6 +6,8 @@ Vatsgrowth Skills by Vaibhav Vats · CC BY 4.0
 
 2026 context: hand-made and "imperfect" looks are rising against AI-perfect visuals; big type and type collage stop the scroll; text that follows the words is popular; local and folk art is back; most Reels are watched on mute, so on-screen text carries the message.
 
+When the user gives reference Reels, the references decide the look: see `references/reference-research.md`. This library is for when there are none, or to name what the references show.
+
 ## How to suggest 3–4
 - **By purpose:** Ad/offer → Bold type group. Awareness/teaching → Clean or Craft. Festival → Indian art or Art Deco. Launch → Cinematic or Bold type. Brand story → Editorial or Craft.
 - **By category:** Food → Craft and texture, Indian art. Beauty/fashion → Editorial, Minimalist, Y2K. Tech → Swiss, Bento, Isometric. Kids → Paper cut, Claymorphism, Pop art.

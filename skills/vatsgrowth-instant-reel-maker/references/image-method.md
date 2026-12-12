@@ -2,7 +2,9 @@
 
 Vatsgrowth Skills by Vaibhav Vats · CC BY 4.0
 
-Tested in ChatGPT through Claude in Chrome (Dec 2026). Gemini works the same way with its own input box.
+Tested in ChatGPT through Claude in Chrome (Dec 2026). **Prefer ChatGPT**: its images carry no visible logo. Gemini works the same way with its own input box, but adds a small visible mark; use it only if the user asks, and crop the mark away.
+
+Before making an image, check `references/visual-plan.md`: if code or an SVG can draw it, don't generate it.
 
 ## Prompts that keep a Reel consistent
 1. The first message sets the system for every image: "9:16 vertical; photoreal; warm soft light; Indian setting; palette of <brand colours>; keep the top third as plain empty background for text; never add any text, letters, numbers, logos or brand names unless I ask."
@@ -11,6 +13,12 @@ Tested in ChatGPT through Claude in Chrome (Dec 2026). Gemini works the same way
 4. A "problem" shot can use "slightly cooler, flatter light, so it feels ordinary".
 5. Pack shots: allow text only on the pack, list the exact words in quotes, and check every letter in the result. Redo if anything is wrong.
 6. Keep one chat per Reel.
+
+## Objects and icons to cut out (graphics for explainer Reels)
+- Start with the Reel's shared style line, then: "one <object>, centred, filling about 70% of a square frame, on a plain pure white background, no shadow, no text, no logos." Or ask for a transparent background.
+- Make the set in one chat, one object per message, "in EXACTLY the same style as the last one".
+- Square (1:1) is best for objects; 9:16 for full-screen scenes.
+- Then `python scripts/assets.py cutout in.png out.png` and `python scripts/assets.py sheet assets/` to check the set.
 
 ## Driving ChatGPT in Chrome
 - Type into the visible composer (`.ProseMirror` / `#prompt-textarea`) with `document.execCommand('insertText', false, text)`; click the Send button (by aria-label). Wait 30–60 s.
